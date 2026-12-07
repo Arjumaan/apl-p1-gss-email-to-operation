@@ -1,1 +1,59 @@
-"""Reserved for GSS schemas implementation."""
+from enum import StrEnum
+from typing import Any
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class Category(StrEnum):
+    quotation = "quotation"
+    operations = "operations"
+    documentation = "documentation"
+    finance = "finance"
+    customs = "customs"
+    exception = "exception"
+    information = "information"
+
+
+class Urgency(StrEnum):
+    low = "low"
+    normal = "normal"
+    high = "high"
+
+
+class LLMResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class ClassificationResult(LLMResult):
+    category: Category
+    urgency: Urgency
+    intent: str
+    customer_name: str | None = None
+    existing_reference: str | None = None
+    summary: str
+    confidence: float = Field(ge=0, le=1)
+
+
+class QuotationFields(LLMResult):
+    origin: str | None = None
+    destination: str | None = None
+    container_type: str | None = None
+    quantity: int | None = Field(default=None, ge=1)
+    cargo: str | None = None
+    weight: str | None = None
+    ready_date: str | None = None
+    incoterm: str | None = None
+
+
+class DraftResult(LLMResult):
+    subject: str = Field(min_length=1)
+    body: str = Field(min_length=1)
+
+
+class AIResult(BaseModel):
+    category: Category | None
+    result: ClassificationResult | QuotationFields | DraftResult | None = None
+    rule_hits: dict[str, Any]
+    model: str
+    latency_ms: int
+    error: str | None = None

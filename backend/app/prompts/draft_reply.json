@@ -1,0 +1,30 @@
+[
+  {
+    "input": "Quote Chennai to Singapore. Signature GSS Sales Team.",
+    "output": {
+      "subject": "Re: Chennai to Singapore enquiry",
+      "body": "Thank you for your enquiry. Could you share the cargo details and container quantity so we can review your request?\n\nGSS Sales Team"
+    }
+  },
+  {
+    "input": "Correct BL consignee. Signature GSS Documentation Team.",
+    "output": {
+      "subject": "Re: Consignee correction",
+      "body": "Thank you for flagging this. Please share the correct consignee details and the document reference for review.\n\nGSS Documentation Team"
+    }
+  },
+  {
+    "input": "Track shipment. Signature GSS Operations Team.",
+    "output": {
+      "subject": "Re: Shipment update",
+      "body": "Thank you for getting in touch. Please share your booking reference so we can check the shipment status.\n\nGSS Operations Team"
+    }
+  },
+  {
+    "input": "Invoice receipt needed. Signature GSS Finance Team.",
+    "output": {
+      "subject": "Re: Payment receipt",
+      "body": "Thank you for your email. Please share the invoice number and payment reference for us to review.\n\nGSS Finance Team"
+    }
+  }
+]

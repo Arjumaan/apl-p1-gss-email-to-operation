@@ -1,0 +1,59 @@
+[
+  {
+    "input": {
+      "subject": "Quote for 2 x 40HC Chennai to Singapore",
+      "body_text": "Hello, please quote for 2 x 40HC carrying textiles from Chennai to Singapore. Cargo weight 18 tonnes. FOB. Thank you, Maya."
+    },
+    "output": {
+      "category": "quotation",
+      "urgency": "normal",
+      "intent": "request_quote",
+      "customer_name": "Maya",
+      "existing_reference": null,
+      "summary": "Quote for two textile containers.",
+      "confidence": 0.96
+    }
+  },
+  {
+    "input": {
+      "subject": "Invoice payment receipt request",
+      "body_text": "Please share the receipt for our invoice payment. Regards, Arun."
+    },
+    "output": {
+      "category": "finance",
+      "urgency": "normal",
+      "intent": "request_receipt",
+      "customer_name": "Arun",
+      "existing_reference": null,
+      "summary": "Customer requests a payment receipt.",
+      "confidence": 0.98
+    }
+  },
+  {
+    "input": {
+      "subject": "Urgent bill of lading correction",
+      "body_text": "Please correct the consignee name on the bill of lading for GSS-DOCS-2026-00003. Urgent. Thanks, Leena."
+    },
+    "output": {
+      "category": "documentation",
+      "urgency": "high",
+      "intent": "correct_document",
+      "customer_name": "Leena",
+      "existing_reference": "GSS-DOCS-2026-00003",
+      "summary": "Urgent consignee correction on bill of lading.",
+      "confidence": 0.97
+    }
+  },
+  {
+    "input": "Where is my container shipment?",
+    "output": {
+      "category": "operations",
+      "urgency": "normal",
+      "intent": "track_shipment",
+      "customer_name": null,
+      "existing_reference": null,
+      "summary": "Shipment tracking request.",
+      "confidence": 0.94
+    }
+  }
+]

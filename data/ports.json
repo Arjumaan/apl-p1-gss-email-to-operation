@@ -1,0 +1,129 @@
+[
+  {
+    "name": "Chennai",
+    "aliases": []
+  },
+  {
+    "name": "Mumbai",
+    "aliases": []
+  },
+  {
+    "name": "Nhava Sheva",
+    "aliases": [
+      "JNPT",
+      "Jawaharlal Nehru Port"
+    ]
+  },
+  {
+    "name": "Mundra",
+    "aliases": []
+  },
+  {
+    "name": "Kandla",
+    "aliases": []
+  },
+  {
+    "name": "Kochi",
+    "aliases": [
+      "Cochin"
+    ]
+  },
+  {
+    "name": "Kolkata",
+    "aliases": []
+  },
+  {
+    "name": "Haldia",
+    "aliases": []
+  },
+  {
+    "name": "Visakhapatnam",
+    "aliases": [
+      "Vizag"
+    ]
+  },
+  {
+    "name": "Tuticorin",
+    "aliases": [
+      "Thoothukudi"
+    ]
+  },
+  {
+    "name": "Paradip",
+    "aliases": []
+  },
+  {
+    "name": "Mangalore",
+    "aliases": [
+      "New Mangalore"
+    ]
+  },
+  {
+    "name": "Singapore",
+    "aliases": []
+  },
+  {
+    "name": "Shanghai",
+    "aliases": []
+  },
+  {
+    "name": "Ningbo",
+    "aliases": []
+  },
+  {
+    "name": "Shenzhen",
+    "aliases": []
+  },
+  {
+    "name": "Hong Kong",
+    "aliases": []
+  },
+  {
+    "name": "Busan",
+    "aliases": []
+  },
+  {
+    "name": "Jebel Ali",
+    "aliases": []
+  },
+  {
+    "name": "Rotterdam",
+    "aliases": []
+  },
+  {
+    "name": "Antwerp",
+    "aliases": []
+  },
+  {
+    "name": "Hamburg",
+    "aliases": []
+  },
+  {
+    "name": "Felixstowe",
+    "aliases": []
+  },
+  {
+    "name": "Los Angeles",
+    "aliases": []
+  },
+  {
+    "name": "Long Beach",
+    "aliases": []
+  },
+  {
+    "name": "New York",
+    "aliases": []
+  },
+  {
+    "name": "Durban",
+    "aliases": []
+  },
+  {
+    "name": "Colombo",
+    "aliases": []
+  },
+  {
+    "name": "Port Klang",
+    "aliases": []
+  }
+]

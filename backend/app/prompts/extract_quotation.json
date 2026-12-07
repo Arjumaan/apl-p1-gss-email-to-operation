@@ -1,0 +1,54 @@
+[
+  {
+    "input": "2 x 40HC textiles Chennai to Singapore, 18 tonnes, FOB.",
+    "output": {
+      "origin": "Chennai",
+      "destination": "Singapore",
+      "container_type": "40HC",
+      "quantity": 2,
+      "cargo": "textiles",
+      "weight": "18 tonnes",
+      "ready_date": null,
+      "incoterm": "FOB"
+    }
+  },
+  {
+    "input": "Please quote Mumbai to Rotterdam.",
+    "output": {
+      "origin": "Mumbai",
+      "destination": "Rotterdam",
+      "container_type": null,
+      "quantity": null,
+      "cargo": null,
+      "weight": null,
+      "ready_date": null,
+      "incoterm": null
+    }
+  },
+  {
+    "input": "One 20GP machinery, Mundra to Jebel Ali.",
+    "output": {
+      "origin": "Mundra",
+      "destination": "Jebel Ali",
+      "container_type": "20GP",
+      "quantity": 1,
+      "cargo": "machinery",
+      "weight": null,
+      "ready_date": null,
+      "incoterm": null
+    }
+  },
+  {
+    "input": "45HC, 3 containers. Ready 2026-12-15, CIF.",
+    "output": {
+      "origin": null,
+      "destination": null,
+      "container_type": "45HC",
+      "quantity": 3,
+      "cargo": null,
+      "weight": null,
+      "ready_date": "2026-12-15",
+      "incoterm": "CIF"
+    }
+  }
+]

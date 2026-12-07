@@ -1,1 +1,60 @@
-[]
+[
+  {
+    "message_id": "<sample-001@gss.test>",
+    "subject": "Quote for 2 x 40HC Chennai to Singapore",
+    "body_text": "Hello, please quote for 2 x 40HC carrying textiles from Chennai to Singapore. Cargo weight 18 tonnes. FOB. Thank you, Maya.",
+    "labels": {
+      "classification": {
+        "category": "quotation",
+        "urgency": "normal",
+        "intent": "request_quote",
+        "customer_name": "Maya",
+        "existing_reference": null,
+        "summary": "Quote for two textile containers.",
+        "confidence": 0.96
+      },
+      "quotation": {
+        "origin": "Chennai",
+        "destination": "Singapore",
+        "container_type": "40HC",
+        "quantity": 2,
+        "cargo": "textiles",
+        "weight": "18 tonnes",
+        "ready_date": null,
+        "incoterm": "FOB"
+      }
+    }
+  },
+  {
+    "message_id": "<sample-002@gss.test>",
+    "subject": "Invoice payment receipt request",
+    "body_text": "Please share the receipt for our invoice payment. Regards, Arun.",
+    "labels": {
+      "classification": {
+        "category": "finance",
+        "urgency": "normal",
+        "intent": "request_receipt",
+        "customer_name": "Arun",
+        "existing_reference": null,
+        "summary": "Customer requests a payment receipt.",
+        "confidence": 0.98
+      }
+    }
+  },
+  {
+    "message_id": "<sample-003@gss.test>",
+    "subject": "Urgent bill of lading correction",
+    "body_text": "Please correct the consignee name on the bill of lading for GSS-DOCS-2026-00003. Urgent. Thanks, Leena.",
+    "labels": {
+      "classification": {
+        "category": "documentation",
+        "urgency": "high",
+        "intent": "correct_document",
+        "customer_name": "Leena",
+        "existing_reference": "GSS-DOCS-2026-00003",
+        "summary": "Urgent consignee correction on bill of lading.",
+        "confidence": 0.97
+      }
+    }
+  }
+]

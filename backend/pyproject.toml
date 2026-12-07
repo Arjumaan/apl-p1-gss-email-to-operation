@@ -18,6 +18,10 @@ include = ["app*"]
 
 [tool.pytest.ini_options]
 testpaths = ["app/tests"]
+markers = ["real_llm: opt-in integration check against the configured real model"]
+
+[tool.setuptools.package-data]
+app = ["prompts/*.md", "prompts/*.json"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["app"]

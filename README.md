@@ -40,3 +40,13 @@ Run `make seed` after `make up`. It applies the Alembic migration and seeds the 
 All synthetic demo accounts use password `GssDemo123!`. Staff accounts are `sales.staff@gss.test` and `docs.staff@gss.test`. Managers are `ops.manager@gss.test` and `sales.manager@gss.test`. Administrators are `admin@gss.test` and `backup.admin@gss.test`. This resolves the task's conflicting user counts as two users per role.
 
 POST JSON containing `email` and `password` to `/auth/login` to receive `token` and `user`. The JWT expires after eight hours. Set `JWT_SECRET` in your local `infra/.env` to a secret of at least 32 bytes for signing.
+
+## AI services
+
+Select `LLM_MODE=ollama`, `openai_compat`, or `mock` in `infra/.env`. Set `LLM_BASE_URL` and `LLM_MODEL` for your endpoint, then recreate the backend with `make up`. Optional `LLM_API_KEY` and Cloudflare Access variables are forwarded as request headers. The clients use a 60-second timeout and at most two generation attempts for JSON or schema failures.
+
+Call `classify(email)`, `extract(email)`, or `draft(email, department=...)` with parsed email dictionaries. Each returns an `AIResult` containing the validated `result`, `category`, `rule_hits`, `model`, `latency_ms`, and optional `error`. A null category is the pipeline signal for Needs Review. These services return results for the pipeline to persist. Body text sent to a model is capped at 3,000 characters. Rules inspect the full email first.
+
+The client interface takes a Pydantic model class as its `schema` argument and returns a validated dictionary. Mock fixtures use `message_id`, `subject`, `body_text`, and `labels.classification` with optional `labels.quotation` and `labels.draft`. Three synthetic fixtures are included for this task.
+
+Run the optional three-email latency probe with `docker compose -f infra/docker-compose.yml exec -T backend python /demo/scripts/check_llm.py`. Run the opt-in model test with `docker compose -f infra/docker-compose.yml exec -T backend pytest -m real_llm --run-real-llm -q`. The regular test suite skips it.

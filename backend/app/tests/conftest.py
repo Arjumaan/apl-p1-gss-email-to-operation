@@ -12,6 +12,24 @@ from sqlalchemy.engine import make_url
 from alembic import command
 
 
+def pytest_addoption(parser: pytest.Parser) -> None:
+    parser.addoption("--run-real-llm", action="store_true", default=False)
+
+
+def pytest_collection_modifyitems(
+    config: pytest.Config, items: list[pytest.Item]
+) -> None:
+    if config.getoption("--run-real-llm"):
+        return
+    for item in items:
+        if "real_llm" in item.keywords:
+            item.add_marker(
+                pytest.mark.skip(
+                    reason="Use --run-real-llm to call the configured model"
+                )
+            )
+
+
 @pytest.fixture(scope="session", autouse=True)
 def database() -> Generator[None, None, None]:
     from app import db
