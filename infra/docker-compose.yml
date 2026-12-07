@@ -25,6 +25,7 @@ services:
         -Dgreenmail.setup.test.smtp -Dgreenmail.setup.test.imap
         -Dgreenmail.setup.test.pop3 -Dgreenmail.hostname=0.0.0.0
         -Dgreenmail.auth.disabled
+        -Dgreenmail.users=sales:GssDemo123!@gss.test,ops:GssDemo123!@gss.test,docs:GssDemo123!@gss.test
     ports:
       - "127.0.0.1:3025:3025"
       - "127.0.0.1:3143:3143"

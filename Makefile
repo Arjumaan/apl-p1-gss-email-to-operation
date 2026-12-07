@@ -12,7 +12,8 @@ logs:
 	$(COMPOSE) logs -f
 
 seed:
-	$(COMPOSE) exec -T postgres psql -U gss -d gss -v ON_ERROR_STOP=1 -f /demo/seed.sql
+	$(COMPOSE) exec -T backend alembic upgrade head
+	$(COMPOSE) exec -T backend python /demo/scripts/seed.py
 
 test:
 	$(COMPOSE) exec -T backend python -m pytest -q

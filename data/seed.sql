@@ -1,2 +1,1 @@
--- The scaffold has no application tables yet. Seed departments once migrations exist.
-SELECT 'Scaffold has no seed rows yet' AS seed_status;
+-- Demo data is inserted transactionally by scripts/seed.py through make seed.

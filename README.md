@@ -25,10 +25,18 @@ Compose reads the synthetic defaults from `infra/.env.example`. Copy it to `infr
 | `make up` | Build the images and wait for services to start. |
 | `make down` | Stop the project and retain named volumes. |
 | `make logs` | Follow service logs. |
-| `make seed` | Execute the seed SQL against PostgreSQL. |
+| `make seed` | Apply Alembic migrations and insert synthetic demo data. |
 | `make test` | Run the FastAPI health test and build the TypeScript dashboard. |
 | `make eval` | Check the synthetic fixture manifest. |
-| `make demo-reset` | Recreate the containers, clear the in-memory mail server, and rerun the seed SQL. PostgreSQL and n8n volumes persist. |
+| `make demo-reset` | Recreate the containers, clear the in-memory mail server, and rerun the seed. PostgreSQL and n8n volumes persist. |
 | `make psql` | Open a PostgreSQL shell. |
 
-Application migrations, sample emails, classification scoring, and workflow exports are reserved for their implementation tasks. See [AGENTS.md](AGENTS.md) for the contracts and [the demo runbook](docs/DEMO_RUNBOOK.md) for the scaffold walkthrough.
+Sample emails, classification scoring, and workflow exports are reserved for their implementation tasks. See [AGENTS.md](AGENTS.md) for the contracts and [the demo runbook](docs/DEMO_RUNBOOK.md) for the scaffold walkthrough.
+
+## Demo database and login
+
+Run `make seed` after `make up`. It applies the Alembic migration and seeds the departments, mailboxes, six users, and twelve SLA rules in an idempotent transaction. Tests create and remove a disposable PostgreSQL database and require database-creation permission.
+
+All synthetic demo accounts use password `GssDemo123!`. Staff accounts are `sales.staff@gss.test` and `docs.staff@gss.test`. Managers are `ops.manager@gss.test` and `sales.manager@gss.test`. Administrators are `admin@gss.test` and `backup.admin@gss.test`. This resolves the task's conflicting user counts as two users per role.
+
+POST JSON containing `email` and `password` to `/auth/login` to receive `token` and `user`. The JWT expires after eight hours. Set `JWT_SECRET` in your local `infra/.env` to a secret of at least 32 bytes for signing.
