@@ -1,0 +1,110 @@
+name: gss
+
+services:
+  postgres:
+    image: postgres:16
+    mem_limit: 256m
+    environment:
+      POSTGRES_USER: gss
+      POSTGRES_DB: gss
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gss}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../data/seed.sql:/demo/seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gss -d gss"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  greenmail:
+    image: greenmail/standalone:2.1.16
+    mem_limit: 256m
+    environment:
+      GREENMAIL_OPTS: >-
+        -Dgreenmail.setup.test.smtp -Dgreenmail.setup.test.imap
+        -Dgreenmail.setup.test.pop3 -Dgreenmail.hostname=0.0.0.0
+        -Dgreenmail.auth.disabled
+    ports:
+      - "127.0.0.1:3025:3025"
+      - "127.0.0.1:3143:3143"
+
+  n8n:
+    image: n8nio/n8n:3.4.4@sha256:239af82b5092901ccf086942e1312a535faf6e329053ba653dad310eba119d19
+    mem_limit: 512m
+    environment:
+      NODE_OPTIONS: --max-old-space-size=360
+      N8N_BASIC_AUTH_ACTIVE: ${N8N_BASIC_AUTH_ACTIVE:-false}
+      N8N_BASIC_AUTH_USER: ${N8N_BASIC_AUTH_USER:-}
+      N8N_BASIC_AUTH_PASSWORD: ${N8N_BASIC_AUTH_PASSWORD:-}
+      WEBHOOK_URL: ${WEBHOOK_URL:-http://localhost:5678/}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+    volumes:
+      - n8ndata:/home/node/.n8n
+      - ../n8n/workflows:/workflows:ro
+    ports:
+      - "127.0.0.1:5678:5678"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5678/healthz/readiness').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      start_period: 60s
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  backend:
+    build: ../backend
+    mem_limit: 384m
+    env_file:
+      - .env.example
+      - path: .env
+        required: false
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ../scripts:/demo/scripts:ro
+      - ../data:/demo/data:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  dashboard:
+    build: ../dashboard
+    mem_limit: 256m
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      VITE_API_TARGET: http://backend:8000
+    volumes:
+      - ../dashboard/src:/app/src:ro
+    ports:
+      - "127.0.0.1:5173:5173"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    profiles: ["tunnel"]
+    mem_limit: 128m
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  n8ndata:
