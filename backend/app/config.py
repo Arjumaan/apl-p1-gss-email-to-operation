@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     database_url: str
     jwt_secret: str
     reference_prefix: str = "GSS"
+    api_key: str = "change-me"
+    demo_time_scale: float = Field(default=1, gt=0)
     llm_mode: Literal["ollama", "openai_compat", "mock"] = "ollama"
     llm_base_url: str = "http://host.docker.internal:11434"
     llm_model: str = "qwen2.5:3b-instruct"

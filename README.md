@@ -50,3 +50,13 @@ Call `classify(email)`, `extract(email)`, or `draft(email, department=...)` with
 The client interface takes a Pydantic model class as its `schema` argument and returns a validated dictionary. Mock fixtures use `message_id`, `subject`, `body_text`, and `labels.classification` with optional `labels.quotation` and `labels.draft`. Three synthetic fixtures are included for this task.
 
 Run the optional three-email latency probe with `docker compose -f infra/docker-compose.yml exec -T backend python /demo/scripts/check_llm.py`. Run the opt-in model test with `docker compose -f infra/docker-compose.yml exec -T backend pytest -m real_llm --run-real-llm -q`. The regular test suite skips it.
+
+## Pipeline API
+
+All `/pipeline/*` requests require `X-API-Key`. Ingest accepts `message_id`, `mailbox` (or `mailbox_address`), `from`, `to`, `subject`, `body_text`, optional `in_reply_to`, `references`, timezone-aware `received_at`, and `attachment_names`. Duplicate message IDs return the original email ID without changing its content or audit history.
+
+Pass `{email_id}` to `/pipeline/understand`, `/pipeline/reference`, `/pipeline/route`, and `/pipeline/draft`, in that order. `/pipeline/process-all` runs these steps and stops at Needs Review. Successful steps commit independently, so a later failure can be retried without duplicating earlier work. Row locks protect each email, with database uniqueness constraints as a final safeguard. Unexpected step failures roll back and record an error status with an audit entry.
+
+SLA deadlines start at the email receipt time, with low urgency using the normal SLA. Deadlines and quotation follow-ups are divided by `DEMO_TIME_SCALE`. Information emails get a job reference and the routed status, with no task or draft.
+
+`/pipeline/mark-sent` takes `{draft_id}` as the callback after SMTP success. It requires an approved draft, records its sent timestamp and the email done status, and schedules quotation follow-ups once per job. Dashboard approval and SMTP orchestration belong to their subsequent implementation tasks.

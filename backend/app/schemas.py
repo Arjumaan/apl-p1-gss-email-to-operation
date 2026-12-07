@@ -1,7 +1,7 @@
 from enum import StrEnum
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AliasChoices, AwareDatetime, BaseModel, ConfigDict, Field
 
 
 class Category(StrEnum):
@@ -57,3 +57,33 @@ class AIResult(BaseModel):
     model: str
     latency_ms: int
     error: str | None = None
+
+
+class IngestRequest(BaseModel):
+    message_id: str = Field(min_length=1)
+    mailbox_address: str = Field(
+        validation_alias=AliasChoices("mailbox_address", "mailbox")
+    )
+    from_addr: str = Field(
+        default="", validation_alias=AliasChoices("from", "from_addr")
+    )
+    from_name: str | None = None
+    to_addrs: str | list[str] = Field(
+        default="", validation_alias=AliasChoices("to", "to_addrs")
+    )
+    subject: str = ""
+    body_text: str = ""
+    in_reply_to: str | None = None
+    references_header: str | None = Field(
+        default=None, validation_alias=AliasChoices("references", "references_header")
+    )
+    received_at: AwareDatetime | None = None
+    attachment_names: list[str] = Field(default_factory=list)
+
+
+class EmailRequest(BaseModel):
+    email_id: int = Field(gt=0)
+
+
+class DraftRequest(BaseModel):
+    draft_id: int = Field(gt=0)
