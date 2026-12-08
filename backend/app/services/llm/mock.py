@@ -28,7 +28,8 @@ class MockClient(LLMClient):
                 row
                 for row in samples
                 if email.get("message_id")
-                and row.get("message_id") == email["message_id"]
+                and str(row.get("message_id", row.get("id")))
+                == str(email["message_id"])
             ),
             None,
         )
@@ -52,7 +53,7 @@ class MockClient(LLMClient):
                 )
             )
         elif title == "QuotationFields":
-            result = labels.get("quotation", {})
+            result = labels.get("fields", labels.get("quotation", {}))
         else:
             signature = json.loads(user)["signature"]
             result = labels.get(

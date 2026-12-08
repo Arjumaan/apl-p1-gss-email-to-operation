@@ -1,5 +1,6 @@
 ENV_FILE := $(if $(wildcard infra/.env),infra/.env,infra/.env.example)
 COMPOSE := docker compose --env-file "$(ENV_FILE)" -f infra/docker-compose.yml
+BACKEND_RUN := $(COMPOSE) run --rm --no-deps -T -v "$(CURDIR):/workspace" -w /workspace
 
 .PHONY: up down logs seed test eval demo-reset psql
 up:
@@ -17,10 +18,11 @@ seed:
 
 test:
 	$(COMPOSE) exec -T backend python -m pytest -q
+	$(BACKEND_RUN) -e DATABASE_URL=evaluation-does-not-use-database backend python -m pytest -q scripts/test_eval.py
 	$(COMPOSE) exec -T dashboard npm run build
 
 eval:
-	$(COMPOSE) exec -T backend python /demo/scripts/eval.py
+	$(BACKEND_RUN) $(if $(LLM_MODE),-e LLM_MODE=$(LLM_MODE),) backend python scripts/eval.py $(ARGS)
 
 demo-reset:
 	$(COMPOSE) down

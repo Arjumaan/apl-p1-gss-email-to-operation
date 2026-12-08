@@ -27,7 +27,7 @@ Compose reads the synthetic defaults from `infra/.env.example`. Copy it to `infr
 | `make logs` | Follow service logs. |
 | `make seed` | Apply Alembic migrations and insert synthetic demo data. |
 | `make test` | Run the FastAPI health test and build the TypeScript dashboard. |
-| `make eval` | Check the synthetic fixture manifest. |
+| `make eval` | Evaluate model accuracy and save eval_report.md. |
 | `make demo-reset` | Recreate the containers, clear the in-memory mail server, and rerun the seed. PostgreSQL and n8n volumes persist. |
 | `make psql` | Open a PostgreSQL shell. |
 
@@ -60,3 +60,13 @@ Pass `{email_id}` to `/pipeline/understand`, `/pipeline/reference`, `/pipeline/r
 SLA deadlines start at the email receipt time, with low urgency using the normal SLA. Deadlines and quotation follow-ups are divided by `DEMO_TIME_SCALE`. Information emails get a job reference and the routed status, with no task or draft.
 
 `/pipeline/mark-sent` takes `{draft_id}` as the callback after SMTP success. It requires an approved draft, records its sent timestamp and the email done status, and schedules quotation follow-ups once per job. Dashboard approval and SMTP orchestration belong to their subsequent implementation tasks.
+
+## Model evaluation
+
+Run `make eval LLM_MODE=mock` to verify the harness with ground-truth fixture lookup. Run `make eval LLM_MODE=ollama` for the configured real model. The command uses a disposable backend container with `--no-deps` and writes `eval_report.md` in the repository root. It performs no database operations.
+
+Pass script options through `ARGS`, for example `make eval LLM_MODE=ollama ARGS="--limit 3"`. The `--model` option overrides `LLM_MODEL` for that run. Each run replaces `eval_report.md`. Exit code 1 indicates category accuracy below 85 percent. Invalid datasets or command options exit with code 2. GNU Make returns its own nonzero status when the script fails.
+
+Dataset rows use `id`, `mailbox`, `from`, `subject`, `body`, optional `in_reply_to`, and `labels` containing `category`, `urgency`, `existing_reference`, and `fields`. Earlier fixtures with `message_id`, `body_text`, and nested `labels.classification` / `labels.quotation` are also accepted. The current dataset contains three synthetic emails, covering quotation, finance, and documentation.
+
+The report includes category accuracy, precision and recall, a confusion matrix, per-field quotation accuracy, Needs Review share, latency, and model/mode. Classification abstentions count as category errors. Quotation extraction is scored on true quotations, with missing extraction counted as incorrect. Metrics without support show N/A. Mock scores verify the harness through label lookup. Real-model quality requires a successful run against the configured endpoint.
