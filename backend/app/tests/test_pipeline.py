@@ -205,7 +205,7 @@ def test_approval_required_and_scaled_followups_idempotent(
     assert response.status_code == 200
     assert response.json()["draft_status"] == "sent"
     assert (
-        api.post("/pipeline/mark-sent", json={"draft_id": draft_id}).status_code == 200
+        api.post("/pipeline/mark-sent", json={"draft_id": draft_id}).status_code == 409
     )
     with db.SessionLocal() as session:
         row = session.get(Draft, draft_id)
@@ -288,7 +288,7 @@ def test_concurrent_mark_sent_does_not_reset_timestamp(api: TestClient) -> None:
                 range(8),
             )
         )
-    assert all(row.status_code == 200 for row in responses)
+    assert sorted(row.status_code for row in responses) == [200] + [409] * 7
     with db.SessionLocal() as session:
         sent_at = session.get(Draft, draft_id).sent_at
         assert (

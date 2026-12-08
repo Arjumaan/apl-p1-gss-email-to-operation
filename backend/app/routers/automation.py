@@ -8,9 +8,10 @@ from sqlalchemy.orm import Session
 
 from app.audit import audit, link_execution
 from app.db import get_db
-from app.models import AuditLog, Draft, Email, Mailbox
+from app.models import AuditLog, Draft, Email
 from app.routers.pipeline import require_api_key
 from app.services.mail import map_email
+from app.services.reply import reply_payload
 
 router = APIRouter(
     prefix="/pipeline", tags=["automation"], dependencies=[Depends(require_api_key)]
@@ -57,20 +58,21 @@ def approved_reply(body: SendRequest, session: Database) -> dict[str, Any]:
         return {"send": False, "draft_id": draft.id}
     if draft.status != "approved":
         raise HTTPException(409, "Only approved drafts may be sent")
-    mailbox = session.get(Mailbox, email.mailbox_id)
-    if mailbox is None or not mailbox.active or not email.from_addr:
-        raise HTTPException(409, "Draft has no valid sender mailbox or recipient")
+    payload = reply_payload(session, draft)
+    if draft.subject != payload["subject"]:
+        draft.subject = payload["subject"]
+        audit(
+            "system",
+            "draft.subject_normalized",
+            "drafts",
+            str(draft.id),
+            {},
+            session=session,
+        )
     if body.execution_id:
         link_execution(session, body.execution_id, email.id)
     session.commit()
-    return {
-        "send": True,
-        "draft_id": draft.id,
-        "from": mailbox.address,
-        "to": email.from_addr,
-        "subject": draft.subject,
-        "body": draft.edited_body if draft.edited_body is not None else draft.body,
-    }
+    return {"send": True, **payload}
 
 
 @router.post("/error")

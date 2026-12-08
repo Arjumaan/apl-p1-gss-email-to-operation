@@ -41,9 +41,9 @@ The imported credential names are GreenMail Sales, GreenMail Ops, GreenMail Docs
 
 ## Send and error handling
 
-POST to `http://localhost:5678/webhook/send-approved-reply` with the `X-API-Key` header and JSON containing `draft_id`. WF6 asks the backend for the stored approved reply. The backend supplies the actual mailbox address, original sender, subject, and edited body. Pending and rejected drafts are refused. Already-sent drafts stop before SMTP. The sent callback runs after SMTP success.
+The authenticated dashboard API `POST /drafts/{id}/approve` dispatches the approved reply automatically. For direct administrative testing, POST to `http://localhost:5678/webhook/send-approved-reply` with the `X-API-Key` header and JSON containing `draft_id`. WF6 asks the backend for the stored approved reply. The backend supplies the actual mailbox address, original sender, subject, and edited body. Pending and rejected drafts are refused. Already-sent drafts stop before SMTP. The sent callback runs after SMTP success.
 
-SMTP delivery and the database callback are separate operations. If SMTP succeeds and Mark reply sent fails, confirm delivery and retry the callback directly. Rerunning the entire send execution can send a duplicate while the draft remains approved.
+SMTP delivery and the database callback are separate operations. If SMTP succeeds and Mark reply sent fails, confirm delivery and inspect the draft status before retrying the callback directly. Already-sent drafts return 409 from the callback. Rerunning the entire send execution can send a duplicate while the draft remains approved.
 
 Backend requests carry the n8n execution ID. Ingest, understand, and approved-send lookup record the email association in audit_log. WF8 logs each failed execution once and marks its linked email as error, preserving completed emails. Activation failures without an execution ID are logged using the workflow ID.
 

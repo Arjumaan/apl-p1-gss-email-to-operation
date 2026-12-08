@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     jwt_secret: str
     reference_prefix: str = "GSS"
     api_key: str = "change-me"
+    n8n_send_webhook_url: str = "http://n8n:5678/webhook/send-approved-reply"
     demo_time_scale: float = Field(default=1, gt=0)
     llm_mode: Literal["ollama", "openai_compat", "mock"] = "ollama"
     llm_base_url: str = "http://host.docker.internal:11434"

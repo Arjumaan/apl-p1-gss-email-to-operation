@@ -59,7 +59,7 @@ Pass `{email_id}` to `/pipeline/understand`, `/pipeline/reference`, `/pipeline/r
 
 SLA deadlines start at the email receipt time, with low urgency using the normal SLA. Deadlines and quotation follow-ups are divided by `DEMO_TIME_SCALE`. Information emails get a job reference and the routed status, with no task or draft.
 
-`/pipeline/mark-sent` takes `{draft_id}` as the callback after SMTP success. It requires an approved draft, records its sent timestamp and the email done status, and schedules quotation follow-ups once per job. Dashboard approval and SMTP orchestration belong to their subsequent implementation tasks.
+`/pipeline/mark-sent` takes `{draft_id}` as the callback after SMTP success. It requires an approved draft, records its sent timestamp and the email done status, and schedules quotation follow-ups once per job. Draft approval and retry are exposed through the authenticated draft API described below.
 
 ## Model evaluation
 
@@ -70,3 +70,15 @@ Pass script options through `ARGS`, for example `make eval LLM_MODE=ollama ARGS=
 Dataset rows use `id`, `mailbox`, `from`, `subject`, `body`, optional `in_reply_to`, and `labels` containing `category`, `urgency`, `existing_reference`, and `fields`. Earlier fixtures with `message_id`, `body_text`, and nested `labels.classification` / `labels.quotation` are also accepted. The current dataset contains three synthetic emails, covering quotation, finance, and documentation.
 
 The report includes category accuracy, precision and recall, a confusion matrix, per-field quotation accuracy, Needs Review share, latency, and model/mode. Classification abstentions count as category errors. Quotation extraction is scored on true quotations, with missing extraction counted as incorrect. Metrics without support show N/A. Mock scores verify the harness through label lookup. Real-model quality requires a successful run against the configured endpoint.
+
+## Draft review and delivery
+
+Dashboard clients authenticate with a JWT from `/auth/login`. `GET /drafts` lists pending drafts by default. Set `status` to `pending`, `approved`, `rejected`, or `sent` to filter, or use an empty status to list all drafts.
+
+`PATCH /drafts/{id}` accepts `edited_body` while a draft is pending. Empty or null overrides fall back to the generated body. `POST /drafts/{id}/reject` rejects a pending draft. Approved and sent drafts are immutable through these editing and rejection actions.
+
+`POST /drafts/{id}/approve` records the current user and approval timestamp, commits the approval and audit entry, and calls `N8N_SEND_WEBHOOK_URL` with `X-API-Key` and a 10-second timeout. The recipient comes from the original email sender. The subject uses one Re: prefix and contains the job reference. Both API dispatch and the n8n send guard use the same stored reply content.
+
+When the webhook fails, the API returns 502 and preserves approval. Use `POST /drafts/{id}/retry-send` to retry an approved draft. Repeating approve leaves existing approval and delivery metadata intact and does not dispatch again. Concurrent dispatch requests receive 409 while another request is in progress. Approval commits before the network call so n8n callbacks can acquire the database row locks.
+
+A timeout can occur after SMTP delivery. Check the draft status and n8n execution before retrying to avoid duplicate delivery. A sent draft cannot be retried. `/pipeline/mark-sent` accepts only approved drafts and returns 409 for every other status, including an already-sent draft.

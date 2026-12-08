@@ -21,6 +21,7 @@ from app.services.draft import draft
 from app.services.extract import extract
 from app.services.llm import LLMClient
 from app.services.reference import next_reference
+from app.services.reply import reply_subject
 from app.services.routing import DEPARTMENTS, DRAFT_CATEGORIES
 from app.services.rules import apply_rules, thread_message_ids
 from app.services.sla import due_at
@@ -290,8 +291,11 @@ def create_draft(session: Session, email: Email, client: LLMClient) -> dict[str,
         transition(email, "needs_review")
         record(session, email, "draft", {"status": email.status, "error": result.error})
         return review_result(email)
+    job = session.get(Job, email.job_id)
     row_draft = Draft(
-        email_id=email.id, subject=result.result.subject, body=result.result.body
+        email_id=email.id,
+        subject=reply_subject(email.subject, job.reference_no),
+        body=result.result.body,
     )
     session.add(row_draft)
     session.flush()
@@ -308,8 +312,6 @@ def mark_sent(session: Session, email: Email, draft_id: int) -> dict[str, Any]:
     row = session.scalar(select(Draft).where(Draft.id == draft_id).with_for_update())
     if row is None or row.email_id != email.id:
         raise HTTPException(404, "Draft not found")
-    if row.status == "sent":
-        return {**review_result(email), "draft_id": row.id, "draft_status": row.status}
     if row.status != "approved":
         raise HTTPException(409, "Only approved drafts can be marked sent")
     job = session.scalar(select(Job).where(Job.id == email.job_id).with_for_update())
