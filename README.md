@@ -82,3 +82,15 @@ Dashboard clients authenticate with a JWT from `/auth/login`. `GET /drafts` list
 When the webhook fails, the API returns 502 and preserves approval. Use `POST /drafts/{id}/retry-send` to retry an approved draft. Repeating approve leaves existing approval and delivery metadata intact and does not dispatch again. Concurrent dispatch requests receive 409 while another request is in progress. Approval commits before the network call so n8n callbacks can acquire the database row locks.
 
 A timeout can occur after SMTP delivery. Check the draft status and n8n execution before retrying to avoid duplicate delivery. A sent draft cannot be retried. `/pipeline/mark-sent` accepts only approved drafts and returns 409 for every other status, including an already-sent draft.
+
+## Scheduler behaviour
+
+`POST /scheduler/tick` uses the pipeline API key and returns `{escalated, followups_created}`. An open or in-progress task escalates once its SLA grace period has elapsed, with the grace divided by DEMO_TIME_SCALE. Escalation sets priority high and records an audit entry. Follow-up tasks without an email use the job type to select the SLA.
+
+Due quotation follow-ups create SALES tasks titled `Follow up on quotation <reference> (step N)`. Step 3 has high priority and is assigned to a SALES manager. If none exists, step 3 stays scheduled for a later tick. Job locks and a scheduler transaction lock prevent concurrent ticks or reply processing from creating duplicate follow-up tasks.
+
+When reference linking attaches a newer customer email to the job, scheduled follow-ups are cancelled and audited. The scheduler also checks already-linked replies. A reply must be newer than the email whose sent draft started the chain and have a receipt timestamp after that send. Receipt time falls back to the email creation time. Legacy chains without a recorded send compare against the first email in the job. Cancellation applies to scheduled rows.
+
+For an accelerated demo set `DEMO_TIME_SCALE=1440` in local `infra/.env` and recreate the backend with `make up`. One day becomes one minute, so quotation follow-ups become due at 2, 5, and 10 minutes after sending. Normal quotation task deadlines become 5 seconds, with another 1.25 seconds before escalation. The one-minute n8n schedule picks up eligible work on its next tick.
+
+Tests inject a timezone-aware `now` callable into `process_tick`, `due_at`, and the sent callback service. The scheduler route exposes a `get_clock` dependency for API-level clock control.

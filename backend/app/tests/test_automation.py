@@ -136,7 +136,8 @@ def test_scheduler_escalation_followups_and_replay(api: TestClient) -> None:
         escalation = session.scalar(
             select(Task).where(
                 Task.job_id == result["job_id"],
-                Task.title == "Quotation follow-up 3",
+                Task.title
+                == f"Follow up on quotation {result['reference_no']} (step 3)",
             )
         )
         assert session.get(User, escalation.owner_user_id).role == "manager"

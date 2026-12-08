@@ -24,7 +24,7 @@ from app.services.reference import next_reference
 from app.services.reply import reply_subject
 from app.services.routing import DEPARTMENTS, DRAFT_CATEGORIES
 from app.services.rules import apply_rules, thread_message_ids
-from app.services.sla import due_at
+from app.services.sla import Clock, cancel_followups_for_reply, due_at, utc_now
 
 
 def record(session: Session, email: Email, step: str, detail: dict[str, Any]) -> None:
@@ -165,7 +165,10 @@ def understand(session: Session, email: Email, client: LLMClient) -> dict[str, A
 
 def reference(session: Session, email: Email) -> dict[str, Any]:
     if email.job_id is not None:
-        job = session.get(Job, email.job_id)
+        job = session.scalar(
+            select(Job).where(Job.id == email.job_id).with_for_update()
+        )
+        cancel_followups_for_reply(session, job)
         return {
             **review_result(email),
             "job_id": job.id,
@@ -217,8 +220,10 @@ def reference(session: Session, email: Email) -> dict[str, Any]:
             "job_created",
             {"job_id": job.id, "reference_no": job.reference_no},
         )
+    session.execute(select(Job.id).where(Job.id == job.id).with_for_update())
     email.job_id = job.id
     email.thread_id = job.reference_no
+    cancel_followups_for_reply(session, job)
     record(
         session,
         email,
@@ -308,7 +313,13 @@ def create_draft(session: Session, email: Email, client: LLMClient) -> dict[str,
     }
 
 
-def mark_sent(session: Session, email: Email, draft_id: int) -> dict[str, Any]:
+def mark_sent(
+    session: Session,
+    email: Email,
+    draft_id: int,
+    *,
+    now: Clock = utc_now,
+) -> dict[str, Any]:
     row = session.scalar(select(Draft).where(Draft.id == draft_id).with_for_update())
     if row is None or row.email_id != email.id:
         raise HTTPException(404, "Draft not found")
@@ -316,7 +327,7 @@ def mark_sent(session: Session, email: Email, draft_id: int) -> dict[str, Any]:
         raise HTTPException(409, "Only approved drafts can be marked sent")
     job = session.scalar(select(Job).where(Job.id == email.job_id).with_for_update())
     row.status = "sent"
-    row.sent_at = datetime.now(UTC)
+    row.sent_at = now()
     transition(email, "done")
     if job is not None and job.type == "quotation":
         for step, days in enumerate((2, 5, 10), 1):
