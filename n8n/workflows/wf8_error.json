@@ -1,0 +1,76 @@
+{
+  "id": "gssWf8Error",
+  "name": "WF8 \u00b7 Report workflow errors",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "gss-node-23",
+      "name": "Workflow failed",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/pipeline/error",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-Execution-Id",
+              "value": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { execution_id: String($json.execution?.id ?? $json.trigger?.error?.executionId ?? $json.workflow.id + ':activation'), workflow_id: $json.workflow.id, workflow_name: $json.workflow.name, node: $json.execution?.lastNodeExecuted ?? $json.trigger?.error?.node?.name ?? '', message: $json.execution?.error?.message ?? $json.trigger?.error?.message ?? 'Workflow failed' } }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "gss-node-24",
+      "name": "Log workflow failure",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "gssBackendApi",
+          "name": "GSS Backend API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Workflow failed": {
+      "main": [
+        [
+          {
+            "node": "Log workflow failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata",
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all"
+  },
+  "pinData": {},
+  "tags": []
+}

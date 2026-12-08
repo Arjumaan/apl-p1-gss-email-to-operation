@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.audit import audit
+from app.audit import audit, link_execution
 from app.config import settings
 from app.db import get_db
 from app.models import Draft, Email
@@ -45,6 +45,7 @@ def execute(
     step: str,
     operation: Callable[[Email], dict[str, Any]],
     draft_id: int | None = None,
+    execution_id: str | None = None,
 ) -> dict[str, Any] | JSONResponse:
     try:
         if draft_id is not None:
@@ -58,6 +59,8 @@ def execute(
         )
         if email is None:
             raise HTTPException(404, "Email not found")
+        if execution_id:
+            link_execution(session, execution_id, email.id)
         result = operation(email)
         session.commit()
         return result
@@ -83,6 +86,8 @@ def execute(
                     {"step": step, "detail": detail},
                     session=session,
                 )
+                if execution_id:
+                    link_execution(session, execution_id, email.id)
                 session.commit()
         except Exception:
             session.rollback()
@@ -91,9 +96,15 @@ def execute(
 
 
 @router.post("/ingest", response_model=None)
-def ingest(body: IngestRequest, session: Database) -> dict[str, Any] | JSONResponse:
+def ingest(
+    body: IngestRequest,
+    session: Database,
+    execution_id: Annotated[str | None, Header(alias="X-N8N-Execution-Id")] = None,
+) -> dict[str, Any] | JSONResponse:
     try:
         result = pipeline.ingest(session, body)
+        if execution_id and not result["duplicate"]:
+            link_execution(session, execution_id, result["email_id"])
         session.commit()
         return result
     except HTTPException:
@@ -109,13 +120,17 @@ def ingest(body: IngestRequest, session: Database) -> dict[str, Any] | JSONRespo
 
 @router.post("/understand", response_model=None)
 def understand(
-    body: EmailRequest, session: Database, client: Client
+    body: EmailRequest,
+    session: Database,
+    client: Client,
+    execution_id: Annotated[str | None, Header(alias="X-N8N-Execution-Id")] = None,
 ) -> dict[str, Any] | JSONResponse:
     return execute(
         session,
         body.email_id,
         "understand",
         lambda email: pipeline.understand(session, email, client),
+        execution_id=execution_id,
     )
 
 

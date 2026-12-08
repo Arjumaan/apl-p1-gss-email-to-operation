@@ -1,0 +1,355 @@
+{
+  "id": "gssWf2Understand",
+  "name": "WF2 \u00b7 Understand and route",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "gss-node-8",
+      "name": "From ingest workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/pipeline/understand",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-Execution-Id",
+              "value": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { email_id: $json.email_id } }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "gss-node-9",
+      "name": "Classify and extract",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "gssBackendApi",
+          "name": "GSS Backend API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "gss-condition-9",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "needs_review",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "gss-node-10",
+      "name": "Continue after classification?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/pipeline/reference",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-Execution-Id",
+              "value": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { email_id: $json.email_id } }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "gss-node-11",
+      "name": "Create reference",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "gssBackendApi",
+          "name": "GSS Backend API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "gss-condition-11",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "needs_review",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "gss-node-12",
+      "name": "Continue after reference?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/pipeline/route",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-Execution-Id",
+              "value": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { email_id: $json.email_id } }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "gss-node-13",
+      "name": "Route to department",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "gssBackendApi",
+          "name": "GSS Backend API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "gss-condition-13",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "needs_review",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "gss-node-14",
+      "name": "Continue after routing?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/pipeline/draft",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-Execution-Id",
+              "value": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { email_id: $json.email_id } }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "gss-node-15",
+      "name": "Draft reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "gssBackendApi",
+          "name": "GSS Backend API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "From ingest workflow": {
+      "main": [
+        [
+          {
+            "node": "Classify and extract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify and extract": {
+      "main": [
+        [
+          {
+            "node": "Continue after classification?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Continue after classification?": {
+      "main": [
+        [
+          {
+            "node": "Create reference",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create reference": {
+      "main": [
+        [
+          {
+            "node": "Continue after reference?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Continue after reference?": {
+      "main": [
+        [
+          {
+            "node": "Route to department",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route to department": {
+      "main": [
+        [
+          {
+            "node": "Continue after routing?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Continue after routing?": {
+      "main": [
+        [
+          {
+            "node": "Draft reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata",
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all",
+    "errorWorkflow": "gssWf8Error"
+  },
+  "pinData": {},
+  "tags": []
+}

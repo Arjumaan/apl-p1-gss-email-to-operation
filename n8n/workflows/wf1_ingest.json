@@ -1,0 +1,291 @@
+{
+  "id": "gssWf1Ingest",
+  "name": "WF1 \u00b7 Ingest email",
+  "nodes": [
+    {
+      "parameters": {
+        "mailbox": "INBOX",
+        "postProcessAction": "read",
+        "downloadAttachments": true,
+        "format": "simple",
+        "options": {
+          "customEmailConfig": "[\"UNSEEN\"]",
+          "trackLastMessageId": true
+        }
+      },
+      "id": "gss-node-1",
+      "name": "Sales inbox",
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "credentials": {
+        "imap": {
+          "id": "gssImapSales",
+          "name": "GreenMail Sales"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mailbox": "INBOX",
+        "postProcessAction": "read",
+        "downloadAttachments": true,
+        "format": "simple",
+        "options": {
+          "customEmailConfig": "[\"UNSEEN\"]",
+          "trackLastMessageId": true
+        }
+      },
+      "id": "gss-node-2",
+      "name": "Ops inbox",
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        200
+      ],
+      "credentials": {
+        "imap": {
+          "id": "gssImapOps",
+          "name": "GreenMail Ops"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mailbox": "INBOX",
+        "postProcessAction": "read",
+        "downloadAttachments": true,
+        "format": "simple",
+        "options": {
+          "customEmailConfig": "[\"UNSEEN\"]",
+          "trackLastMessageId": true
+        }
+      },
+      "id": "gss-node-3",
+      "name": "Docs inbox",
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        400
+      ],
+      "credentials": {
+        "imap": {
+          "id": "gssImapDocs",
+          "name": "GreenMail Docs"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/pipeline/map-email",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-Execution-Id",
+              "value": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { raw: $json, mailbox: $('Sales inbox').isExecuted ? 'sales@gss.test' : ($('Ops inbox').isExecuted ? 'ops@gss.test' : 'docs@gss.test'), attachment_names: Object.values($binary ?? {}).map(item => item.fileName).filter(Boolean) } }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "gss-node-4",
+      "name": "Map email fields",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        250,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "gssBackendApi",
+          "name": "GSS Backend API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/pipeline/ingest",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-Execution-Id",
+              "value": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "gss-node-5",
+      "name": "Ingest email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "gssBackendApi",
+          "name": "GSS Backend API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "gss-condition-5",
+              "leftValue": "={{ $json.duplicate }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "gss-node-6",
+      "name": "New email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        750,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "gssWf2Understand",
+          "mode": "id"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "gss-node-7",
+      "name": "Process email",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        1000,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Sales inbox": {
+      "main": [
+        [
+          {
+            "node": "Map email fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ops inbox": {
+      "main": [
+        [
+          {
+            "node": "Map email fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Docs inbox": {
+      "main": [
+        [
+          {
+            "node": "Map email fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map email fields": {
+      "main": [
+        [
+          {
+            "node": "Ingest email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ingest email": {
+      "main": [
+        [
+          {
+            "node": "New email?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New email?": {
+      "main": [
+        [
+          {
+            "node": "Process email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata",
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all",
+    "errorWorkflow": "gssWf8Error"
+  },
+  "pinData": {},
+  "tags": []
+}

@@ -31,7 +31,7 @@ Compose reads the synthetic defaults from `infra/.env.example`. Copy it to `infr
 | `make demo-reset` | Recreate the containers, clear the in-memory mail server, and rerun the seed. PostgreSQL and n8n volumes persist. |
 | `make psql` | Open a PostgreSQL shell. |
 
-Sample emails, classification scoring, and workflow exports are reserved for their implementation tasks. See [AGENTS.md](AGENTS.md) for the contracts and [the demo runbook](docs/DEMO_RUNBOOK.md) for the scaffold walkthrough.
+The current sample dataset contains three synthetic emails. Import and publish the n8n workflows using [the n8n guide](n8n/README.md). See [AGENTS.md](AGENTS.md) for the contracts and [the demo runbook](docs/DEMO_RUNBOOK.md) for the scaffold walkthrough.
 
 ## Demo database and login
 
