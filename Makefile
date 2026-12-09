@@ -2,7 +2,7 @@ ENV_FILE := $(if $(wildcard infra/.env),infra/.env,infra/.env.example)
 COMPOSE := docker compose --env-file "$(ENV_FILE)" -f infra/docker-compose.yml
 BACKEND_RUN := $(COMPOSE) run --rm --no-deps -T -v "$(CURDIR):/workspace" -w /workspace
 
-.PHONY: up down logs seed test eval demo-reset psql
+.PHONY: up down logs seed test eval demo-reset psql api-types
 up:
 	$(COMPOSE) up --build --wait
 
@@ -19,7 +19,7 @@ seed:
 test:
 	$(COMPOSE) exec -T backend python -m pytest -q
 	$(BACKEND_RUN) -e DATABASE_URL=evaluation-does-not-use-database backend python -m pytest -q scripts/test_eval.py
-	$(COMPOSE) exec -T dashboard npm run build
+	$(COMPOSE) run --rm --no-deps -T dashboard npm run build
 
 eval:
 	$(BACKEND_RUN) $(if $(LLM_MODE),-e LLM_MODE=$(LLM_MODE),) backend python scripts/eval.py $(ARGS)
@@ -31,3 +31,6 @@ demo-reset:
 
 psql:
 	$(COMPOSE) exec postgres psql -U gss -d gss
+
+api-types:
+	$(COMPOSE) run --rm --no-deps -T -e OPENAPI_URL=http://backend:8000/openapi.json -e OUTPUT_PATH=/output/schema.d.ts -v "$(CURDIR)/dashboard/src/api:/output" dashboard npm run api-types
