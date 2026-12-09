@@ -23,7 +23,10 @@
         "ready_date": null,
         "incoterm": "FOB"
       }
-    }
+    },
+    "id": "sample-001",
+    "mailbox": "sales@gss.test",
+    "from": "customer001@gss.test"
   },
   {
     "message_id": "<sample-002@gss.test>",
@@ -39,7 +42,10 @@
         "summary": "Customer requests a payment receipt.",
         "confidence": 0.98
       }
-    }
+    },
+    "id": "sample-002",
+    "mailbox": "ops@gss.test",
+    "from": "customer002@gss.test"
   },
   {
     "message_id": "<sample-003@gss.test>",
@@ -55,6 +61,153 @@
         "summary": "Urgent consignee correction on bill of lading.",
         "confidence": 0.97
       }
+    },
+    "id": "sample-003",
+    "mailbox": "docs@gss.test",
+    "from": "customer003@gss.test"
+  },
+  {
+    "id": "sample-004",
+    "message_id": "<sample-004@gss.test>",
+    "mailbox": "ops@gss.test",
+    "from": "customer004@gss.test",
+    "subject": "Track our container arrival",
+    "body_text": "Please check the tracking and arrival status of our shipment.",
+    "labels": {
+      "classification": {
+        "category": "operations",
+        "urgency": "normal",
+        "intent": "request",
+        "customer_name": "Demo Customer 4",
+        "existing_reference": null,
+        "summary": "Track our container arrival",
+        "confidence": 0.96
+      }
     }
+  },
+  {
+    "id": "sample-005",
+    "message_id": "<sample-005@gss.test>",
+    "mailbox": "ops@gss.test",
+    "from": "customer005@gss.test",
+    "subject": "Customs clearance documents",
+    "body_text": "Please advise which documents are needed for customs clearance.",
+    "labels": {
+      "classification": {
+        "category": "customs",
+        "urgency": "normal",
+        "intent": "request",
+        "customer_name": "Demo Customer 5",
+        "existing_reference": null,
+        "summary": "Customs clearance documents",
+        "confidence": 0.96
+      }
+    }
+  },
+  {
+    "id": "sample-006",
+    "message_id": "<sample-006@gss.test>",
+    "mailbox": "ops@gss.test",
+    "from": "customer006@gss.test",
+    "subject": "Urgent damaged cargo report",
+    "body_text": "Our cargo arrived damaged. Please investigate urgently.",
+    "labels": {
+      "classification": {
+        "category": "exception",
+        "urgency": "high",
+        "intent": "request",
+        "customer_name": "Demo Customer 6",
+        "existing_reference": null,
+        "summary": "Urgent damaged cargo report",
+        "confidence": 0.96
+      }
+    }
+  },
+  {
+    "id": "sample-007",
+    "message_id": "<sample-007@gss.test>",
+    "mailbox": "sales@gss.test",
+    "from": "customer007@gss.test",
+    "subject": "Holiday contact update",
+    "body_text": "For your information, our office will be closed on Friday.",
+    "labels": {
+      "classification": {
+        "category": "information",
+        "urgency": "low",
+        "intent": "inform",
+        "customer_name": "Demo Customer 7",
+        "existing_reference": null,
+        "summary": "Holiday contact update",
+        "confidence": 0.96
+      }
+    }
+  },
+  {
+    "id": "sample-008",
+    "message_id": "<sample-008@gss.test>",
+    "mailbox": "sales@gss.test",
+    "from": "customer008@gss.test",
+    "subject": "Quote for Chennai to Hamburg",
+    "body_text": "Please quote for 1 x 20GP of machinery from Chennai to Hamburg.",
+    "labels": {
+      "classification": {
+        "category": "quotation",
+        "urgency": "normal",
+        "intent": "request",
+        "customer_name": "Demo Customer 8",
+        "existing_reference": null,
+        "summary": "Quote for Chennai to Hamburg",
+        "confidence": 0.96
+      },
+      "quotation": {
+        "origin": "Chennai",
+        "destination": "Hamburg",
+        "container_type": "20GP",
+        "quantity": 1,
+        "cargo": "machinery"
+      }
+    }
+  },
+  {
+    "id": "sample-009",
+    "message_id": "<sample-009@gss.test>",
+    "mailbox": "docs@gss.test",
+    "from": "customer009@gss.test",
+    "subject": "Shipping instructions review",
+    "body_text": "Please review the shipping instructions for our export shipment.",
+    "labels": {
+      "classification": {
+        "category": "documentation",
+        "urgency": "normal",
+        "intent": "request",
+        "customer_name": "Demo Customer 9",
+        "existing_reference": null,
+        "summary": "Shipping instructions review",
+        "confidence": 0.96
+      }
+    }
+  },
+  {
+    "id": "sample-010",
+    "message_id": "<sample-010@gss.test>",
+    "mailbox": "sales@gss.test",
+    "from": "customer001@gss.test",
+    "subject": "Re: Quote for 2 x 40HC Chennai to Singapore",
+    "body_text": "Thank you. Please check the shipment booking options for the containers discussed.",
+    "labels": {
+      "classification": {
+        "category": "operations",
+        "urgency": "normal",
+        "intent": "request",
+        "customer_name": "Demo Customer 10",
+        "existing_reference": null,
+        "summary": "Re: Quote for 2 x 40HC Chennai to Singapore",
+        "confidence": 0.96
+      }
+    },
+    "in_reply_to": "<sample-001@gss.test>",
+    "references": [
+      "<sample-001@gss.test>"
+    ]
   }
 ]

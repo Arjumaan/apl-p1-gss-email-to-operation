@@ -1,6 +1,11 @@
 ENV_FILE := $(if $(wildcard infra/.env),infra/.env,infra/.env.example)
 COMPOSE := docker compose --env-file "$(ENV_FILE)" -f infra/docker-compose.yml
 BACKEND_RUN := $(COMPOSE) run --rm --no-deps -T -v "$(CURDIR):/workspace" -w /workspace
+ifeq ($(OS),Windows_NT)
+DEMO_SHELL ?= "C:/Program Files/Git/bin/sh.exe"
+else
+DEMO_SHELL ?= sh
+endif
 
 .PHONY: up down logs seed test eval demo-reset psql api-types
 up:
@@ -18,16 +23,14 @@ seed:
 
 test:
 	$(COMPOSE) exec -T backend python -m pytest -q
-	$(BACKEND_RUN) -e DATABASE_URL=evaluation-does-not-use-database backend python -m pytest -q scripts/test_eval.py
+	$(BACKEND_RUN) -e DATABASE_URL=evaluation-does-not-use-database backend python -m pytest -q scripts/test_eval.py scripts/test_demo.py
 	$(COMPOSE) run --rm --no-deps -T dashboard npm run build
 
 eval:
 	$(BACKEND_RUN) $(if $(LLM_MODE),-e LLM_MODE=$(LLM_MODE),) backend python scripts/eval.py $(ARGS)
 
 demo-reset:
-	$(COMPOSE) down
-	$(MAKE) up
-	$(MAKE) seed
+	$(DEMO_SHELL) scripts/reset_demo.sh $(ARGS)
 
 psql:
 	$(COMPOSE) exec postgres psql -U gss -d gss

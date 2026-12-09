@@ -28,10 +28,10 @@ Compose reads the synthetic defaults from `infra/.env.example`. Copy it to `infr
 | `make seed` | Apply Alembic migrations and insert synthetic demo data. |
 | `make test` | Run the FastAPI health test and build the TypeScript dashboard. |
 | `make eval` | Evaluate model accuracy and save eval_report.md. |
-| `make demo-reset` | Recreate the containers, clear the in-memory mail server, and rerun the seed. PostgreSQL and n8n volumes persist. |
+| `make demo-reset ARGS=--yes` | Purge operational rows, counters, and GreenMail messages, preserving seed tables and n8n configuration. Requires explicit confirmation. |
 | `make psql` | Open a PostgreSQL shell. |
 
-The current sample dataset contains three synthetic emails. Import and publish the n8n workflows using [the n8n guide](n8n/README.md). See [AGENTS.md](AGENTS.md) for the contracts and [the demo runbook](docs/DEMO_RUNBOOK.md) for the scaffold walkthrough.
+The current sample dataset contains ten labelled synthetic emails, including a threaded reply. Import and publish the n8n workflows using [the n8n guide](n8n/README.md). See [AGENTS.md](AGENTS.md) for the contracts and [the demo runbook](docs/DEMO_RUNBOOK.md) for the scaffold walkthrough.
 
 ## Demo database and login
 
