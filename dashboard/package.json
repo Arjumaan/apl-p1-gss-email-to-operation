@@ -7,7 +7,8 @@
     "dev": "vite --host 0.0.0.0 --port 5173 --strictPort",
     "build": "tsc --noEmit && vite build",
     "lint": "eslint src",
-    "api-types": "node scripts/generate-api-types.mjs"
+    "api-types": "node scripts/generate-api-types.mjs",
+    "test:smoke": "playwright test"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.66.0",
@@ -19,13 +20,13 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.65.2",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^5.1.0",
     "autoprefixer": "^10.4.20",
     "eslint": "^9.39.5",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "msw": "^3.0.10",
     "openapi-typescript": "^7.13.0",
     "postcss": "^8.5.0",
     "prettier": "^3.10.2",
@@ -33,10 +34,5 @@
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.75.0",
     "vite": "^7.3.0"
-  },
-  "msw": {
-    "workerDirectory": [
-      "public"
-    ]
   }
 }

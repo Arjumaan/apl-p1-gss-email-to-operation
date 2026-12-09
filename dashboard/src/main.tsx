@@ -5,15 +5,8 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { queryClient } from "./api/client";
 import "./style.css";
+import "./live.css";
 async function bootstrap() {
-  if (import.meta.env.DEV) {
-    try {
-      const { startMocks } = await import("./mocks/browser");
-      await startMocks();
-    } catch (error) {
-      console.warn("Preview data unavailable", error);
-    }
-  }
   ReactDOM.createRoot(document.getElementById("root")!).render(
     <React.StrictMode>
       <QueryClientProvider client={queryClient}>

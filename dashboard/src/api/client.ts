@@ -1,7 +1,6 @@
 import createClient from "openapi-fetch";
 import { QueryClient } from "@tanstack/react-query";
 import type { paths } from "./schema";
-import type { PendingPaths } from "./contracts";
 import { getSession, setSession } from "../auth";
 export const baseUrl = (import.meta.env.VITE_API_URL || "/api").replace(
   /\/$/,
@@ -12,7 +11,16 @@ export const queryClient = new QueryClient({
     queries: { retry: false, staleTime: 2000, refetchOnWindowFocus: true },
   },
 });
-export const api = createClient<paths & PendingPaths>({ baseUrl });
+export const api = createClient<paths>({ baseUrl });
+export const branchApi = createClient<paths>({ baseUrl });
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    public status: number,
+  ) {
+    super(message);
+  }
+}
 api.use({
   onRequest({ request }) {
     const token = getSession()?.token;
@@ -41,7 +49,7 @@ export function unwrap<T>(result: {
       typeof error.detail === "string"
         ? error.detail
         : "Request failed (" + result.response.status + "). Please try again.";
-    throw new Error(detail);
+    throw new ApiError(detail, result.response.status);
   }
   return result.data;
 }

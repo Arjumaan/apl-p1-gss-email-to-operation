@@ -1,14 +1,6 @@
 import type { ReactNode } from "react";
 import { useEffect, useRef } from "react";
 import { AlertCircle, Inbox, X } from "lucide-react";
-import { isPreview } from "./mocks/status";
-export function Preview({ path }: { path: string }) {
-  return isPreview(path) ? (
-    <div className="preview">
-      Preview data · This API route is being built. All examples are synthetic.
-    </div>
-  ) : null;
-}
 export function State({
   loading,
   error,
@@ -53,17 +45,24 @@ export function Modal({
   title,
   children,
   close,
+  drawer = false,
 }: {
   title: string;
   children: ReactNode;
   close: () => void;
+  drawer?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     ref.current?.showModal();
   }, []);
   return (
-    <dialog ref={ref} onCancel={close} aria-labelledby="dialog-title">
+    <dialog
+      ref={ref}
+      className={drawer ? "email-drawer" : ""}
+      onCancel={close}
+      aria-labelledby="dialog-title"
+    >
       <header>
         <h2 id="dialog-title">{title}</h2>
         <button

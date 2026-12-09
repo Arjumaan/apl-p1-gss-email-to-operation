@@ -23,7 +23,9 @@ import {
 import { api, queryClient, unwrap } from "./api/client";
 import { setSession, useSession, type User } from "./auth";
 import { useHealth, useOnline } from "./api/hooks";
-import { Boards, Approvals, NeedsReview, Manager, Settings } from "./pages";
+import { Boards, NeedsReview, Manager, Settings } from "./pages";
+import { Approvals } from "./Approvals";
+import { BranchScreen } from "./BranchScreen";
 const nav = [
   { to: "/boards", label: "Boards", icon: ClipboardList },
   { to: "/approvals", label: "Approvals", icon: FileCheck2 },
@@ -330,12 +332,12 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      <Route path="/branch-screen" element={<BranchScreen />} />
       <Route element={<Protected />}>
         <Route index element={<Navigate to="/boards" replace />} />
         <Route path="/boards" element={<Boards />} />
         <Route path="/approvals" element={<Approvals />} />
         <Route path="/needs-review" element={<NeedsReview />} />
-        <Route path="/branch-screen" element={<Boards branch />} />
         <Route path="/manager" element={<ManagerGuard />} />
         <Route path="/settings" element={<Settings />} />
         <Route

@@ -1,11 +1,17 @@
 import { useState } from "react";
-import { ArrowUpRight, Clock3, ShieldCheck } from "lucide-react";
-import { departments } from "./api/contracts";
-import { useTasks, useDrafts, useReview, useOverview } from "./api/hooks";
-import { baseUrl, queryClient } from "./api/client";
-import { useSession, setSession } from "./auth";
-import { Heading, Modal, Preview, Priority, Stat, State } from "./components";
-function DepartmentSelect({
+import { Clock3 } from "lucide-react";
+import { departments, type Task } from "./api/contracts";
+import {
+  useTasks,
+  useReview,
+  useOverview,
+  useTaskUpdate,
+  useSettings,
+  useClock,
+} from "./api/hooks";
+import { Heading, Priority, Stat, State } from "./components";
+import { EmailDrawer, CategoryPicker } from "./EmailDrawer";
+export function DepartmentSelect({
   value,
   change,
 }: {
@@ -15,7 +21,11 @@ function DepartmentSelect({
   return (
     <label className="filter">
       Department
-      <select value={value} onChange={(e) => change(e.target.value)}>
+      <select
+        aria-label="Department"
+        value={value}
+        onChange={(e) => change(e.target.value)}
+      >
         <option value="">All departments</option>
         {departments.map((d) => (
           <option key={d}>{d}</option>
@@ -24,34 +34,91 @@ function DepartmentSelect({
     </label>
   );
 }
-function dueLabel(date: string) {
-  const minutes = Math.ceil((new Date(date).getTime() - Date.now()) / 60000);
-  return minutes < 0
-    ? Math.abs(minutes) + "m overdue"
+export function dueLabel(date: string | null | undefined, now: number) {
+  if (!date) return "No due time";
+  const difference = new Date(date).getTime() - now;
+  const minutes = Math.ceil(Math.abs(difference) / 60000);
+  return difference < 0
+    ? minutes + "m overdue"
     : minutes < 60
       ? "Due in " + minutes + "m"
       : "Due in " + Math.ceil(minutes / 60) + "h";
 }
-export function Boards({ branch = false }: { branch?: boolean }) {
-  const session = useSession();
-  const [department, setDepartment] = useState(
-    branch ? "" : session?.user.department || "",
+function TaskCard({ task, open }: { task: Task; open: (id: number) => void }) {
+  const update = useTaskUpdate(task.id);
+  const now = useClock();
+  const overdue =
+    task.status !== "done" &&
+    !!task.due_at &&
+    new Date(task.due_at).getTime() < now;
+  return (
+    <article className="task-card" data-testid="task-card">
+      <div className="card-top">
+        <span className="reference">{task.reference_no || "No reference"}</span>
+        <Priority value={task.priority || "normal"} />
+      </div>
+      <button
+        className="card-open"
+        disabled={!task.email_id}
+        onClick={() => task.email_id && open(task.email_id)}
+      >
+        <h3>{task.title || "Untitled task"}</h3>
+      </button>
+      <p>{task.customer_name || "Customer not recorded"}</p>
+      <footer>
+        <span className="tag">{task.department}</span>
+        <span className={overdue ? "badge overdue-badge" : "muted"}>
+          <Clock3 size={13} />
+          {task.status === "done" ? "Completed" : dueLabel(task.due_at, now)}
+        </span>
+      </footer>
+      {task.due_at && (
+        <p className="due-exact">{new Date(task.due_at).toLocaleString()}</p>
+      )}
+      {task.escalated && (
+        <p className="escalation">Escalated · needs attention</p>
+      )}
+      {task.status !== "done" && (
+        <div className="actions">
+          {task.status === "open" && (
+            <button
+              className="button secondary"
+              disabled={update.isPending}
+              onClick={() => update.mutate("in_progress")}
+            >
+              Start
+            </button>
+          )}
+          <button
+            className="button"
+            disabled={update.isPending}
+            onClick={() => update.mutate("done")}
+          >
+            Done
+          </button>
+        </div>
+      )}
+      {update.error && (
+        <p role="alert" className="form-error">
+          {update.error.message}
+        </p>
+      )}
+    </article>
   );
+}
+export function Boards() {
+  const [department, setDepartment] = useState("");
+  const [selected, select] = useState<number | null>(null);
   const query = useTasks(department);
   const tasks = query.data || [];
   return (
     <>
       <Heading
-        title={branch ? "Branch screen" : "Department boards"}
-        text={
-          branch
-            ? "A shared view of the work moving through GSS."
-            : "A clear view of what needs attention, and what’s moving forward."
-        }
+        title="Department boards"
+        text="Live work across the team. Open a card to see the email and AI understanding."
       >
         <DepartmentSelect value={department} change={setDepartment} />
       </Heading>
-      <Preview path="/tasks" />
       <div className="stats">
         <Stat
           label="Active work"
@@ -68,11 +135,7 @@ export function Boards({ branch = false }: { branch?: boolean }) {
           label="Completed"
           value={tasks.filter((t) => t.status === "done").length}
         />
-        <Stat
-          label="Refresh interval"
-          value="3 sec"
-          hint="Updates automatically"
-        />
+        <Stat label="Refresh interval" value="3 sec" />
       </div>
       <State
         loading={query.isPending}
@@ -82,133 +145,35 @@ export function Boards({ branch = false }: { branch?: boolean }) {
           void query.refetch();
         }}
       >
-        {branch ? (
-          <div className="panel branch-table">
-            <div className="table-row table-head">
-              <span>Reference / customer</span>
-              <span>Work</span>
-              <span>Department</span>
-              <span>Priority / due</span>
-            </div>
-            {tasks
-              .filter((t) => t.status !== "done")
-              .map((t) => (
-                <div className="table-row" key={t.id}>
-                  <div>
-                    <strong>{t.reference_no}</strong>
-                    <p>{t.customer_name}</p>
-                  </div>
-                  <div>
-                    {t.title}
-                    <p className="muted">{t.status.replace("_", " ")}</p>
-                  </div>
-                  <span className="tag">{t.department}</span>
-                  <div>
-                    <Priority value={t.priority} />
-                    <p>{dueLabel(t.due_at)}</p>
-                  </div>
-                </div>
-              ))}
-          </div>
-        ) : (
-          <div className="board">
-            {(["open", "in_progress", "done"] as const).map((status) => (
-              <section className="column" key={status}>
-                <header>
-                  <h2>
-                    {status === "open"
-                      ? "To do"
-                      : status === "in_progress"
-                        ? "In progress"
-                        : "Completed"}
-                  </h2>
-                  <span className="count">
-                    {tasks.filter((t) => t.status === status).length}
-                  </span>
-                </header>
-                {tasks
-                  .filter((t) => t.status === status)
-                  .map((t) => (
-                    <article className="task-card" key={t.id}>
-                      <div className="card-top">
-                        <span className="reference">{t.reference_no}</span>
-                        <Priority value={t.priority} />
-                      </div>
-                      <h3>{t.title}</h3>
-                      <p>{t.customer_name}</p>
-                      <footer>
-                        <span className="tag">{t.department}</span>
-                        <span className={t.escalated ? "overdue" : "muted"}>
-                          <Clock3 size={13} />
-                          {status === "done" ? "Completed" : dueLabel(t.due_at)}
-                        </span>
-                      </footer>
-                      {t.escalated && (
-                        <div className="escalation">
-                          Escalated · needs attention
-                        </div>
-                      )}
-                    </article>
-                  ))}
-                {!tasks.some((t) => t.status === status) && (
-                  <p className="column-empty">No work in this column</p>
-                )}
-              </section>
-            ))}
-          </div>
-        )}
-      </State>
-    </>
-  );
-}
-export function Approvals() {
-  const query = useDrafts();
-  const [selected, select] = useState<number | null>(null);
-  const draft = query.data?.find((d) => d.id === selected);
-  return (
-    <>
-      <Heading
-        title="Approvals"
-        text="A human decision before every reply. Review the drafts waiting for attention."
-      />
-      <div className="notice">
-        <ShieldCheck size={18} />
-        Every outgoing email requires approval.
-      </div>
-      <State
-        loading={query.isPending}
-        error={query.error}
-        empty={!query.data?.length}
-        retry={() => {
-          void query.refetch();
-        }}
-      >
-        <div className="list">
-          {query.data?.map((d) => (
-            <article className="panel draft-card" key={d.id}>
-              <div>
-                <span className="tag">Pending approval</span>
-                <h2>{d.subject || "Untitled draft"}</h2>
-                <p>{(d.edited_body || d.body || "").slice(0, 180)}</p>
-              </div>
-              <button className="button secondary" onClick={() => select(d.id)}>
-                View draft <ArrowUpRight size={16} />
-              </button>
-            </article>
+        <div className="board">
+          {(["open", "in_progress", "done"] as const).map((status) => (
+            <section className="column" key={status}>
+              <header>
+                <h2>
+                  {status === "open"
+                    ? "Open"
+                    : status === "in_progress"
+                      ? "In progress"
+                      : "Done"}
+                </h2>
+                <span className="count">
+                  {tasks.filter((t) => t.status === status).length}
+                </span>
+              </header>
+              {tasks
+                .filter((t) => t.status === status)
+                .map((task) => (
+                  <TaskCard key={task.id} task={task} open={select} />
+                ))}
+              {!tasks.some((t) => t.status === status) && (
+                <p className="column-empty">No work in this column</p>
+              )}
+            </section>
           ))}
         </div>
       </State>
-      {draft && (
-        <Modal
-          title={draft.subject || "Draft preview"}
-          close={() => select(null)}
-        >
-          <p className="notice">
-            Read-only preview · editing and approval controls will be added in
-            the approvals task.
-          </p>
-          <p className="email-body">{draft.edited_body || draft.body}</p>
-        </Modal>
+      {selected !== null && (
+        <EmailDrawer key={selected} id={selected} close={() => select(null)} />
       )}
     </>
   );
@@ -216,14 +181,12 @@ export function Approvals() {
 export function NeedsReview() {
   const query = useReview();
   const [selected, select] = useState<number | null>(null);
-  const email = query.data?.find((e) => e.id === selected);
   return (
     <>
       <Heading
         title="Needs review"
-        text="A little context from your team can help these emails find the right place."
+        text="Choose the right category and resume processing. Your correction is recorded."
       />
-      <Preview path="/emails" />
       <State
         loading={query.isPending}
         error={query.error}
@@ -233,45 +196,43 @@ export function NeedsReview() {
         }}
       >
         <div className="list">
-          {query.data?.map((e) => (
-            <article className="panel draft-card" key={e.id}>
-              <div>
-                <span className="tag">
-                  Low confidence · {Math.round(e.confidence * 100)}%
-                </span>
-                <h2>{e.subject}</h2>
-                <p>{e.from_addr}</p>
-              </div>
-              <button className="button secondary" onClick={() => select(e.id)}>
-                View email <ArrowUpRight size={16} />
+          {query.data?.map((email) => (
+            <article className="panel review-card" key={email.id}>
+              <button className="card-open" onClick={() => select(email.id)}>
+                <h2>{email.subject || "No subject"}</h2>
               </button>
+              <p>
+                {email.from_addr} ·{" "}
+                {email.confidence == null
+                  ? "AI could not classify"
+                  : Math.round(email.confidence * 100) + "% confidence"}
+              </p>
+              <CategoryPicker
+                id={email.id}
+                current={email.category ?? null}
+                review
+              />
             </article>
           ))}
         </div>
       </State>
-      {email && (
-        <Modal title={email.subject} close={() => select(null)}>
-          <p className="muted">From {email.from_addr}</p>
-          <p className="email-body">{email.body_text}</p>
-          <p className="notice">
-            Read-only preview · category correction controls are coming with the
-            review workflow.
-          </p>
-        </Modal>
+      {selected !== null && (
+        <EmailDrawer key={selected} id={selected} close={() => select(null)} />
       )}
     </>
   );
 }
 export function Manager() {
+  const now = useClock();
   const query = useOverview();
   const data = query.data;
+  const [selected, select] = useState<number | null>(null);
   return (
     <>
       <Heading
         title="Manager overview"
-        text="See the pace of work across departments and where your team needs support."
+        text="Live workload, response times, and work that needs attention."
       />
-      <Preview path="/stats/overview" />
       <State
         loading={query.isPending}
         error={query.error}
@@ -285,10 +246,16 @@ export function Manager() {
             <div className="stats">
               <Stat label="Emails processed" value={data.emails_processed} />
               <Stat label="Pending work" value={data.pending} />
-              <Stat label="Overdue" value={data.overdue} />
+              <Stat label="Overdue tasks" value={data.overdue} />
+              <Stat label="Needs review" value={data.needs_review} />
               <Stat
                 label="Average response"
-                value={data.average_response_minutes + " min"}
+                value={
+                  data.average_response_minutes == null
+                    ? "—"
+                    : data.average_response_minutes + " min"
+                }
+                hint="Received to sent; sent replies only"
               />
             </div>
             <section className="panel department-summary">
@@ -296,79 +263,147 @@ export function Manager() {
               {Object.entries(data.by_department).map(([dept, count]) => (
                 <div className="department-row" key={dept}>
                   <strong>{dept}</strong>
-                  <div className="bar-track">
-                    <div
-                      style={{
-                        width:
-                          Math.min(
-                            100,
-                            (count /
-                              Math.max(
-                                1,
-                                ...Object.values(data.by_department),
-                              )) *
-                              100,
-                          ) + "%",
-                      }}
+                  <svg
+                    viewBox="0 0 500 24"
+                    role="img"
+                    aria-label={dept + ": " + count + " active tasks"}
+                  >
+                    <rect width="500" height="24" rx="8" fill="#e8eee2" />
+                    <rect
+                      width={
+                        (count /
+                          Math.max(1, ...Object.values(data.by_department))) *
+                        500
+                      }
+                      height="24"
+                      rx="8"
+                      fill="#3a7353"
                     />
-                  </div>
+                  </svg>
                   <span>{count}</span>
                 </div>
               ))}
+            </section>
+            <section className="panel overdue-panel">
+              <h2>Overdue tasks</h2>
+              {data.overdue_tasks.length ? (
+                <ul>
+                  {data.overdue_tasks.map((task) => (
+                    <li key={task.id}>
+                      <button
+                        className="card-open"
+                        disabled={!task.email_id}
+                        onClick={() => task.email_id && select(task.email_id)}
+                      >
+                        {task.reference_no} · {task.title}
+                      </button>
+                      <span className="badge overdue-badge">
+                        {dueLabel(task.due_at, now)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="muted">No overdue tasks.</p>
+              )}
+            </section>
+          </>
+        )}
+      </State>
+      {selected !== null && (
+        <EmailDrawer key={selected} id={selected} close={() => select(null)} />
+      )}
+    </>
+  );
+}
+export function Settings() {
+  const query = useSettings();
+  const data = query.data;
+  return (
+    <>
+      <Heading
+        title="Settings"
+        text="Read-only configuration mockup. Changes to these settings are not available in this MVP."
+      />
+      <State
+        loading={query.isPending}
+        error={query.error}
+        empty={!data}
+        retry={() => {
+          void query.refetch();
+        }}
+      >
+        {data && (
+          <>
+            <div className="settings-grid">
+              <section className="panel">
+                <h2>Mailboxes</h2>
+                {data.mailboxes.map((mailbox) => (
+                  <div className="config-row" key={mailbox.address}>
+                    <strong>{mailbox.address}</strong>
+                    <span>
+                      {mailbox.department_hint} ·{" "}
+                      {mailbox.active ? "Active" : "Inactive"}
+                    </span>
+                  </div>
+                ))}
+              </section>
+              <section className="panel">
+                <h2>Categories and routing</h2>
+                {Object.entries(data.categories).map(([category, dept]) => (
+                  <div className="config-row" key={category}>
+                    <span className="capitalize">{category}</span>
+                    <strong>{dept}</strong>
+                  </div>
+                ))}
+              </section>
+              <section className="panel">
+                <h2>Reference format</h2>
+                <p className="reference-format">{data.reference_format}</p>
+                <p className="muted">Sequence per department, per year.</p>
+              </section>
+              <section className="panel">
+                <h2>Demo clock</h2>
+                <p className="reference-format">{data.demo_time_scale}×</p>
+                <p className="muted">
+                  SLA and follow-up intervals are divided by this scale.
+                </p>
+              </section>
+            </div>
+            <section className="panel sla-panel">
+              <h2>SLA rules</h2>
+              <div className="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Priority</th>
+                      <th>Due (minutes)</th>
+                      <th>Escalate after overdue (minutes)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.sla_rules.map((rule) => (
+                      <tr key={rule.category + rule.priority}>
+                        <td className="capitalize">{rule.category}</td>
+                        <td>
+                          <Priority value={rule.priority} />
+                        </td>
+                        <td>{rule.due_minutes}</td>
+                        <td>{rule.escalate_after_minutes}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
               <p className="muted">
-                {data.needs_review} emails need a human review.
+                Information emails create no task. Low urgency uses the normal
+                SLA.
               </p>
             </section>
           </>
         )}
       </State>
-    </>
-  );
-}
-export function Settings() {
-  const session = useSession();
-  return (
-    <>
-      <Heading title="Settings" text="Your account and workspace connection." />
-      <div className="settings-grid">
-        <section className="panel">
-          <h2>Your account</h2>
-          <dl>
-            <dt>Name</dt>
-            <dd>{session?.user.name}</dd>
-            <dt>Email</dt>
-            <dd>{session?.user.email}</dd>
-            <dt>Role</dt>
-            <dd className="capitalize">{session?.user.role}</dd>
-            <dt>Department</dt>
-            <dd>{session?.user.department || "All departments"}</dd>
-          </dl>
-          <button
-            className="button secondary"
-            onClick={() => {
-              setSession(null);
-              queryClient.clear();
-            }}
-          >
-            Sign out
-          </button>
-        </section>
-        <section className="panel">
-          <h2>Workspace</h2>
-          <dl>
-            <dt>API base URL</dt>
-            <dd>{baseUrl}</dd>
-            <dt>Boards and approvals</dt>
-            <dd>Refresh every 3 seconds</dd>
-            <dt>Session</dt>
-            <dd>Stored in this browser tab</dd>
-          </dl>
-          <p className="muted">
-            Preview data is labelled on screens whose backend routes are still
-            being built. Login and approvals use the live API.
-          </p>
-        </section>
-      </div>
     </>
   );
 }

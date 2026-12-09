@@ -68,9 +68,9 @@ documentation to DOCS, and other categories to the OPS intake inbox.
 
 n8n's WF1 and WF2 execution views should show successful ingest and processing.
 Sign in at http://localhost:5173 with a seeded demo account and open Approvals
-for real pending drafts. Boards, Needs Review and Manager still use labelled
-preview responses while their backend APIs are being implemented; do not use
-those previews as evidence of SMTP ingestion.
+for real pending drafts. Boards, Needs Review and Manager now use the live API.
+See [dashboard usage and smoke tests](../dashboard/README.md) for task actions,
+manual review, approval, and read-only Branch Screen links.
 
 GET http://localhost:8000/drafts?status=pending with a demo JWT shows generated
 drafts. Information messages intentionally create no task or draft.

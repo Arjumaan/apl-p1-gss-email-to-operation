@@ -14,7 +14,7 @@ curl http://localhost:8000/health
 docker stats --no-stream
 ```
 
-Open the [dashboard](http://localhost:5173) to see the Operations API connection. Open [n8n](http://localhost:5678) to create the local owner account on first use. Modern n8n uses owner-account authentication. The Compose file passes through the requested legacy basic-auth variables, which modern releases ignore.
+Open the [dashboard](http://localhost:5173) and sign in with a seeded demo account to see live department boards and approvals. Open [n8n](http://localhost:5678) to create the local owner account on first use. Modern n8n uses owner-account authentication. The Compose file passes through the requested legacy basic-auth variables, which modern releases ignore.
 
 Compose reads the synthetic defaults from `infra/.env.example`. Copy it to `infra/.env` for local overrides. Keep database credentials in `DATABASE_URL` and `POSTGRES_PASSWORD` consistent if overriding them. The five default containers have a combined memory limit of 1,664 MiB. GreenMail accepts synthetic SMTP on localhost:3025 and IMAP on localhost:3143.
 
@@ -26,7 +26,7 @@ Compose reads the synthetic defaults from `infra/.env.example`. Copy it to `infr
 | `make down` | Stop the project and retain named volumes. |
 | `make logs` | Follow service logs. |
 | `make seed` | Apply Alembic migrations and insert synthetic demo data. |
-| `make test` | Run the FastAPI health test and build the TypeScript dashboard. |
+| `make test` | Run backend and script tests against a disposable database, then build the dashboard. |
 | `make eval` | Evaluate model accuracy and save eval_report.md. |
 | `make demo-reset ARGS=--yes` | Purge operational rows, counters, and GreenMail messages, preserving seed tables and n8n configuration. Requires explicit confirmation. |
 | `make psql` | Open a PostgreSQL shell. |
@@ -94,3 +94,7 @@ When reference linking attaches a newer customer email to the job, scheduled fol
 For an accelerated demo set `DEMO_TIME_SCALE=1440` in local `infra/.env` and recreate the backend with `make up`. One day becomes one minute, so quotation follow-ups become due at 2, 5, and 10 minutes after sending. Normal quotation task deadlines become 5 seconds, with another 1.25 seconds before escalation. The one-minute n8n schedule picks up eligible work on its next tick.
 
 Tests inject a timezone-aware `now` callable into `process_tick`, `due_at`, and the sent callback service. The scheduler route exposes a `get_clock` dependency for API-level clock control.
+
+## Live operations screens
+
+See [dashboard usage](dashboard/README.md) for real task boards, email details, category correction, approvals, review, manager statistics, settings and public read-only Branch Screen links. Run frontend checks with npm run build and npm run lint in dashboard/. The Playwright smoke suite is npm run test:smoke and requires the local demo environment variables documented there.
