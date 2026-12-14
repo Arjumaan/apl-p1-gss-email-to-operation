@@ -1,0 +1,6 @@
+ Container gss-dashboard-run-79fb15b8b7ea Creating 
+ Container gss-dashboard-run-79fb15b8b7ea Created 
+
+> gss-dashboard@0.1.0 lint
+> eslint src
+

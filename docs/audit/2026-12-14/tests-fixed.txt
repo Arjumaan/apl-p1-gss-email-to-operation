@@ -1,0 +1,137 @@
+docker compose --env-file "infra/.env" -f infra/docker-compose.yml exec -T backend python -m pytest -q
+..........................s...F......................................... [ 74%]
+.....F...FF..............                                                [100%]
+=================================== FAILURES ===================================
+________________ test_scheduler_escalation_followups_and_replay ________________
+
+api = <starlette.testclient.TestClient object at 0x75b825fe0bf0>
+
+    def test_scheduler_escalation_followups_and_replay(api: TestClient) -> None:
+        result = post(api, "process-all", ingest(api)["email_id"])
+        with db.SessionLocal.begin() as session:
+            task = session.get(Task, result["task_id"])
+            task.due_at = datetime.now(UTC) - timedelta(hours=4)
+            for step in (1, 2, 3):
+                session.add(
+                    Followup(
+                        job_id=result["job_id"],
+                        step=step,
+                        due_at=datetime.now(UTC) - timedelta(minutes=1),
+                    )
+                )
+        response = api.post("/scheduler/tick")
+        assert response.status_code == 200
+        assert response.json()["escalated"] >= 1
+        assert response.json()["followups_created"] >= 3
+>       assert api.post("/scheduler/tick").json() == {
+            "escalated": 0,
+            "followups_created": 0,
+        }
+E       AssertionError: assert {'escalated':...s_created': 0} == {'escalated':...s_created': 0}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'escalated': 2} != {'escalated': 0}
+E         Use -v to get more diff
+
+app/tests/test_automation.py:126: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+Seed complete: 7 departments, 3 mailboxes, 6 users, 12 SLA rules.
+_______________________ test_sla_and_attachment_storage ________________________
+
+api = <starlette.testclient.TestClient object at 0x75b824a92240>
+
+    def test_sla_and_attachment_storage(api: TestClient) -> None:
+        email_id = ingest(api, "Urgent quotation", attachment_names=["synthetic.pdf"])[
+            "email_id"
+        ]
+        result = post(api, "process-all", email_id)
+        with db.SessionLocal() as session:
+            email = session.get(Email, email_id)
+            task = session.get(Task, result["task_id"])
+            assert email.has_attachments
+            assert task.department == "SALES"
+>           assert task.due_at - email.received_at == timedelta(minutes=60)
+E           AssertionError: assert (datetime.datetime(2026, 12, 7, 8, 0, 2, 500000, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')) - datetime.datetime(2026, 12, 7, 8, 0, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC'))) == datetime.timedelta(seconds=3600)
+E            +  where datetime.datetime(2026, 12, 7, 8, 0, 2, 500000, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')) = <app.models.Task object at 0x75b8241515e0>.due_at
+E            +  and   datetime.datetime(2026, 12, 7, 8, 0, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')) = <app.models.Email object at 0x75b824151040>.received_at
+E            +  and   datetime.timedelta(seconds=3600) = timedelta(minutes=60)
+
+app/tests/test_pipeline.py:246: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+Seed complete: 7 departments, 3 mailboxes, 6 users, 12 SLA rules.
+___________________ test_escalation_boundary_and_once[open] ____________________
+
+api = <starlette.testclient.TestClient object at 0x75b824ad4e30>
+clock = Clock(current=datetime.datetime(2026, 1, 1, 0, 29, 59, 999999, tzinfo=datetime.timezone.utc))
+make_job = <function make_job.<locals>.create at 0x75b824a96f20>
+status = 'open'
+
+    @pytest.mark.parametrize("status", ["open", "in_progress", "done"])
+    def test_escalation_boundary_and_once(
+        api: TestClient,
+        clock: Clock,
+        make_job: Callable[[], State],
+        status: str,
+    ) -> None:
+        state = make_job()
+        with db.SessionLocal.begin() as session:
+            session.get(Task, state.task_id).status = status
+        clock.current = START + timedelta(minutes=30) - timedelta(microseconds=1)
+>       assert tick(api)["escalated"] == 0
+E       assert 1 == 0
+
+app/tests/test_scheduler.py:139: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+Seed complete: 7 departments, 3 mailboxes, 6 users, 12 SLA rules.
+________________ test_escalation_boundary_and_once[in_progress] ________________
+
+api = <starlette.testclient.TestClient object at 0x75b824aaf3b0>
+clock = Clock(current=datetime.datetime(2026, 1, 1, 0, 29, 59, 999999, tzinfo=datetime.timezone.utc))
+make_job = <function make_job.<locals>.create at 0x75b824a95b20>
+status = 'in_progress'
+
+    @pytest.mark.parametrize("status", ["open", "in_progress", "done"])
+    def test_escalation_boundary_and_once(
+        api: TestClient,
+        clock: Clock,
+        make_job: Callable[[], State],
+        status: str,
+    ) -> None:
+        state = make_job()
+        with db.SessionLocal.begin() as session:
+            session.get(Task, state.task_id).status = status
+        clock.current = START + timedelta(minutes=30) - timedelta(microseconds=1)
+>       assert tick(api)["escalated"] == 0
+E       assert 1 == 0
+
+app/tests/test_scheduler.py:139: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+Seed complete: 7 departments, 3 mailboxes, 6 users, 12 SLA rules.
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+app/tests/test_dashboard.py: 10 warnings
+app/tests/test_database.py: 1 warning
+app/tests/test_demo_safety.py: 2 warnings
+app/tests/test_drafts.py: 9 warnings
+  /usr/local/lib/python3.12/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 9 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+app/tests/test_dashboard.py: 9 warnings
+app/tests/test_database.py: 2 warnings
+app/tests/test_demo_safety.py: 3 warnings
+app/tests/test_drafts.py: 11 warnings
+  /usr/local/lib/python3.12/site-packages/jwt/api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 9 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED app/tests/test_automation.py::test_scheduler_escalation_followups_and_replay
+FAILED app/tests/test_pipeline.py::test_sla_and_attachment_storage - Assertio...
+FAILED app/tests/test_scheduler.py::test_escalation_boundary_and_once[open]
+FAILED app/tests/test_scheduler.py::test_escalation_boundary_and_once[in_progress]
+4 failed, 92 passed, 1 skipped, 48 warnings in 131.08s (0:02:11)
+make: *** [test] Error 1

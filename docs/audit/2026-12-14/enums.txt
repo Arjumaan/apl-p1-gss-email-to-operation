@@ -1,0 +1,7 @@
+CATEGORY_VALUES ['quotation', 'operations', 'documentation', 'finance', 'customs', 'exception', 'information']
+URGENCY_VALUES ['low', 'normal', 'high']
+drafts CHECK ((status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text, 'sent'::text])))
+emails CHECK ((status = ANY (ARRAY['new'::text, 'understood'::text, 'routed'::text, 'drafted'::text, 'needs_review'::text, 'done'::text, 'error'::text])))
+followups CHECK ((status = ANY (ARRAY['scheduled'::text, 'task_created'::text, 'cancelled'::text])))
+tasks CHECK ((status = ANY (ARRAY['open'::text, 'in_progress'::text, 'done'::text])))
+users CHECK ((role = ANY (ARRAY['staff'::text, 'manager'::text, 'admin'::text])))

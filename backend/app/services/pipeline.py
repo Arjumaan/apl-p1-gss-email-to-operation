@@ -23,7 +23,7 @@ from app.services.llm import LLMClient
 from app.services.reference import next_reference
 from app.services.reply import reply_subject
 from app.services.routing import DEPARTMENTS, DRAFT_CATEGORIES
-from app.services.rules import apply_rules, thread_message_ids
+from app.services.rules import apply_rules, find_reference, thread_message_ids
 from app.services.sla import Clock, cancel_followups_for_reply, due_at, utc_now
 
 
@@ -191,6 +191,16 @@ def reference(session: Session, email: Email) -> dict[str, Any]:
         if reference_no
         else None
     )
+    # Reply subjects can contain an old external reference followed by the
+    # allocated GSS reference. Do not stop at an unknown first reference.
+    reference_text = f"{email.subject or ''}\n{email.body_text or ''}".upper()
+    while job is None:
+        candidate = find_reference(reference_text)
+        if candidate is None:
+            break
+        if candidate != reference_no:
+            job = session.scalar(select(Job).where(Job.reference_no == candidate))
+        reference_text = reference_text.replace(candidate, "")
     ids = thread_message_ids(email.in_reply_to or "", email.references_header or "")
     for message_id in ids:
         if job is not None:

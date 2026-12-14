@@ -5,11 +5,11 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from scripts import eval as evaluator
-
 from app.config import Settings, settings
 from app.schemas import Category, QuotationFields
 from app.services.llm import MockClient
+
+from scripts import eval as evaluator
 
 
 def sample(identifier: int = 1) -> dict[str, Any]:
@@ -56,6 +56,23 @@ def test_mock_flat_labels_and_legacy_input(tmp_path: Path) -> None:
     }
     path.write_text(json.dumps([legacy]))
     assert evaluator.load_samples(path)[0].id == "<legacy@gss.test>"
+
+
+def test_mock_uses_id_before_repeated_subject_and_respects_review(
+    tmp_path: Path,
+) -> None:
+    first = {**sample(1), "message_id": "<one@gss.test>", "subject": "Same subject"}
+    second = {**sample(2), "message_id": "<two@gss.test>", "subject": "Same subject"}
+    second["labels"]["fields"]["origin"] = "Mundra"
+    review = {**sample(3), "message_id": "<three@gss.test>", "subject": "Unclear"}
+    review["labels"]["expected_needs_review"] = True
+    path = tmp_path / "sample_emails.json"
+    path.write_text(json.dumps([first, second, review]))
+    predictions = evaluator.evaluate(
+        evaluator.load_samples(path), MockClient(samples_path=path)
+    )
+    assert predictions[1].fields.origin == "Mundra"
+    assert predictions[2].needs_review and predictions[2].category is None
 
 
 def test_metrics_count_abstention_and_missed_extraction() -> None:
@@ -140,7 +157,9 @@ def test_gate_threshold_and_failure_report(
     assert (tmp_path / "eval_report.md").exists()
 
 
-@pytest.mark.parametrize("rows", [[], [{"labels": {"category": "unknown"}}], [{"labels": []}]])
+@pytest.mark.parametrize(
+    "rows", [[], [{"labels": {"category": "unknown"}}], [{"labels": []}]]
+)
 def test_invalid_dataset_fails(tmp_path: Path, rows: list[Any]) -> None:
     path = tmp_path / "sample_emails.json"
     path.write_text(json.dumps(rows))

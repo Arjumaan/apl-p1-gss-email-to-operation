@@ -1,0 +1,36 @@
+ Container gss-n8n-1 Stopping 
+ Container gss-n8n-1 Stopped 
+ Container gss-n8n-run-0e1e021014a1 Creating 
+ Container gss-n8n-run-0e1e021014a1 Created 
+[license SDK] Skipping renewal on init: renewOnInit is disabled in config
+[license SDK] Skipping renewal on init: license cert is not initialized
+Successfully imported 5 credentials.
+[license SDK] Skipping renewal on init: renewOnInit is disabled in config
+[license SDK] Skipping renewal on init: license cert is not initialized
+Importing 5 workflows...
+Successfully imported 5 workflows.
+[license SDK] Skipping renewal on init: renewOnInit is disabled in config
+[license SDK] Skipping renewal on init: license cert is not initialized
+Publishing workflow with ID: gssWf8Error (current version)
+A running n8n applies this change shortly. If n8n is stopped, it applies the change when it starts.
+[license SDK] Skipping renewal on init: renewOnInit is disabled in config
+[license SDK] Skipping renewal on init: license cert is not initialized
+Publishing workflow with ID: gssWf2Understand (current version)
+A running n8n applies this change shortly. If n8n is stopped, it applies the change when it starts.
+[license SDK] Skipping renewal on init: renewOnInit is disabled in config
+[license SDK] Skipping renewal on init: license cert is not initialized
+Publishing workflow with ID: gssWf6SendReply (current version)
+A running n8n applies this change shortly. If n8n is stopped, it applies the change when it starts.
+[license SDK] Skipping renewal on init: renewOnInit is disabled in config
+[license SDK] Skipping renewal on init: license cert is not initialized
+Publishing workflow with ID: gssWf7Scheduler (current version)
+A running n8n applies this change shortly. If n8n is stopped, it applies the change when it starts.
+[license SDK] Skipping renewal on init: renewOnInit is disabled in config
+[license SDK] Skipping renewal on init: license cert is not initialized
+Publishing workflow with ID: gssWf1Ingest (current version)
+A running n8n applies this change shortly. If n8n is stopped, it applies the change when it starts.
+Published WF1, WF2, WF6, WF7, and WF8.
+ Container gss-n8n-1 Starting 
+ Container gss-n8n-1 Started 
+ Container gss-n8n-1 Waiting 
+ Container gss-n8n-1 Healthy 

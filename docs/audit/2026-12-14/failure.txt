@@ -1,0 +1,87 @@
+Full real evaluation completed; starting actual Ollama outage test.
+BACKEND_MODE=ollama DEMO_TIME_SCALE=1440
+ Container gss-postgres-1 Running 
+ Container gss-backend-1 Recreate 
+ Container gss-backend-1 Recreated 
+ Container gss-postgres-1 Waiting 
+ Container gss-postgres-1 Healthy 
+ Container gss-backend-1 Starting 
+ Container gss-backend-1 Started 
+ Container gss-backend-1 Waiting 
+ Container gss-postgres-1 Waiting 
+ Container gss-postgres-1 Healthy 
+ Container gss-backend-1 Healthy 
+SUCCESS: The process with PID 10764 (child process of PID 5736) has been terminated.
+SUCCESS: The process with PID 10192 (child process of PID 2820) has been terminated.
+SUCCESS: The process with PID 5736 (child process of PID 2820) has been terminated.
+SUCCESS: The process with PID 2820 (child process of PID 18984) has been terminated.
+OLLAMA_STOPPED
+ Container gss-backend-run-1fc9f52c6c25 Creating 
+ Container gss-backend-run-1fc9f52c6c25 Created 
+SMTP_SENT <audit-outage-1@gss.test>
+SMTP_SENT <audit-outage-2@gss.test>
+SMTP_SENT <audit-outage-3@gss.test>
+ Container gss-backend-run-bc30930aafb1 Creating 
+ Container gss-backend-run-bc30930aafb1 Created 
+MODEL_FAILURE_CHECK {"kind": "outage", "llm_mode": "ollama", "observed_wait_seconds": 0.05, "rows": [{"message_id": "<audit-outage-3@gss.test>", "status": "needs_review", "error_detail": null, "category": null, "confidence": null, "model": "qwen2.5:3b-instruct", "latency_ms": 852, "task_id": null, "draft_status": null}, {"message_id": "<audit-outage-2@gss.test>", "status": "needs_review", "error_detail": null, "category": null, "confidence": null, "model": "qwen2.5:3b-instruct", "latency_ms": 860, "task_id": null, "draft_status": null}, {"message_id": "<audit-outage-1@gss.test>", "status": "needs_review", "error_detail": null, "category": null, "confidence": null, "model": "qwen2.5:3b-instruct", "latency_ms": 880, "task_id": null, "draft_status": null}]}
+OUTAGE_RESULT {"detail":{"kind":"outage","llm_mode":"ollama","observed_wait_seconds":0.05,"rows":[{"message_id":"<audit-outage-3@gss.test>","status":"needs_review","error_detail":null,"category":null,"confidence":null,"model":"qwen2.5:3b-instruct","latency_ms":852,"task_id":null,"draft_status":null},{"message_id":"<audit-outage-2@gss.test>","status":"needs_review","error_detail":null,"category":null,"confidence":null,"model":"qwen2.5:3b-instruct","latency_ms":860,"task_id":null,"draft_status":null},{"message_id":"<audit-outage-1@gss.test>","status":"needs_review","error_detail":null,"category":null,"confidence":null,"model":"qwen2.5:3b-instruct","latency_ms":880,"task_id":null,"draft_status":null}]},"pass":true}
+{"status":"ok"}
+OLLAMA_RESTARTED_HTTP=200
+ Container gss-backend-run-1ac83a72e716 Creating 
+ Container gss-backend-run-1ac83a72e716 Created 
+SMTP_SENT <audit-recovery-1@gss.test>
+ Container gss-backend-run-2268b7524e0d Creating 
+ Container gss-backend-run-2268b7524e0d Created 
+MODEL_FAILURE_CHECK {"kind": "recovery", "llm_mode": "ollama", "observed_wait_seconds": 52.17, "rows": [{"message_id": "<audit-recovery-1@gss.test>", "status": "routed", "error_detail": null, "category": "quotation", "confidence": "0.95", "model": "qwen2.5:3b-instruct", "latency_ms": 52301, "task_id": 95, "draft_status": null}]}
+Traceback (most recent call last):
+  File "/workspace/docs/audit/2026-12-14/failure.py", line 31, in <module>
+    parser=argparse.ArgumentParser();parser.add_argument("action",choices=["send","check"]);parser.add_argument("kind",choices=["outage","recovery"]);args=parser.parse_args();globals()[args.action](args.kind)
+                                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/docs/audit/2026-12-14/failure.py", line 29, in check
+    else:assert rows[0]["status"]=="drafted" and rows[0]["task_id"] and rows[0]["draft_status"]=="pending"
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+RECOVERY_RESULT {"detail":{"kind":"recovery","llm_mode":"ollama","observed_wait_seconds":52.17,"rows":[{"message_id":"<audit-recovery-1@gss.test>","status":"routed","error_detail":null,"category":"quotation","confidence":"0.95","model":"qwen2.5:3b-instruct","latency_ms":52301,"task_id":95,"draft_status":null}]},"pass":false}
+ Container gss-postgres-1 Running 
+ Container gss-backend-1 Recreate 
+ Container gss-backend-1 Recreated 
+ Container gss-postgres-1 Waiting 
+ Container gss-postgres-1 Healthy 
+ Container gss-backend-1 Starting 
+ Container gss-backend-1 Started 
+ Container gss-backend-1 Waiting 
+ Container gss-postgres-1 Waiting 
+ Container gss-postgres-1 Healthy 
+ Container gss-backend-1 Healthy 
+RESTORED_BACKEND_MODE=mock DEMO_TIME_SCALE=1440
+ Container gss-postgres-1 Running 
+ Container gss-backend-1 Recreate 
+ Container gss-backend-1 Recreated 
+ Container gss-postgres-1 Waiting 
+ Container gss-postgres-1 Healthy 
+ Container gss-backend-1 Starting 
+ Container gss-backend-1 Started 
+ Container gss-postgres-1 Waiting 
+ Container gss-backend-1 Waiting 
+ Container gss-postgres-1 Healthy 
+ Container gss-backend-1 Healthy 
+ Container gss-backend-run-bae4328db880 Creating 
+ Container gss-backend-run-bae4328db880 Created 
+SMTP_SENT <audit-recovery-repeat-1@gss.test>
+ Container gss-backend-run-d4a5ac0a944b Creating 
+ Container gss-backend-run-d4a5ac0a944b Created 
+MODEL_FAILURE_CHECK {"kind": "recovery-repeat", "llm_mode": "ollama", "observed_wait_seconds": 44.21, "rows": [{"message_id": "<audit-recovery-repeat-1@gss.test>", "status": "drafted", "error_detail": null, "category": "quotation", "confidence": "0.95", "model": "qwen2.5:3b-instruct", "latency_ms": 26191, "task_id": 96, "draft_status": "pending"}]}
+RECOVERY_RESULT_FINAL {"detail":{"kind":"recovery-repeat","llm_mode":"ollama","observed_wait_seconds":44.21,"rows":[{"message_id":"<audit-recovery-repeat-1@gss.test>","status":"drafted","error_detail":null,"category":"quotation","confidence":"0.95","model":"qwen2.5:3b-instruct","latency_ms":26191,"task_id":96,"draft_status":"pending"}]},"pass":true}
+ Container gss-postgres-1 Running 
+ Container gss-backend-1 Recreate 
+ Container gss-backend-1 Recreated 
+ Container gss-postgres-1 Waiting 
+ Container gss-postgres-1 Healthy 
+ Container gss-backend-1 Starting 
+ Container gss-backend-1 Started 
+ Container gss-postgres-1 Waiting 
+ Container gss-backend-1 Waiting 
+ Container gss-postgres-1 Healthy 
+ Container gss-backend-1 Healthy 
+RESTORED_BACKEND_MODE=mock DEMO_TIME_SCALE=1440

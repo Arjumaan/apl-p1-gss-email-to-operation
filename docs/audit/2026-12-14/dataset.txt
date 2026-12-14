@@ -1,0 +1,3 @@
+Dataset: 100 emails; categories: {'information': 5, 'finance': 10, 'exception': 7, 'quotation': 30, 'operations': 20, 'documentation': 20, 'customs': 8}
+Threads: 8 expected review: 4
+SHA256: d19193fddbebdbbaaa570910431bacb868aebc8f53486cb6e5008d288ee99a4e

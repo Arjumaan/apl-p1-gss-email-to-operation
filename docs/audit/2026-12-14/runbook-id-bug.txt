@@ -1,0 +1,6 @@
+usage: send_samples.py [-h] [--count COUNT]
+                       [--category {quotation,operations,documentation,finance,customs,exception,information}]
+                       [--delay DELAY] [--batch-size BATCH_SIZE]
+                       [--mailbox {sales@gss.test,ops@gss.test,docs@gss.test}]
+                       [--only-id ONLY_ID]
+send_samples.py: error: No samples match the selected filters

@@ -1,0 +1,14 @@
+FINAL_RUNTIME {'LLM_MODE': 'mock', 'DEMO_TIME_SCALE': 1440.0}
+FINAL_EMAILS 105
+AUDIT_PROBE <audit-outage-3@gss.test> needs_review
+AUDIT_PROBE <audit-outage-2@gss.test> needs_review
+AUDIT_PROBE <audit-outage-1@gss.test> needs_review
+AUDIT_PROBE <audit-recovery-1@gss.test> error
+AUDIT_PROBE <audit-recovery-repeat-1@gss.test> drafted
+FINAL_TOTALS {'jobs': 90, 'tasks': 96, 'drafts': 92}
+NAME              IMAGE                                                                                     COMMAND                  SERVICE     CREATED          STATUS                    PORTS
+gss-backend-1     gss-backend                                                                               "uvicorn app.main:ap…"   backend     2 minutes ago    Up 2 minutes (healthy)    127.0.0.1:8000->8000/tcp
+gss-dashboard-1   gss-dashboard                                                                             "docker-entrypoint.s…"   dashboard   47 minutes ago   Up 47 minutes (healthy)   127.0.0.1:5173->5173/tcp
+gss-greenmail-1   greenmail/standalone:2.1.16                                                               "/home/greenmail/run…"   greenmail   47 minutes ago   Up 47 minutes             127.0.0.1:3025->3025/tcp, 127.0.0.1:3143->3143/tcp
+gss-n8n-1         n8nio/n8n:3.4.4@sha256:239af82b5092901ccf086942e1312a535faf6e329053ba653dad310eba119d19   "tini -- /docker-ent…"   n8n         47 minutes ago   Up 45 minutes (healthy)   127.0.0.1:5678->5678/tcp
+gss-postgres-1    postgres:16                                                                               "docker-entrypoint.s…"   postgres    47 minutes ago   Up 47 minutes (healthy)   5432/tcp

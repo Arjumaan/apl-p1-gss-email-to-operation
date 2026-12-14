@@ -1,213 +1,3076 @@
 [
   {
-    "message_id": "<sample-001@gss.test>",
-    "subject": "Quote for 2 x 40HC Chennai to Singapore",
-    "body_text": "Hello, please quote for 2 x 40HC carrying textiles from Chennai to Singapore. Cargo weight 18 tonnes. FOB. Thank you, Maya.",
+    "id": "S001",
+    "message_id": "<sample-001@lakeshoreretail.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Emily Carter",
+    "from": "emily.carter@lakeshoreretail.example",
+    "customer_name": "Lakeshore Retail Inc",
+    "subject": "Thank you",
+    "body": "Dear Sales Team,\n\nThanks for your help with last month's shipment. Everything was delivered on time. We will contact you soon for the next one.\n\nRegards,\nEmily Carter\nLakeshore Retail Inc",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T08:33:00+05:30",
     "labels": {
-      "classification": {
-        "category": "quotation",
-        "urgency": "normal",
-        "intent": "request_quote",
-        "customer_name": "Maya",
-        "existing_reference": null,
-        "summary": "Quote for two textile containers.",
-        "confidence": 0.96
+      "category": "information",
+      "urgency": "low",
+      "existing_reference": null,
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
       },
-      "quotation": {
-        "origin": "Chennai",
-        "destination": "Singapore",
+      "expected_needs_review": false
+    },
+    "tags": [
+      "info"
+    ]
+  },
+  {
+    "id": "S002",
+    "message_id": "<sample-002@orionpharma.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Meera Iyer",
+    "from": "meera.iyer@orionpharma.example",
+    "customer_name": "Orion Pharma Logistics",
+    "subject": "Happy New Year from our team",
+    "body": "Good morning,\n\nWishing you and your team a happy and prosperous new year. We look forward to working with you in 2027.\n\nThanks,\nMeera Iyer\nOrion Pharma Logistics",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T08:37:00+05:30",
+    "labels": {
+      "category": "information",
+      "urgency": "low",
+      "existing_reference": null,
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "info"
+    ]
+  },
+  {
+    "id": "S003",
+    "message_id": "<sample-003@seacoastseafoods.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Joseph Fernandes",
+    "from": "joseph.fernandes@seacoastseafoods.example",
+    "customer_name": "SeaCoast Seafoods",
+    "subject": "Credit note request GSS-FIN-2026-00514",
+    "body": "Hello,\n\nDetention charges on GSS-FIN-2026-00514 were billed in error because the delay was at the terminal. Please issue a credit note.\n\nWarm regards,\nJoseph Fernandes\nSeaCoast Seafoods",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T08:47:00+05:30",
+    "labels": {
+      "category": "finance",
+      "urgency": "normal",
+      "existing_reference": "GSS-FIN-2026-00514",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S004",
+    "message_id": "<sample-004@abcexports.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Priya Nair",
+    "from": "priya.nair@abcexports.example",
+    "customer_name": "ABC Exports",
+    "subject": "Short shipment GSS-OPS-2026-00674",
+    "body": "Hello,\n\nThe container for GSS-OPS-2026-00674 was opened and the count is short by 40 cartons. We need a shortage report today.\n\nWarm regards,\nPriya Nair\nABC Exports",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T08:55:00+05:30",
+    "labels": {
+      "category": "exception",
+      "urgency": "high",
+      "existing_reference": "GSS-OPS-2026-00674",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "short_shipment"
+    ]
+  },
+  {
+    "id": "S005",
+    "message_id": "<sample-005@pacificrim-sourcing.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Daniel Wong",
+    "from": "daniel.wong@pacificrim-sourcing.example",
+    "customer_name": "Pacific Rim Sourcing",
+    "subject": "Rate request Visakhapatnam to Rotterdam",
+    "body": "Hello,\n\nI am looking for freight rates for coir products. Port of loading is Visakhapatnam and destination is Rotterdam. Volume is 2 x 40HC. Also let me know the free days at destination.\n\nRegards,\nDaniel Wong\nPacific Rim Sourcing",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T09:01:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Visakhapatnam",
+        "destination": "Rotterdam",
         "container_type": "40HC",
         "quantity": 2,
-        "cargo": "textiles",
-        "weight": "18 tonnes",
-        "ready_date": null,
-        "incoterm": "FOB"
-      }
-    },
-    "id": "sample-001",
-    "mailbox": "sales@gss.test",
-    "from": "customer001@gss.test"
-  },
-  {
-    "message_id": "<sample-002@gss.test>",
-    "subject": "Invoice payment receipt request",
-    "body_text": "Please share the receipt for our invoice payment. Regards, Arun.",
-    "labels": {
-      "classification": {
-        "category": "finance",
-        "urgency": "normal",
-        "intent": "request_receipt",
-        "customer_name": "Arun",
-        "existing_reference": null,
-        "summary": "Customer requests a payment receipt.",
-        "confidence": 0.98
-      }
-    },
-    "id": "sample-002",
-    "mailbox": "ops@gss.test",
-    "from": "customer002@gss.test"
-  },
-  {
-    "message_id": "<sample-003@gss.test>",
-    "subject": "Urgent bill of lading correction",
-    "body_text": "Please correct the consignee name on the bill of lading for GSS-DOCS-2026-00003. Urgent. Thanks, Leena.",
-    "labels": {
-      "classification": {
-        "category": "documentation",
-        "urgency": "high",
-        "intent": "correct_document",
-        "customer_name": "Leena",
-        "existing_reference": "GSS-DOCS-2026-00003",
-        "summary": "Urgent consignee correction on bill of lading.",
-        "confidence": 0.97
-      }
-    },
-    "id": "sample-003",
-    "mailbox": "docs@gss.test",
-    "from": "customer003@gss.test"
-  },
-  {
-    "id": "sample-004",
-    "message_id": "<sample-004@gss.test>",
-    "mailbox": "ops@gss.test",
-    "from": "customer004@gss.test",
-    "subject": "Track our container arrival",
-    "body_text": "Please check the tracking and arrival status of our shipment.",
-    "labels": {
-      "classification": {
-        "category": "operations",
-        "urgency": "normal",
-        "intent": "request",
-        "customer_name": "Demo Customer 4",
-        "existing_reference": null,
-        "summary": "Track our container arrival",
-        "confidence": 0.96
-      }
-    }
-  },
-  {
-    "id": "sample-005",
-    "message_id": "<sample-005@gss.test>",
-    "mailbox": "ops@gss.test",
-    "from": "customer005@gss.test",
-    "subject": "Customs clearance documents",
-    "body_text": "Please advise which documents are needed for customs clearance.",
-    "labels": {
-      "classification": {
-        "category": "customs",
-        "urgency": "normal",
-        "intent": "request",
-        "customer_name": "Demo Customer 5",
-        "existing_reference": null,
-        "summary": "Customs clearance documents",
-        "confidence": 0.96
-      }
-    }
-  },
-  {
-    "id": "sample-006",
-    "message_id": "<sample-006@gss.test>",
-    "mailbox": "ops@gss.test",
-    "from": "customer006@gss.test",
-    "subject": "Urgent damaged cargo report",
-    "body_text": "Our cargo arrived damaged. Please investigate urgently.",
-    "labels": {
-      "classification": {
-        "category": "exception",
-        "urgency": "high",
-        "intent": "request",
-        "customer_name": "Demo Customer 6",
-        "existing_reference": null,
-        "summary": "Urgent damaged cargo report",
-        "confidence": 0.96
-      }
-    }
-  },
-  {
-    "id": "sample-007",
-    "message_id": "<sample-007@gss.test>",
-    "mailbox": "sales@gss.test",
-    "from": "customer007@gss.test",
-    "subject": "Holiday contact update",
-    "body_text": "For your information, our office will be closed on Friday.",
-    "labels": {
-      "classification": {
-        "category": "information",
-        "urgency": "low",
-        "intent": "inform",
-        "customer_name": "Demo Customer 7",
-        "existing_reference": null,
-        "summary": "Holiday contact update",
-        "confidence": 0.96
-      }
-    }
-  },
-  {
-    "id": "sample-008",
-    "message_id": "<sample-008@gss.test>",
-    "mailbox": "sales@gss.test",
-    "from": "customer008@gss.test",
-    "subject": "Quote for Chennai to Hamburg",
-    "body_text": "Please quote for 1 x 20GP of machinery from Chennai to Hamburg.",
-    "labels": {
-      "classification": {
-        "category": "quotation",
-        "urgency": "normal",
-        "intent": "request",
-        "customer_name": "Demo Customer 8",
-        "existing_reference": null,
-        "summary": "Quote for Chennai to Hamburg",
-        "confidence": 0.96
+        "cargo": "coir products"
       },
-      "quotation": {
+      "expected_needs_review": false
+    },
+    "tags": []
+  },
+  {
+    "id": "S006",
+    "message_id": "<sample-006@pacificrim-sourcing.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Daniel Wong",
+    "from": "daniel.wong@pacificrim-sourcing.example",
+    "customer_name": "Pacific Rim Sourcing",
+    "subject": "Booking and new rate GSS-SALES-2026-00872",
+    "body": "Dear Sales Team,\n\nPlease confirm the booking against GSS-SALES-2026-00872. Separately, can you also send a rate for another 2 x 40HC to Hamburg for next month?\n\nBest regards,\nDaniel Wong\nPacific Rim Sourcing",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T09:07:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-SALES-2026-00872",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "multi_intent",
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S007",
+    "message_id": "<sample-007@maduraispice.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Selvam Kannan",
+    "from": "selvam.kannan@maduraispice.example",
+    "customer_name": "Madurai Spice Traders",
+    "subject": "BL amendment GSS-DOCS-2026-00387",
+    "body": "Hi,\n\nThere is a spelling mistake in the shipper address on the draft BL for GSS-DOCS-2026-00387. Please correct it and resend.\n\nBest regards,\nSelvam Kannan\nMadurai Spice Traders",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T09:14:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00387",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "bl_amendment"
+    ]
+  },
+  {
+    "id": "S008",
+    "message_id": "<sample-008@bharatagro.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Sandeep Joshi",
+    "from": "sandeep.joshi@bharatagro.example",
+    "customer_name": "Bharat Agro Foods",
+    "subject": "VGM / certificate GSS-DOCS-2026-00630",
+    "body": "Hi,\n\nKindly confirm that the fumigation certificate for GSS-DOCS-2026-00630 was received. The cargo is going to a country that requires it.\n\nBest regards,\nSandeep Joshi\nBharat Agro Foods",
+    "in_reply_to": null,
+    "has_attachments": true,
+    "attachment_names": [
+      "VGM.pdf"
+    ],
+    "received_at": "2026-12-14T09:22:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00630",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S009",
+    "message_id": "<sample-009@alnoortrading.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Omar Hassan",
+    "from": "omar.hassan@alnoortrading.example",
+    "customer_name": "Al Noor Trading LLC",
+    "subject": "Shipping instructions GSS-DOCS-2026-00384",
+    "body": "Hello,\n\nPlease find our shipping instructions for GSS-DOCS-2026-00384, Chennai to Jeddah. Shipper and consignee details as per the attached form.\n\nWarm regards,\nOmar Hassan\nAl Noor Trading LLC",
+    "in_reply_to": null,
+    "has_attachments": true,
+    "attachment_names": [
+      "SI_form.docx"
+    ],
+    "received_at": "2026-12-14T09:27:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00384",
+      "fields": {
+        "origin": "Chennai",
+        "destination": "Jeddah",
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "attachments"
+    ]
+  },
+  {
+    "id": "S010",
+    "message_id": "<sample-010@bharatagro.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Sandeep Joshi",
+    "from": "sandeep.joshi@bharatagro.example",
+    "customer_name": "Bharat Agro Foods",
+    "subject": "Transport coordination GSS-OPS-2026-00502",
+    "body": "Hello team,\n\nPlease arrange a truck for pick-up from our factory at Hosur on 15 December. Booking GSS-OPS-2026-00502, 1 x 40HC.\n\nThanks,\nSandeep Joshi\nBharat Agro Foods",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T09:33:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-OPS-2026-00502",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "transport"
+    ]
+  },
+  {
+    "id": "S011",
+    "message_id": "<sample-011@pacificrim-sourcing.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Daniel Wong",
+    "from": "daniel.wong@pacificrim-sourcing.example",
+    "customer_name": "Pacific Rim Sourcing",
+    "subject": "Delivery order GSS-OPS-2026-00527",
+    "body": "Good morning,\n\nCan you confirm the delivery date and the warehouse address for GSS-OPS-2026-00527? Our consignee wants to schedule unloading.\n\nThanks and regards,\nDaniel Wong\nPacific Rim Sourcing",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T09:41:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-OPS-2026-00527",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S012",
+    "message_id": "<sample-012@atlas-eng.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Harish Patel",
+    "from": "harish.patel@atlas-eng.example",
+    "customer_name": "Atlas Engineering Works",
+    "subject": "Shipping instructions GSS-DOCS-2026-00977",
+    "body": "Hi,\n\nSI for booking GSS-DOCS-2026-00977 is attached. Kindly prepare the BL draft and send it for our approval.\n\nThanks,\nHarish Patel\nAtlas Engineering Works",
+    "in_reply_to": null,
+    "has_attachments": true,
+    "attachment_names": [
+      "SI_form.docx"
+    ],
+    "received_at": "2026-12-14T09:51:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00977",
+      "fields": {
+        "origin": "Tuticorin",
+        "destination": "Jebel Ali",
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "attachments"
+    ]
+  },
+  {
+    "id": "S013",
+    "message_id": "<sample-013@tirupurknits.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Faisal Ahmed",
+    "from": "faisal.ahmed@tirupurknits.example",
+    "customer_name": "Tirupur Knits",
+    "subject": "Documents for GSS-DOCS-2026-00408",
+    "body": "Hi,\n\nSending the remaining shipping documents for GSS-DOCS-2026-00408. Let me know if anything is missing.\n\nRegards,\nFaisal Ahmed\nTirupur Knits",
+    "in_reply_to": null,
+    "has_attachments": true,
+    "attachment_names": [
+      "Commercial_Invoice.pdf",
+      "Packing_List.xlsx"
+    ],
+    "received_at": "2026-12-14T09:55:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00408",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "attachments"
+    ]
+  },
+  {
+    "id": "S014",
+    "message_id": "<sample-014@atlas-eng.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Harish Patel",
+    "from": "harish.patel@atlas-eng.example",
+    "customer_name": "Atlas Engineering Works",
+    "subject": "BL amendment GSS-DOCS-2026-00702",
+    "body": "Good morning,\n\nKindly change the port of discharge on the BL draft to Antwerp. Buyer has changed the destination.\n\nWith regards,\nHarish Patel\nAtlas Engineering Works",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T10:03:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00702",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "bl_amendment"
+    ]
+  },
+  {
+    "id": "S015",
+    "message_id": "<sample-015@atlas-eng.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Harish Patel",
+    "from": "harish.patel@atlas-eng.example",
+    "customer_name": "Atlas Engineering Works",
+    "subject": "Rates for two container options Tuticorin-Felixstowe",
+    "body": "Hi,\n\nPlease quote for two options: 2 x 40HC and 1 x 20GP from Tuticorin to Felixstowe, cargo coir products. We want to compare the cost for both setups.\n\nWarm regards,\nHarish Patel\nAtlas Engineering Works",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T10:11:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Tuticorin",
+        "destination": "Felixstowe",
+        "container_type": "40HC",
+        "quantity": 2,
+        "cargo": "coir products"
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "multi_option"
+    ]
+  },
+  {
+    "id": "S016",
+    "message_id": "<sample-016@seacoastseafoods.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Joseph Fernandes",
+    "from": "joseph.fernandes@seacoastseafoods.example",
+    "customer_name": "SeaCoast Seafoods",
+    "subject": "IEC and CHA documents GSS-CUS-2026-00655",
+    "body": "Dear GSS Team,\n\nPlease share the list of documents required for CHA onboarding. Our IEC copy is ready. Shipment GSS-CUS-2026-00655.\n\nThanks,\nJoseph Fernandes\nSeaCoast Seafoods",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T10:18:00+05:30",
+    "labels": {
+      "category": "customs",
+      "urgency": "normal",
+      "existing_reference": "GSS-CUS-2026-00655",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S017",
+    "message_id": "<sample-017@northwind-imports.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Jonas Becker",
+    "from": "jonas.becker@northwind-imports.example",
+    "customer_name": "Northwind Imports GmbH",
+    "subject": "Outstanding statement",
+    "body": "Dear GSS Team,\n\nCan you confirm our outstanding balance as of today? Our accounts team wants to clear pending invoices this week.\n\nRegards,\nJonas Becker\nNorthwind Imports GmbH",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T10:26:00+05:30",
+    "labels": {
+      "category": "finance",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "no_reference"
+    ]
+  },
+  {
+    "id": "S018",
+    "message_id": "<sample-018@atlas-eng.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Harish Patel",
+    "from": "harish.patel@atlas-eng.example",
+    "customer_name": "Atlas Engineering Works",
+    "subject": "BL draft approved GSS-DOCS-2026-00665",
+    "body": "Hi,\n\nWe have checked the draft BL for GSS-DOCS-2026-00665 and all details are correct. Please release the final BL.\n\nThanks and regards,\nHarish Patel\nAtlas Engineering Works",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T10:33:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00665",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S019",
+    "message_id": "<sample-019@nilagranites.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Murugan Selvaraj",
+    "from": "murugan.selvaraj@nilagranites.example",
+    "customer_name": "Nila Granites",
+    "subject": "Documents for GSS-DOCS-2026-00609",
+    "body": "Good morning,\n\nAttached are the invoice, packing list and certificate of origin for GSS-DOCS-2026-00609. Kindly confirm receipt.\n\nThanks and regards,\nMurugan Selvaraj\nNila Granites",
+    "in_reply_to": null,
+    "has_attachments": true,
+    "attachment_names": [
+      "Commercial_Invoice.pdf",
+      "Packing_List.xlsx"
+    ],
+    "received_at": "2026-12-14T10:36:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00609",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "attachments"
+    ]
+  },
+  {
+    "id": "S020",
+    "message_id": "<sample-020@bharatagro.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Sandeep Joshi",
+    "from": "sandeep.joshi@bharatagro.example",
+    "customer_name": "Bharat Agro Foods",
+    "subject": "Invoice query GSS-FIN-2026-00734",
+    "body": "Dear Sales Team,\n\nThe amount in invoice GSS-FIN-2026-00734 does not match the agreed rate. Kindly check and revise.\n\nBest regards,\nSandeep Joshi\nBharat Agro Foods",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T10:47:00+05:30",
+    "labels": {
+      "category": "finance",
+      "urgency": "normal",
+      "existing_reference": "GSS-FIN-2026-00734",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S021",
+    "message_id": "<sample-021@seacoastseafoods.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Joseph Fernandes",
+    "from": "joseph.fernandes@seacoastseafoods.example",
+    "customer_name": "SeaCoast Seafoods",
+    "subject": "Automatic reply: Out of office",
+    "body": "Hello team,\n\nI am out of office until 4 January with limited access to email. For urgent matters please contact my colleague.\n\nRegards,\nJoseph Fernandes\nSeaCoast Seafoods",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T10:52:00+05:30",
+    "labels": {
+      "category": "information",
+      "urgency": "low",
+      "existing_reference": null,
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "info"
+    ]
+  },
+  {
+    "id": "S022",
+    "message_id": "<sample-022@kaveriauto.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Divya Raman",
+    "from": "divya.raman@kaveriauto.example",
+    "customer_name": "Kaveri Auto Components",
+    "subject": "Vessel status GSS-OPS-2026-00323",
+    "body": "Dear GSS Team,\n\nCan you share the cut-off dates for MV Ocean Pioneer, booking GSS-OPS-2026-00323? We need to plan the gate-in.\n\nWarm regards,\nDivya Raman\nKaveri Auto Components",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T10:59:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-OPS-2026-00323",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "schedule_query"
+    ]
+  },
+  {
+    "id": "S023",
+    "message_id": "<sample-023@greenleafcoir.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Lakshmi Narayanan",
+    "from": "lakshmi.narayanan@greenleafcoir.example",
+    "customer_name": "Greenleaf Coir",
+    "subject": "Rates for two container options Cochin-Colombo",
+    "body": "Hello,\n\nPlease quote for two options: 2 x 40HC and 1 x 20GP from Cochin to Colombo, cargo engineering goods. We want to compare the cost for both setups.\n\nWarm regards,\nLakshmi Narayanan\nGreenleaf Coir",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T11:04:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Cochin",
+        "destination": "Colombo",
+        "container_type": "40HC",
+        "quantity": 2,
+        "cargo": "engineering goods"
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "multi_option"
+    ]
+  },
+  {
+    "id": "S024",
+    "message_id": "<sample-024@lakeshoreretail.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Emily Carter",
+    "from": "emily.carter@lakeshoreretail.example",
+    "customer_name": "Lakeshore Retail Inc",
+    "subject": "Advance payment receipt GSS-FIN-2026-00937",
+    "body": "Dear Sales Team,\n\nPlease send a payment receipt for the advance we paid on GSS-FIN-2026-00937. We need it for our internal records.\n\nBest regards,\nEmily Carter\nLakeshore Retail Inc",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T11:14:00+05:30",
+    "labels": {
+      "category": "finance",
+      "urgency": "normal",
+      "existing_reference": "GSS-FIN-2026-00937",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S025",
+    "message_id": "<sample-025@atlas-eng.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Harish Patel",
+    "from": "harish.patel@atlas-eng.example",
+    "customer_name": "Atlas Engineering Works",
+    "subject": "Quotation",
+    "body": "Hi,\n\nSir, please send the quotation. Waiting since yesterday.\n\nThanks and regards,\nHarish Patel\nAtlas Engineering Works",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T11:21:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": true
+    },
+    "tags": [
+      "vague",
+      "expected_needs_review"
+    ]
+  },
+  {
+    "id": "S026",
+    "message_id": "<sample-026@orionpharma.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Meera Iyer",
+    "from": "meera.iyer@orionpharma.example",
+    "customer_name": "Orion Pharma Logistics",
+    "subject": "Short shipment GSS-OPS-2026-00580",
+    "body": "Dear GSS Team,\n\nThe container for GSS-OPS-2026-00580 was opened and the count is short by 40 cartons. We need a shortage report today.\n\nThanks and regards,\nMeera Iyer\nOrion Pharma Logistics",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T11:27:00+05:30",
+    "labels": {
+      "category": "exception",
+      "urgency": "high",
+      "existing_reference": "GSS-OPS-2026-00580",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "short_shipment"
+    ]
+  },
+  {
+    "id": "S027",
+    "message_id": "<sample-027@abcexports.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Priya Nair",
+    "from": "priya.nair@abcexports.example",
+    "customer_name": "ABC Exports",
+    "subject": "Payment made GSS-FIN-2026-00990",
+    "body": "Hello,\n\nThis is to inform you that the payment for GSS-FIN-2026-00990 has been processed. Remittance advice attached.\n\nWarm regards,\nPriya Nair\nABC Exports",
+    "in_reply_to": null,
+    "has_attachments": true,
+    "attachment_names": [
+      "Remittance_Advice.pdf"
+    ],
+    "received_at": "2026-12-14T11:36:00+05:30",
+    "labels": {
+      "category": "finance",
+      "urgency": "normal",
+      "existing_reference": "GSS-FIN-2026-00990",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S028",
+    "message_id": "<sample-028@bharatagro.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Sandeep Joshi",
+    "from": "sandeep.joshi@bharatagro.example",
+    "customer_name": "Bharat Agro Foods",
+    "subject": "Payment made GSS-FIN-2026-00574",
+    "body": "Hi,\n\nThis is to inform you that the payment for GSS-FIN-2026-00574 has been processed. Remittance advice attached.\n\nWarm regards,\nSandeep Joshi\nBharat Agro Foods",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T11:43:00+05:30",
+    "labels": {
+      "category": "finance",
+      "urgency": "normal",
+      "existing_reference": "GSS-FIN-2026-00574",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S029",
+    "message_id": "<sample-029@blueorchidtea.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Anita Menon",
+    "from": "anita.menon@blueorchidtea.example",
+    "customer_name": "Blue Orchid Tea Estates",
+    "subject": "BL amendment GSS-DOCS-2026-00318",
+    "body": "Hello,\n\nNeed an urgent amendment on BL GSS-DOCS-2026-00318. The vessel sails tomorrow and the description of goods must match the LC exactly.\n\nWith regards,\nAnita Menon\nBlue Orchid Tea Estates",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T11:50:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "high",
+      "existing_reference": "GSS-DOCS-2026-00318",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "bl_amendment",
+      "urgent"
+    ]
+  },
+  {
+    "id": "S030",
+    "message_id": "<sample-030@coromandelleather.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Vikram Rao",
+    "from": "vikram.rao@coromandelleather.example",
+    "customer_name": "Coromandel Leather",
+    "subject": "Empty release GSS-OPS-2026-00948",
+    "body": "Hello,\n\nKindly confirm the free detention days on the container for GSS-OPS-2026-00948. The factory stuffing is delayed by a day.\n\nWith regards,\nVikram Rao\nCoromandel Leather",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T11:53:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-OPS-2026-00948",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S031",
+    "message_id": "<sample-031@sunrisecrafts.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Neha Gupta",
+    "from": "neha.gupta@sunrisecrafts.example",
+    "customer_name": "Sunrise Handicrafts",
+    "subject": "Delivery order GSS-OPS-2026-00538",
+    "body": "Hello,\n\nCan you confirm the delivery date and the warehouse address for GSS-OPS-2026-00538? Our consignee wants to schedule unloading.\n\nBest regards,\nNeha Gupta\nSunrise Handicrafts",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T12:02:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-OPS-2026-00538",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S032",
+    "message_id": "<sample-032@lakeshoreretail.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Emily Carter",
+    "from": "emily.carter@lakeshoreretail.example",
+    "customer_name": "Lakeshore Retail Inc",
+    "subject": "Re: Quotation GSS-SALES-2026-00685",
+    "body": "Hi,\n\nYour rate against GSS-SALES-2026-00685 for Chennai to Hamburg is higher than another forwarder by about 8 percent. Can you review and offer a better rate? We can commit to monthly volumes.\n\nRegards,\nEmily Carter\nLakeshore Retail Inc",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T12:09:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": "GSS-SALES-2026-00685",
+      "fields": {
         "origin": "Chennai",
         "destination": "Hamburg",
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "negotiation"
+    ]
+  },
+  {
+    "id": "S033",
+    "message_id": "<sample-033@srivel-textiles.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Karthik Subramanian",
+    "from": "karthik.subramanian@srivel-textiles.example",
+    "customer_name": "Sri Vel Textiles",
+    "subject": "Re: Quotation GSS-SALES-2026-00961",
+    "body": "Dear Sir/Madam,\n\nRegarding quotation GSS-SALES-2026-00961: the ocean freight looks high. Please revise or let us know what discount is possible for a long-term arrangement.\n\nRegards,\nKarthik Subramanian\nSri Vel Textiles",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T12:14:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": "GSS-SALES-2026-00961",
+      "fields": {
+        "origin": "Cochin",
+        "destination": "Jeddah",
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "negotiation"
+    ]
+  },
+  {
+    "id": "S034",
+    "message_id": "<sample-034@kaveriauto.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Divya Raman",
+    "from": "divya.raman@kaveriauto.example",
+    "customer_name": "Kaveri Auto Components",
+    "subject": "Re: Vessel status GSS-OPS-2026-00323",
+    "body": "Dear Sir/Madam,\n\nThis is the second time I am asking. The vessel is delayed again and no one has informed us. My buyer is threatening to cancel the order. Please explain today.\n\nWith regards,\nDivya Raman\nKaveri Auto Components",
+    "in_reply_to": "<sample-022@kaveriauto.example>",
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T12:21:00+05:30",
+    "labels": {
+      "category": "exception",
+      "urgency": "high",
+      "existing_reference": "GSS-OPS-2026-00323",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "thread_group": "S022",
+      "expected_needs_review": false
+    },
+    "tags": [
+      "thread_reply",
+      "angry",
+      "delay",
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S035",
+    "message_id": "<sample-035@seacoastseafoods.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Joseph Fernandes",
+    "from": "joseph.fernandes@seacoastseafoods.example",
+    "customer_name": "SeaCoast Seafoods",
+    "subject": "Delivery order GSS-OPS-2026-00973",
+    "body": "Dear Sales Team,\n\nWe received the arrival notice for shipment GSS-OPS-2026-00973. Please send the delivery order so we can clear the cargo.\n\nThanks and regards,\nJoseph Fernandes\nSeaCoast Seafoods",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T12:32:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-OPS-2026-00973",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S036",
+    "message_id": "<sample-036@srivel-textiles.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Karthik Subramanian",
+    "from": "karthik.subramanian@srivel-textiles.example",
+    "customer_name": "Sri Vel Textiles",
+    "subject": "Invoice query GSS-FIN-2026-00477",
+    "body": "Dear GSS Team,\n\nInvoice GSS-FIN-2026-00477 shows a THC charge that was not in the quotation. Please explain or issue a corrected invoice.\n\nThanks,\nKarthik Subramanian\nSri Vel Textiles",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T12:35:00+05:30",
+    "labels": {
+      "category": "finance",
+      "urgency": "normal",
+      "existing_reference": "GSS-FIN-2026-00477",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S037",
+    "message_id": "<sample-037@sunrisecrafts.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Neha Gupta",
+    "from": "neha.gupta@sunrisecrafts.example",
+    "customer_name": "Sunrise Handicrafts",
+    "subject": "Transport coordination GSS-OPS-2026-00731",
+    "body": "Hello team,\n\nWe need factory stuffing support at our warehouse in Coimbatore. Booking reference GSS-OPS-2026-00731. Kindly share the transporter details.\n\nThanks,\nNeha Gupta\nSunrise Handicrafts",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T12:42:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-OPS-2026-00731",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "transport"
+    ]
+  },
+  {
+    "id": "S038",
+    "message_id": "<sample-038@bharatagro.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Sandeep Joshi",
+    "from": "sandeep.joshi@bharatagro.example",
+    "customer_name": "Bharat Agro Foods",
+    "subject": "Booking request GSS-SALES-2026-00327",
+    "body": "Hello,\n\nBooking request: 1 x 40' HQ, Cochin - Jebel Ali, as per GSS-SALES-2026-00327. Cargo will be ready by 10 January.\n\nThanks,\nSandeep Joshi\nBharat Agro Foods",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T12:53:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-SALES-2026-00327",
+      "fields": {
+        "origin": "Cochin",
+        "destination": "Jebel Ali",
+        "container_type": "40HC",
+        "quantity": 1,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "booking"
+    ]
+  },
+  {
+    "id": "S039",
+    "message_id": "<sample-039@blueorchidtea.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Anita Menon",
+    "from": "anita.menon@blueorchidtea.example",
+    "customer_name": "Blue Orchid Tea Estates",
+    "subject": "Rate request Mundra to Antwerp",
+    "body": "Hello team,\n\nI am looking for freight rates for ceramic tiles. Port of loading is Mundra and destination is Antwerp. Volume is 2 x 20GP. Also let me know the free days at destination.\n\nRegards,\nAnita Menon\nBlue Orchid Tea Estates",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T12:59:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Mundra",
+        "destination": "Antwerp",
+        "container_type": "20GP",
+        "quantity": 2,
+        "cargo": "ceramic tiles"
+      },
+      "expected_needs_review": false
+    },
+    "tags": []
+  },
+  {
+    "id": "S040",
+    "message_id": "<sample-040@northwind-imports.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Jonas Becker",
+    "from": "jonas.becker@northwind-imports.example",
+    "customer_name": "Northwind Imports GmbH",
+    "subject": "Quotation",
+    "body": "Hello team,\n\nHi, any update on my rate request?\n\nThanks,\nJonas Becker\nNorthwind Imports GmbH",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T13:07:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": true
+    },
+    "tags": [
+      "vague",
+      "expected_needs_review"
+    ]
+  },
+  {
+    "id": "S041",
+    "message_id": "<sample-041@maduraispice.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Selvam Kannan",
+    "from": "selvam.kannan@maduraispice.example",
+    "customer_name": "Madurai Spice Traders",
+    "subject": "BL draft approved GSS-DOCS-2026-00483",
+    "body": "Good morning,\n\nDraft BL for GSS-DOCS-2026-00483 approved. Kindly issue the original set and share the courier details.\n\nThanks and regards,\nSelvam Kannan\nMadurai Spice Traders",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T13:10:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00483",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S042",
+    "message_id": "<sample-042@orionpharma.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Meera Iyer",
+    "from": "meera.iyer@orionpharma.example",
+    "customer_name": "Orion Pharma Logistics",
+    "subject": "Rate request Chennai to Colombo",
+    "body": "Hello team,\n\nURGENT: We have a regular shipment of frozen shrimp moving from Chennai to Colombo. Kindly quote ocean freight all-in for 3 x 40 reefer, please include THC and documentation charges. We need the quote today as our buyer is waiting.\n\nRegards,\nMeera Iyer\nOrion Pharma Logistics",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T13:20:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "high",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Chennai",
+        "destination": "Colombo",
+        "container_type": "40RH",
+        "quantity": 3,
+        "cargo": "frozen shrimp"
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "urgent"
+    ]
+  },
+  {
+    "id": "S043",
+    "message_id": "<sample-043@alnoortrading.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Omar Hassan",
+    "from": "omar.hassan@alnoortrading.example",
+    "customer_name": "Al Noor Trading LLC",
+    "subject": "Rate request Cochin to Hamburg",
+    "body": "Dear Sales Team,\n\nI am looking for freight rates for frozen shrimp. Port of loading is Cochin and destination is Hamburg. Volume is 2 x 40 reefer. Also let me know the free days at destination.\n\nBest regards,\nOmar Hassan\nAl Noor Trading LLC",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T13:28:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Cochin",
+        "destination": "Hamburg",
+        "container_type": "40RH",
+        "quantity": 2,
+        "cargo": "frozen shrimp"
+      },
+      "expected_needs_review": false
+    },
+    "tags": []
+  },
+  {
+    "id": "S044",
+    "message_id": "<sample-044@orionpharma.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Meera Iyer",
+    "from": "meera.iyer@orionpharma.example",
+    "customer_name": "Orion Pharma Logistics",
+    "subject": "HS code query GSS-CUS-2026-00616",
+    "body": "Dear Sir/Madam,\n\nPlease confirm the HS code you have declared for GSS-CUS-2026-00616. Our buyer says the duty rate looks different.\n\nThanks,\nMeera Iyer\nOrion Pharma Logistics",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T13:34:00+05:30",
+    "labels": {
+      "category": "customs",
+      "urgency": "normal",
+      "existing_reference": "GSS-CUS-2026-00616",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S045",
+    "message_id": "<sample-045@northwind-imports.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Jonas Becker",
+    "from": "jonas.becker@northwind-imports.example",
+    "customer_name": "Northwind Imports GmbH",
+    "subject": "Shipping bill issue GSS-CUS-2026-00489",
+    "body": "Good morning,\n\nThere is an error in the shipping bill for GSS-CUS-2026-00489. The invoice value does not match. Please fix it before the cargo is gated in.\n\nWith regards,\nJonas Becker\nNorthwind Imports GmbH",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T13:42:00+05:30",
+    "labels": {
+      "category": "customs",
+      "urgency": "high",
+      "existing_reference": "GSS-CUS-2026-00489",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S046",
+    "message_id": "<sample-046@alnoortrading.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Omar Hassan",
+    "from": "omar.hassan@alnoortrading.example",
+    "customer_name": "Al Noor Trading LLC",
+    "subject": "Status",
+    "body": "Good morning,\n\nPlease update status urgently.\n\nWarm regards,\nOmar Hassan\nAl Noor Trading LLC",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T13:48:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": true
+    },
+    "tags": [
+      "vague",
+      "expected_needs_review"
+    ]
+  },
+  {
+    "id": "S047",
+    "message_id": "<sample-047@maduraispice.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Selvam Kannan",
+    "from": "selvam.kannan@maduraispice.example",
+    "customer_name": "Madurai Spice Traders",
+    "subject": "Documents for GSS-DOCS-2026-00419",
+    "body": "Hello,\n\nPlease find attached the commercial invoice and packing list for shipment GSS-DOCS-2026-00419.\n\nBest regards,\nSelvam Kannan\nMadurai Spice Traders",
+    "in_reply_to": null,
+    "has_attachments": true,
+    "attachment_names": [
+      "Commercial_Invoice.pdf",
+      "Packing_List.xlsx"
+    ],
+    "received_at": "2026-12-14T13:56:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00419",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "attachments"
+    ]
+  },
+  {
+    "id": "S048",
+    "message_id": "<sample-048@coromandelleather.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Vikram Rao",
+    "from": "vikram.rao@coromandelleather.example",
+    "customer_name": "Coromandel Leather",
+    "subject": "Empty release GSS-OPS-2026-00727",
+    "body": "Dear GSS Team,\n\nPlease share the empty release order and the depot location for GSS-OPS-2026-00727.\n\nThanks and regards,\nVikram Rao\nCoromandel Leather",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T13:59:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-OPS-2026-00727",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S049",
+    "message_id": "<sample-049@srivel-textiles.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Karthik Subramanian",
+    "from": "karthik.subramanian@srivel-textiles.example",
+    "customer_name": "Sri Vel Textiles",
+    "subject": "Damaged cargo GSS-OPS-2026-00366",
+    "body": "Dear Sales Team,\n\nOn delivery we found water damage to six cartons in GSS-OPS-2026-00366. Photos attached. We will claim insurance. Please start the survey process.\n\nWith regards,\nKarthik Subramanian\nSri Vel Textiles",
+    "in_reply_to": null,
+    "has_attachments": true,
+    "attachment_names": [
+      "damage1.jpg",
+      "damage2.jpg"
+    ],
+    "received_at": "2026-12-14T14:07:00+05:30",
+    "labels": {
+      "category": "exception",
+      "urgency": "high",
+      "existing_reference": "GSS-OPS-2026-00366",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "damage"
+    ]
+  },
+  {
+    "id": "S050",
+    "message_id": "<sample-050@nilagranites.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Murugan Selvaraj",
+    "from": "murugan.selvaraj@nilagranites.example",
+    "customer_name": "Nila Granites",
+    "subject": "Customs clearance status GSS-CUS-2026-00851",
+    "body": "Hello,\n\nPlease update the clearance status for GSS-CUS-2026-00851. The consignee says the cargo is still waiting at the port.\n\nRegards,\nMurugan Selvaraj\nNila Granites",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T14:15:00+05:30",
+    "labels": {
+      "category": "customs",
+      "urgency": "high",
+      "existing_reference": "GSS-CUS-2026-00851",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S051",
+    "message_id": "<sample-051@coromandelleather.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Vikram Rao",
+    "from": "vikram.rao@coromandelleather.example",
+    "customer_name": "Coromandel Leather",
+    "subject": "Invoice query GSS-FIN-2026-00642",
+    "body": "Dear Sales Team,\n\nPlease resend invoice GSS-FIN-2026-00642. We did not receive it and our accounts team needs it for processing.\n\nThanks,\nVikram Rao\nCoromandel Leather",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T14:21:00+05:30",
+    "labels": {
+      "category": "finance",
+      "urgency": "normal",
+      "existing_reference": "GSS-FIN-2026-00642",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S052",
+    "message_id": "<sample-052@kaveriauto.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Suresh Babu",
+    "from": "suresh.babu@kaveriauto.example",
+    "customer_name": "Kaveri Auto Components",
+    "subject": "Rate request Mundra to Shanghai",
+    "body": "Hello,\n\nI am looking for freight rates for black tea. Port of loading is Mundra and destination is Shanghai. Volume is 3 x 20GP. Also let me know the free days at destination.\n\nThanks,\nSuresh Babu\nKaveri Auto Components",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T14:27:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Mundra",
+        "destination": "Shanghai",
+        "container_type": "20GP",
+        "quantity": 3,
+        "cargo": "black tea"
+      },
+      "expected_needs_review": false
+    },
+    "tags": []
+  },
+  {
+    "id": "S053",
+    "message_id": "<sample-053@atlas-eng.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Harish Patel",
+    "from": "harish.patel@atlas-eng.example",
+    "customer_name": "Atlas Engineering Works",
+    "subject": "Booking request GSS-SALES-2026-00465",
+    "body": "Dear Sir/Madam,\n\nWe would like to proceed with GSS-SALES-2026-00465. Kindly book 2 x 20GP, Cochin to Los Angeles, on the earliest available sailing.\n\nRegards,\nHarish Patel\nAtlas Engineering Works",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T14:34:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-SALES-2026-00465",
+      "fields": {
+        "origin": "Cochin",
+        "destination": "Los Angeles",
+        "container_type": "20GP",
+        "quantity": 2,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "booking"
+    ]
+  },
+  {
+    "id": "S054",
+    "message_id": "<sample-054@orionpharma.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Meera Iyer",
+    "from": "meera.iyer@orionpharma.example",
+    "customer_name": "Orion Pharma Logistics",
+    "subject": "Rate request Mundra to New York",
+    "body": "Good morning,\n\nPlease provide your best rate for 1 x 40HC from Mundra to New York. Cargo ready by 18 December.\n\nThanks,\nMeera Iyer\nOrion Pharma Logistics",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T14:44:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Mundra",
+        "destination": "New York",
+        "container_type": "40HC",
+        "quantity": 1,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "missing_cargo"
+    ]
+  },
+  {
+    "id": "S055",
+    "message_id": "<sample-055@kaveriauto.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Suresh Babu",
+    "from": "suresh.babu@kaveriauto.example",
+    "customer_name": "Kaveri Auto Components",
+    "subject": "Re: Rate request Mundra to Shanghai",
+    "body": "Hi,\n\nAny update on the rates for Mundra to Shanghai? Our customer is asking.\n\nThanks,\nSuresh Babu\nKaveri Auto Components",
+    "in_reply_to": "<sample-052@kaveriauto.example>",
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T14:48:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Mundra",
+        "destination": "Shanghai",
+        "container_type": "20GP",
+        "quantity": 3,
+        "cargo": "black tea"
+      },
+      "thread_group": "S052",
+      "expected_needs_review": false
+    },
+    "tags": [
+      "thread_reply"
+    ]
+  },
+  {
+    "id": "S056",
+    "message_id": "<sample-056@srivel-textiles.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Karthik Subramanian",
+    "from": "karthik.subramanian@srivel-textiles.example",
+    "customer_name": "Sri Vel Textiles",
+    "subject": "Vessel status GSS-OPS-2026-00623",
+    "body": "Dear Sales Team,\n\nKindly update the current status of our cargo under GSS-OPS-2026-00623. Vessel is MV Southern Crest.\n\nRegards,\nKarthik Subramanian\nSri Vel Textiles",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T14:56:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-OPS-2026-00623",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "schedule_query"
+    ]
+  },
+  {
+    "id": "S057",
+    "message_id": "<sample-057@lakeshoreretail.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Emily Carter",
+    "from": "emily.carter@lakeshoreretail.example",
+    "customer_name": "Lakeshore Retail Inc",
+    "subject": "Bill of entry GSS-CUS-2026-00782",
+    "body": "Dear Sales Team,\n\nBill of entry for GSS-CUS-2026-00782 was filed but we see a query from customs. Please advise what documents are required.\n\nWith regards,\nEmily Carter\nLakeshore Retail Inc",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T15:06:00+05:30",
+    "labels": {
+      "category": "customs",
+      "urgency": "normal",
+      "existing_reference": "GSS-CUS-2026-00782",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S058",
+    "message_id": "<sample-058@northwind-imports.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Jonas Becker",
+    "from": "jonas.becker@northwind-imports.example",
+    "customer_name": "Northwind Imports GmbH",
+    "subject": "Duty query GSS-CUS-2026-00410",
+    "body": "Dear Sir/Madam,\n\nHow much customs duty is payable for the shipment GSS-CUS-2026-00410? Kindly share the assessment details.\n\nBest regards,\nJonas Becker\nNorthwind Imports GmbH",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T15:11:00+05:30",
+    "labels": {
+      "category": "customs",
+      "urgency": "normal",
+      "existing_reference": "GSS-CUS-2026-00410",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S059",
+    "message_id": "<sample-059@srivel-textiles.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Karthik Subramanian",
+    "from": "karthik.subramanian@srivel-textiles.example",
+    "customer_name": "Sri Vel Textiles",
+    "subject": "LCL quote Kolkata - Jeddah",
+    "body": "Dear Sales Team,\n\nNeed LCL consolidation quote, 6 cbm, basmati rice, Kolkata to Jeddah. Ready in two weeks.\n\nWith regards,\nKarthik Subramanian\nSri Vel Textiles",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T15:16:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Kolkata",
+        "destination": "Jeddah",
+        "container_type": "LCL",
+        "quantity": null,
+        "cargo": "basmati rice"
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "lcl"
+    ]
+  },
+  {
+    "id": "S060",
+    "message_id": "<sample-060@nilagranites.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Murugan Selvaraj",
+    "from": "murugan.selvaraj@nilagranites.example",
+    "customer_name": "Nila Granites",
+    "subject": "Documents for GSS-DOCS-2026-00568",
+    "body": "Dear Sales Team,\n\nSending the remaining shipping documents for GSS-DOCS-2026-00568. Let me know if anything is missing.\n\nRegards,\nMurugan Selvaraj\nNila Granites",
+    "in_reply_to": null,
+    "has_attachments": true,
+    "attachment_names": [
+      "Commercial_Invoice.pdf",
+      "Packing_List.xlsx"
+    ],
+    "received_at": "2026-12-14T15:23:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00568",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "attachments"
+    ]
+  },
+  {
+    "id": "S061",
+    "message_id": "<sample-061@orionpharma.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Meera Iyer",
+    "from": "meera.iyer@orionpharma.example",
+    "customer_name": "Orion Pharma Logistics",
+    "subject": "Re: Rate request Mundra to New York",
+    "body": "Dear Sales Team,\n\nWe checked with the other forwarders. Kindly share the final rate by evening.\n\nThanks,\nMeera Iyer\nOrion Pharma Logistics",
+    "in_reply_to": "<sample-054@orionpharma.example>",
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T15:30:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Mundra",
+        "destination": "New York",
+        "container_type": "40HC",
+        "quantity": 1,
+        "cargo": null
+      },
+      "thread_group": "S054",
+      "expected_needs_review": false
+    },
+    "tags": [
+      "thread_reply"
+    ]
+  },
+  {
+    "id": "S062",
+    "message_id": "<sample-062@alnoortrading.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Omar Hassan",
+    "from": "omar.hassan@alnoortrading.example",
+    "customer_name": "Al Noor Trading LLC",
+    "subject": "Rate request Visakhapatnam to Colombo",
+    "body": "Dear GSS Team,\n\nURGENT: I am looking for freight rates for cashew kernels. Port of loading is Visakhapatnam and destination is Colombo. Volume is 1 x 40' standard. Also let me know the free days at destination. We need the quote today as our buyer is waiting.\n\nRegards,\nOmar Hassan\nAl Noor Trading LLC",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T15:41:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "high",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Visakhapatnam",
+        "destination": "Colombo",
+        "container_type": "40GP",
+        "quantity": 1,
+        "cargo": "cashew kernels"
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "urgent"
+    ]
+  },
+  {
+    "id": "S063",
+    "message_id": "<sample-063@kaveriauto.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Suresh Babu",
+    "from": "suresh.babu@kaveriauto.example",
+    "customer_name": "Kaveri Auto Components",
+    "subject": "Booking request GSS-SALES-2026-00396",
+    "body": "Dear GSS Team,\n\nBooking request: 1 x 40GP, Kolkata - Singapore, as per GSS-SALES-2026-00396. Cargo will be ready by 12 January.\n\nWarm regards,\nSuresh Babu\nKaveri Auto Components",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T15:48:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-SALES-2026-00396",
+      "fields": {
+        "origin": "Kolkata",
+        "destination": "Singapore",
+        "container_type": "40GP",
+        "quantity": 1,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "booking"
+    ]
+  },
+  {
+    "id": "S064",
+    "message_id": "<sample-064@alnoortrading.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Omar Hassan",
+    "from": "omar.hassan@alnoortrading.example",
+    "customer_name": "Al Noor Trading LLC",
+    "subject": "Re: Rate request Cochin to Hamburg",
+    "body": "Hello team,\n\nThanks for the quote. Can you confirm the validity and the transit time?\n\nThanks,\nOmar Hassan\nAl Noor Trading LLC",
+    "in_reply_to": "<sample-043@alnoortrading.example>",
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T15:51:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Cochin",
+        "destination": "Hamburg",
+        "container_type": "40RH",
+        "quantity": 2,
+        "cargo": "frozen shrimp"
+      },
+      "thread_group": "S043",
+      "expected_needs_review": false
+    },
+    "tags": [
+      "thread_reply"
+    ]
+  },
+  {
+    "id": "S065",
+    "message_id": "<sample-065@maduraispice.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Selvam Kannan",
+    "from": "selvam.kannan@maduraispice.example",
+    "customer_name": "Madurai Spice Traders",
+    "subject": "BL amendment GSS-DOCS-2026-00606",
+    "body": "Dear Sales Team,\n\nNotify party address is missing in the BL draft for GSS-DOCS-2026-00606. Please add it as per the attached instruction.\n\nBest regards,\nSelvam Kannan\nMadurai Spice Traders",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T16:00:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00606",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "bl_amendment"
+    ]
+  },
+  {
+    "id": "S066",
+    "message_id": "<sample-066@seacoastseafoods.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Joseph Fernandes",
+    "from": "joseph.fernandes@seacoastseafoods.example",
+    "customer_name": "SeaCoast Seafoods",
+    "subject": "Status",
+    "body": "Dear GSS Team,\n\nWhere is my cargo?\n\nBest regards,\nJoseph Fernandes\nSeaCoast Seafoods",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T16:06:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": true
+    },
+    "tags": [
+      "vague",
+      "expected_needs_review"
+    ]
+  },
+  {
+    "id": "S067",
+    "message_id": "<sample-067@kaveriauto.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Divya Raman",
+    "from": "divya.raman@kaveriauto.example",
+    "customer_name": "Kaveri Auto Components",
+    "subject": "Booking request GSS-SALES-2026-00664",
+    "body": "Good morning,\n\nWe would like to proceed with GSS-SALES-2026-00664. Kindly book 1 x 40 ft container, Visakhapatnam to Jeddah, on the earliest available sailing.\n\nRegards,\nDivya Raman\nKaveri Auto Components",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T16:14:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-SALES-2026-00664",
+      "fields": {
+        "origin": "Visakhapatnam",
+        "destination": "Jeddah",
+        "container_type": "40GP",
+        "quantity": 1,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "booking"
+    ]
+  },
+  {
+    "id": "S068",
+    "message_id": "<sample-068@srivel-textiles.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Karthik Subramanian",
+    "from": "karthik.subramanian@srivel-textiles.example",
+    "customer_name": "Sri Vel Textiles",
+    "subject": "Rate request Cochin to New York",
+    "body": "Good morning,\n\nWe have a regular shipment of cotton yarn moving from Cochin to New York. Kindly quote ocean freight all-in for 3 x 40' HQ, please include THC and documentation charges.\n\nThanks and regards,\nKarthik Subramanian\nSri Vel Textiles",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T16:22:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Cochin",
+        "destination": "New York",
+        "container_type": "40HC",
+        "quantity": 3,
+        "cargo": "cotton yarn"
+      },
+      "expected_needs_review": false
+    },
+    "tags": []
+  },
+  {
+    "id": "S069",
+    "message_id": "<sample-069@abcexports.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Priya Nair",
+    "from": "priya.nair@abcexports.example",
+    "customer_name": "ABC Exports",
+    "subject": "BL amendment GSS-DOCS-2026-00835",
+    "body": "Hello,\n\nThe gross weight on the draft BL is wrong. Correct weight is 21500 kg as per our packing list. Kindly amend and send a revised draft.\n\nRegards,\nPriya Nair\nABC Exports",
+    "in_reply_to": null,
+    "has_attachments": true,
+    "attachment_names": [
+      "BL_draft.pdf"
+    ],
+    "received_at": "2026-12-14T16:27:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00835",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "bl_amendment"
+    ]
+  },
+  {
+    "id": "S070",
+    "message_id": "<sample-070@srivel-textiles.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Karthik Subramanian",
+    "from": "karthik.subramanian@srivel-textiles.example",
+    "customer_name": "Sri Vel Textiles",
+    "subject": "Re: Vessel status GSS-OPS-2026-00623",
+    "body": "Hi,\n\nOur cargo was supposed to reach by the 10th. Now the status shows a further delay. This is unacceptable, we need a clear update and a revised ETA immediately.\n\nThanks and regards,\nKarthik Subramanian\nSri Vel Textiles",
+    "in_reply_to": "<sample-056@srivel-textiles.example>",
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T16:35:00+05:30",
+    "labels": {
+      "category": "exception",
+      "urgency": "high",
+      "existing_reference": "GSS-OPS-2026-00623",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "thread_group": "S056",
+      "expected_needs_review": false
+    },
+    "tags": [
+      "thread_reply",
+      "angry",
+      "delay",
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S071",
+    "message_id": "<sample-071@orionpharma.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Meera Iyer",
+    "from": "meera.iyer@orionpharma.example",
+    "customer_name": "Orion Pharma Logistics",
+    "subject": "Booking request GSS-SALES-2026-00876",
+    "body": "Hi,\n\nPlease confirm booking for 1 x 20' GP from Cochin to New York against quotation GSS-SALES-2026-00876. Share the booking confirmation and empty pick-up details.\n\nThanks and regards,\nMeera Iyer\nOrion Pharma Logistics",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T16:43:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-SALES-2026-00876",
+      "fields": {
+        "origin": "Cochin",
+        "destination": "New York",
         "container_type": "20GP",
         "quantity": 1,
-        "cargo": "machinery"
-      }
-    }
-  },
-  {
-    "id": "sample-009",
-    "message_id": "<sample-009@gss.test>",
-    "mailbox": "docs@gss.test",
-    "from": "customer009@gss.test",
-    "subject": "Shipping instructions review",
-    "body_text": "Please review the shipping instructions for our export shipment.",
-    "labels": {
-      "classification": {
-        "category": "documentation",
-        "urgency": "normal",
-        "intent": "request",
-        "customer_name": "Demo Customer 9",
-        "existing_reference": null,
-        "summary": "Shipping instructions review",
-        "confidence": 0.96
-      }
-    }
-  },
-  {
-    "id": "sample-010",
-    "message_id": "<sample-010@gss.test>",
-    "mailbox": "sales@gss.test",
-    "from": "customer001@gss.test",
-    "subject": "Re: Quote for 2 x 40HC Chennai to Singapore",
-    "body_text": "Thank you. Please check the shipment booking options for the containers discussed.",
-    "labels": {
-      "classification": {
-        "category": "operations",
-        "urgency": "normal",
-        "intent": "request",
-        "customer_name": "Demo Customer 10",
-        "existing_reference": null,
-        "summary": "Re: Quote for 2 x 40HC Chennai to Singapore",
-        "confidence": 0.96
-      }
+        "cargo": null
+      },
+      "expected_needs_review": false
     },
-    "in_reply_to": "<sample-001@gss.test>",
-    "references": [
-      "<sample-001@gss.test>"
+    "tags": [
+      "has_reference",
+      "booking"
+    ]
+  },
+  {
+    "id": "S072",
+    "message_id": "<sample-072@lakeshoreretail.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Emily Carter",
+    "from": "emily.carter@lakeshoreretail.example",
+    "customer_name": "Lakeshore Retail Inc",
+    "subject": "Complaint GSS-OPS-2026-00800",
+    "body": "Dear GSS Team,\n\nVery disappointed with the service on GSS-OPS-2026-00800. Detention charges are accumulating because of your delay and our calls are not answered. Escalate this to your manager.\n\nWith regards,\nEmily Carter\nLakeshore Retail Inc",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T16:48:00+05:30",
+    "labels": {
+      "category": "exception",
+      "urgency": "high",
+      "existing_reference": "GSS-OPS-2026-00800",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "angry"
+    ]
+  },
+  {
+    "id": "S073",
+    "message_id": "<sample-073@atlas-eng.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Harish Patel",
+    "from": "harish.patel@atlas-eng.example",
+    "customer_name": "Atlas Engineering Works",
+    "subject": "Rate request Kolkata to Durban",
+    "body": "Hi,\n\nI am looking for freight rates for cotton yarn. Port of loading is Kolkata and destination is Durban. Volume is 2 x 20 ft container. Also let me know the free days at destination.\n\nRegards,\nHarish Patel\nAtlas Engineering Works",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T16:57:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Kolkata",
+        "destination": "Durban",
+        "container_type": "20GP",
+        "quantity": 2,
+        "cargo": "cotton yarn"
+      },
+      "expected_needs_review": false
+    },
+    "tags": []
+  },
+  {
+    "id": "S074",
+    "message_id": "<sample-074@seacoastseafoods.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Joseph Fernandes",
+    "from": "joseph.fernandes@seacoastseafoods.example",
+    "customer_name": "SeaCoast Seafoods",
+    "subject": "Payment made GSS-FIN-2026-00755",
+    "body": "Dear GSS Team,\n\nWe have transferred Rs. 107000 against invoice GSS-FIN-2026-00755. UTR number is SBIN7987382701. Please confirm receipt.\n\nThanks and regards,\nJoseph Fernandes\nSeaCoast Seafoods",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T17:02:00+05:30",
+    "labels": {
+      "category": "finance",
+      "urgency": "normal",
+      "existing_reference": "GSS-FIN-2026-00755",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S075",
+    "message_id": "<sample-075@abcexports.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Priya Nair",
+    "from": "priya.nair@abcexports.example",
+    "customer_name": "ABC Exports",
+    "subject": "BL draft approved GSS-DOCS-2026-00732",
+    "body": "Hello,\n\nDraft BL for GSS-DOCS-2026-00732 approved. Kindly issue the original set and share the courier details.\n\nThanks,\nPriya Nair\nABC Exports",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T17:12:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00732",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S076",
+    "message_id": "<sample-076@bharatagro.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Sandeep Joshi",
+    "from": "sandeep.joshi@bharatagro.example",
+    "customer_name": "Bharat Agro Foods",
+    "subject": "Documents and complaint GSS-OPS-2026-00455",
+    "body": "Good morning,\n\nOur documents for GSS-OPS-2026-00455 were sent last week but the BL is still not issued and my buyer is very upset. Please fix this immediately and send the draft.\n\nThanks,\nSandeep Joshi\nBharat Agro Foods",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T17:17:00+05:30",
+    "labels": {
+      "category": "exception",
+      "urgency": "high",
+      "existing_reference": "GSS-OPS-2026-00455",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "multi_intent",
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S077",
+    "message_id": "<sample-077@orionpharma.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Meera Iyer",
+    "from": "meera.iyer@orionpharma.example",
+    "customer_name": "Orion Pharma Logistics",
+    "subject": "Webinar invitation: Digital freight trends 2027",
+    "body": "Hi,\n\nYou are invited to our free webinar on digital freight trends. Register now to receive the recording and the slide deck.\n\nThanks and regards,\nMeera Iyer\nOrion Pharma Logistics",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T17:25:00+05:30",
+    "labels": {
+      "category": "information",
+      "urgency": "low",
+      "existing_reference": null,
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "info"
+    ]
+  },
+  {
+    "id": "S078",
+    "message_id": "<sample-078@alnoortrading.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Omar Hassan",
+    "from": "omar.hassan@alnoortrading.example",
+    "customer_name": "Al Noor Trading LLC",
+    "subject": "Rate request Nhava Sheva to New York",
+    "body": "Hi,\n\nI am looking for freight rates for coir products. Port of loading is Nhava Sheva and destination is New York. Volume is 2 x 20 ft container. Also let me know the free days at destination.\n\nThanks and regards,\nOmar Hassan\nAl Noor Trading LLC",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T17:29:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Nhava Sheva",
+        "destination": "New York",
+        "container_type": "20GP",
+        "quantity": 2,
+        "cargo": "coir products"
+      },
+      "expected_needs_review": false
+    },
+    "tags": []
+  },
+  {
+    "id": "S079",
+    "message_id": "<sample-079@northwind-imports.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Jonas Becker",
+    "from": "jonas.becker@northwind-imports.example",
+    "customer_name": "Northwind Imports GmbH",
+    "subject": "Validity extension GSS-SALES-2026-00380",
+    "body": "Dear GSS Team,\n\nKindly revalidate your rates under GSS-SALES-2026-00380. We expect to confirm the booking next week.\n\nThanks and regards,\nJonas Becker\nNorthwind Imports GmbH",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T17:39:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": "GSS-SALES-2026-00380",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S080",
+    "message_id": "<sample-080@abcexports.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Rajesh Kumar",
+    "from": "rajesh.kumar@abcexports.example",
+    "customer_name": "ABC Exports",
+    "subject": "Validity extension GSS-SALES-2026-00961",
+    "body": "Hello team,\n\nIs quotation GSS-SALES-2026-00961 still valid? If not, please send updated rates.\n\nThanks,\nRajesh Kumar\nABC Exports",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T17:44:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": "GSS-SALES-2026-00961",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S081",
+    "message_id": "<sample-081@abcexports.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Priya Nair",
+    "from": "priya.nair@abcexports.example",
+    "customer_name": "ABC Exports",
+    "subject": "Re: BL amendment GSS-DOCS-2026-00835",
+    "body": "Hello team,\n\nThe revised draft still shows the old notify party. Please correct this and resend.\n\nBest regards,\nPriya Nair\nABC Exports",
+    "in_reply_to": "<sample-069@abcexports.example>",
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T17:54:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00835",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "thread_group": "S069",
+      "expected_needs_review": false
+    },
+    "tags": [
+      "thread_reply",
+      "bl_amendment",
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S082",
+    "message_id": "<sample-082@greenleafcoir.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Lakshmi Narayanan",
+    "from": "lakshmi.narayanan@greenleafcoir.example",
+    "customer_name": "Greenleaf Coir",
+    "subject": "Shipping instructions GSS-DOCS-2026-00810",
+    "body": "Hello team,\n\nSubmitting the SI for GSS-DOCS-2026-00810 before cut-off. Freight prepaid, 3 originals required.\n\nBest regards,\nLakshmi Narayanan\nGreenleaf Coir",
+    "in_reply_to": null,
+    "has_attachments": true,
+    "attachment_names": [
+      "SI_form.docx"
+    ],
+    "received_at": "2026-12-14T17:58:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00810",
+      "fields": {
+        "origin": "Chennai",
+        "destination": "Port Klang",
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "attachments"
+    ]
+  },
+  {
+    "id": "S083",
+    "message_id": "<sample-083@blueorchidtea.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Anita Menon",
+    "from": "anita.menon@blueorchidtea.example",
+    "customer_name": "Blue Orchid Tea Estates",
+    "subject": "BL amendment and payment GSS-DOCS-2026-00577",
+    "body": "Hello,\n\nPlease correct the consignee name on the BL for GSS-DOCS-2026-00577. Also, we paid the invoice last week, can you confirm receipt?\n\nWith regards,\nAnita Menon\nBlue Orchid Tea Estates",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T18:07:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00577",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "multi_intent",
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S084",
+    "message_id": "<sample-084@atlas-eng.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Harish Patel",
+    "from": "harish.patel@atlas-eng.example",
+    "customer_name": "Atlas Engineering Works",
+    "subject": "BL amendment GSS-DOCS-2026-00462",
+    "body": "Hello team,\n\nPlease correct the consignee name on the draft BL. It should read Atlas Ltd and not Atlas Limited, as per the LC.\n\nWarm regards,\nHarish Patel\nAtlas Engineering Works",
+    "in_reply_to": null,
+    "has_attachments": true,
+    "attachment_names": [
+      "BL_draft.pdf"
+    ],
+    "received_at": "2026-12-14T18:12:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00462",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "bl_amendment"
+    ]
+  },
+  {
+    "id": "S085",
+    "message_id": "<sample-085@srivel-textiles.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Karthik Subramanian",
+    "from": "karthik.subramanian@srivel-textiles.example",
+    "customer_name": "Sri Vel Textiles",
+    "subject": "Outstanding statement",
+    "body": "Dear Sales Team,\n\nPlease share the statement of account for the last three months. Our auditors need it for reconciliation.\n\nBest regards,\nKarthik Subramanian\nSri Vel Textiles",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T18:18:00+05:30",
+    "labels": {
+      "category": "finance",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "no_reference"
+    ]
+  },
+  {
+    "id": "S086",
+    "message_id": "<sample-086@kaveriauto.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Divya Raman",
+    "from": "divya.raman@kaveriauto.example",
+    "customer_name": "Kaveri Auto Components",
+    "subject": "Transport coordination GSS-OPS-2026-00338",
+    "body": "Dear GSS Team,\n\nThe empty container for GSS-OPS-2026-00338 was not delivered at our factory today. Please check with the depot and update.\n\nThanks,\nDivya Raman\nKaveri Auto Components",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T18:29:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-OPS-2026-00338",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "transport"
+    ]
+  },
+  {
+    "id": "S087",
+    "message_id": "<sample-087@kaveriauto.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Suresh Babu",
+    "from": "suresh.babu@kaveriauto.example",
+    "customer_name": "Kaveri Auto Components",
+    "subject": "Re: Quotation GSS-SALES-2026-00777",
+    "body": "Hello,\n\nWe received quote GSS-SALES-2026-00777. Budget is a constraint this quarter. Please send a revised offer with a lower all-in rate for Mundra to Shanghai.\n\nThanks and regards,\nSuresh Babu\nKaveri Auto Components",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T18:35:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": "GSS-SALES-2026-00777",
+      "fields": {
+        "origin": "Mundra",
+        "destination": "Shanghai",
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "negotiation"
+    ]
+  },
+  {
+    "id": "S088",
+    "message_id": "<sample-088@blueorchidtea.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Anita Menon",
+    "from": "anita.menon@blueorchidtea.example",
+    "customer_name": "Blue Orchid Tea Estates",
+    "subject": "Validity extension GSS-SALES-2026-00977",
+    "body": "Hi,\n\nThe validity of quotation GSS-SALES-2026-00977 has expired. Please extend it by one more week, the buyer has not confirmed yet.\n\nBest regards,\nAnita Menon\nBlue Orchid Tea Estates",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T18:43:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": "GSS-SALES-2026-00977",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S089",
+    "message_id": "<sample-089@nilagranites.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Murugan Selvaraj",
+    "from": "murugan.selvaraj@nilagranites.example",
+    "customer_name": "Nila Granites",
+    "subject": "Empty release GSS-OPS-2026-00866",
+    "body": "Dear Sales Team,\n\nIs empty container availability confirmed for GSS-OPS-2026-00866? We have not received the release order.\n\nThanks,\nMurugan Selvaraj\nNila Granites",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T18:49:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-OPS-2026-00866",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S090",
+    "message_id": "<sample-090@atlas-eng.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Harish Patel",
+    "from": "harish.patel@atlas-eng.example",
+    "customer_name": "Atlas Engineering Works",
+    "subject": "Transport coordination GSS-OPS-2026-00734",
+    "body": "Hi,\n\nContainer has reached our yard for GSS-OPS-2026-00734. Please arrange the CFS handover and send the gate-in receipt.\n\nWarm regards,\nHarish Patel\nAtlas Engineering Works",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T18:56:00+05:30",
+    "labels": {
+      "category": "operations",
+      "urgency": "normal",
+      "existing_reference": "GSS-OPS-2026-00734",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "transport"
+    ]
+  },
+  {
+    "id": "S091",
+    "message_id": "<sample-091@sunrisecrafts.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Neha Gupta",
+    "from": "neha.gupta@sunrisecrafts.example",
+    "customer_name": "Sunrise Handicrafts",
+    "subject": "Rate request Mundra to Los Angeles",
+    "body": "Good morning,\n\nPlease provide your best rate for 40HC from Mundra to Los Angeles. Cargo is finished leather. Cargo ready by 12 January.\n\nThanks and regards,\nNeha Gupta\nSunrise Handicrafts",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T19:04:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Mundra",
+        "destination": "Los Angeles",
+        "container_type": "40HC",
+        "quantity": null,
+        "cargo": "finished leather"
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "missing_quantity"
+    ]
+  },
+  {
+    "id": "S092",
+    "message_id": "<sample-092@atlas-eng.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Harish Patel",
+    "from": "harish.patel@atlas-eng.example",
+    "customer_name": "Atlas Engineering Works",
+    "subject": "Quote needed - Mundra/Colombo 40RH",
+    "body": "Hello team,\n\nNeed rates. 3 x 40 reefer, Mundra to Colombo, cargo ready 12 January. Please revert with your lowest rate and transit time.\n\nBest regards,\nHarish Patel\nAtlas Engineering Works",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T19:07:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Mundra",
+        "destination": "Colombo",
+        "container_type": "40RH",
+        "quantity": 3,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "missing_cargo"
+    ]
+  },
+  {
+    "id": "S093",
+    "message_id": "<sample-093@kaveriauto.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Divya Raman",
+    "from": "divya.raman@kaveriauto.example",
+    "customer_name": "Kaveri Auto Components",
+    "subject": "Customs clearance query GSS-CUS-2026-00637",
+    "body": "Hello team,\n\nWhich CHA is handling the clearance for GSS-CUS-2026-00637? We want to share the import licence copy with them.\n\nWarm regards,\nDivya Raman\nKaveri Auto Components",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T19:17:00+05:30",
+    "labels": {
+      "category": "customs",
+      "urgency": "normal",
+      "existing_reference": "GSS-CUS-2026-00637",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S094",
+    "message_id": "<sample-094@bharatagro.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Sandeep Joshi",
+    "from": "sandeep.joshi@bharatagro.example",
+    "customer_name": "Bharat Agro Foods",
+    "subject": "Shipping line advisory: General rate increase",
+    "body": "Hello,\n\nPlease be informed that a general rate increase of USD 300 per container will apply from 1 January on the Asia to Europe trade lane. Customers should plan bookings accordingly.\n\nBest regards,\nSandeep Joshi\nBharat Agro Foods",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T19:22:00+05:30",
+    "labels": {
+      "category": "information",
+      "urgency": "low",
+      "existing_reference": null,
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "info"
+    ]
+  },
+  {
+    "id": "S095",
+    "message_id": "<sample-095@lakeshoreretail.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Emily Carter",
+    "from": "emily.carter@lakeshoreretail.example",
+    "customer_name": "Lakeshore Retail Inc",
+    "subject": "Re: Quotation GSS-SALES-2026-00635",
+    "body": "Hi,\n\nRef GSS-SALES-2026-00635. We would like to negotiate the local charges at Los Angeles. Is it possible to waive the documentation fee?\n\nBest regards,\nEmily Carter\nLakeshore Retail Inc",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T19:31:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": "GSS-SALES-2026-00635",
+      "fields": {
+        "origin": "Visakhapatnam",
+        "destination": "Los Angeles",
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "has_reference",
+      "negotiation"
+    ]
+  },
+  {
+    "id": "S096",
+    "message_id": "<sample-096@blueorchidtea.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Anita Menon",
+    "from": "anita.menon@blueorchidtea.example",
+    "customer_name": "Blue Orchid Tea Estates",
+    "subject": "LCL quote Nhava Sheva - Shanghai",
+    "body": "Hello team,\n\nCan you quote for LCL shipment? 11 CBM knitted garments from Nhava Sheva. Destination Shanghai. Please include destination handling.\n\nWith regards,\nAnita Menon\nBlue Orchid Tea Estates",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T19:35:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Nhava Sheva",
+        "destination": "Shanghai",
+        "container_type": "LCL",
+        "quantity": null,
+        "cargo": "knitted garments"
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "lcl"
+    ]
+  },
+  {
+    "id": "S097",
+    "message_id": "<sample-097@atlas-eng.example>",
+    "mailbox": "docs@gss.test",
+    "from_name": "Harish Patel",
+    "from": "harish.patel@atlas-eng.example",
+    "customer_name": "Atlas Engineering Works",
+    "subject": "Re: BL amendment GSS-DOCS-2026-00462",
+    "body": "Dear GSS Team,\n\nThanks, one more change: the freight term should say prepaid, not collect.\n\nRegards,\nHarish Patel\nAtlas Engineering Works",
+    "in_reply_to": "<sample-084@atlas-eng.example>",
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T19:46:00+05:30",
+    "labels": {
+      "category": "documentation",
+      "urgency": "normal",
+      "existing_reference": "GSS-DOCS-2026-00462",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "thread_group": "S084",
+      "expected_needs_review": false
+    },
+    "tags": [
+      "thread_reply",
+      "bl_amendment",
+      "has_reference"
+    ]
+  },
+  {
+    "id": "S098",
+    "message_id": "<sample-098@atlas-eng.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Harish Patel",
+    "from": "harish.patel@atlas-eng.example",
+    "customer_name": "Atlas Engineering Works",
+    "subject": "Re: Rate request Kolkata to Durban",
+    "body": "Dear GSS Team,\n\nFollowing up on my earlier mail, we need the rates before Friday to confirm the order.\n\nRegards,\nHarish Patel\nAtlas Engineering Works",
+    "in_reply_to": "<sample-073@atlas-eng.example>",
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T19:52:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Kolkata",
+        "destination": "Durban",
+        "container_type": "20GP",
+        "quantity": 2,
+        "cargo": "cotton yarn"
+      },
+      "thread_group": "S073",
+      "expected_needs_review": false
+    },
+    "tags": [
+      "thread_reply"
+    ]
+  },
+  {
+    "id": "S099",
+    "message_id": "<sample-099@nilagranites.example>",
+    "mailbox": "sales@gss.test",
+    "from_name": "Murugan Selvaraj",
+    "from": "murugan.selvaraj@nilagranites.example",
+    "customer_name": "Nila Granites",
+    "subject": "LCL quote Chennai - Singapore",
+    "body": "Dear Sales Team,\n\nWe have about 6 CBM of basmati rice from Chennai to Singapore. This is LCL. Please share the per CBM rate and the next sailing.\n\nThanks,\nMurugan Selvaraj\nNila Granites",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T19:57:00+05:30",
+    "labels": {
+      "category": "quotation",
+      "urgency": "normal",
+      "existing_reference": null,
+      "fields": {
+        "origin": "Chennai",
+        "destination": "Singapore",
+        "container_type": "LCL",
+        "quantity": null,
+        "cargo": "basmati rice"
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "lcl"
+    ]
+  },
+  {
+    "id": "S100",
+    "message_id": "<sample-100@greenleafcoir.example>",
+    "mailbox": "ops@gss.test",
+    "from_name": "Lakshmi Narayanan",
+    "from": "lakshmi.narayanan@greenleafcoir.example",
+    "customer_name": "Greenleaf Coir",
+    "subject": "Customs and delivery GSS-CUS-2026-00845",
+    "body": "Good morning,\n\nThe customs officer asked for the HS code declaration for GSS-CUS-2026-00845. After that please arrange the delivery order too.\n\nWith regards,\nLakshmi Narayanan\nGreenleaf Coir",
+    "in_reply_to": null,
+    "has_attachments": false,
+    "attachment_names": [],
+    "received_at": "2026-12-14T20:05:00+05:30",
+    "labels": {
+      "category": "customs",
+      "urgency": "normal",
+      "existing_reference": "GSS-CUS-2026-00845",
+      "fields": {
+        "origin": null,
+        "destination": null,
+        "container_type": null,
+        "quantity": null,
+        "cargo": null
+      },
+      "expected_needs_review": false
+    },
+    "tags": [
+      "multi_intent",
+      "has_reference"
     ]
   }
 ]

@@ -1,0 +1,234 @@
+docker compose --env-file "infra/.env" -f infra/docker-compose.yml --profile tunnel down
+ Container gss-dashboard-1 Stopping 
+ Container gss-n8n-1 Stopping 
+ Container gss-greenmail-1 Stopping 
+ Container gss-dashboard-1 Stopped 
+ Container gss-dashboard-1 Removing 
+ Container gss-dashboard-1 Removed 
+ Container gss-backend-1 Stopping 
+ Container gss-greenmail-1 Stopped 
+ Container gss-greenmail-1 Removing 
+ Container gss-greenmail-1 Removed 
+ Container gss-n8n-1 Stopped 
+ Container gss-n8n-1 Removing 
+ Container gss-n8n-1 Removed 
+ Container gss-backend-1 Stopped 
+ Container gss-backend-1 Removing 
+ Container gss-backend-1 Removed 
+ Container gss-postgres-1 Stopping 
+ Container gss-postgres-1 Stopped 
+ Container gss-postgres-1 Removing 
+ Container gss-postgres-1 Removed 
+ Network gss_default Removing 
+ Network gss_default Removed 
+ Volume gss_n8ndata Removing 
+ Volume gss_pgdata Removing 
+ Volume gss_n8ndata Removed 
+ Volume gss_pgdata Removed 
+docker compose --env-file "infra/.env" -f infra/docker-compose.yml up --build --wait
+ Image gss-dashboard Building 
+ Image gss-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 923B done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 424B 0.0s done
+#2 DONE 0.0s
+
+#3 [dashboard internal] load build definition from Dockerfile
+#3 transferring dockerfile: 172B done
+#3 DONE 0.0s
+
+#4 [dashboard internal] load metadata for docker.io/library/node:22-alpine
+#4 ...
+
+#5 [auth] library/python:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [auth] library/node:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#7 [backend internal] load metadata for docker.io/library/python:3.12-slim
+#7 DONE 1.7s
+
+#4 [dashboard internal] load metadata for docker.io/library/node:22-alpine
+#4 ...
+
+#8 [backend internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [backend 1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#9 DONE 0.0s
+
+#10 [backend internal] load build context
+#10 transferring context: 2.60kB done
+#10 DONE 0.0s
+
+#11 [backend 5/9] COPY alembic alembic
+#11 CACHED
+
+#12 [backend 7/9] COPY --chmod=u=rwX,go=rX app app
+#12 CACHED
+
+#13 [backend 2/9] WORKDIR /app
+#13 CACHED
+
+#14 [backend 3/9] COPY pyproject.toml .
+#14 CACHED
+
+#15 [backend 6/9] RUN find alembic -type f -exec chmod 0644 {} +
+#15 CACHED
+
+#16 [backend 8/9] RUN find app -type f -exec chmod 0644 {} +
+#16 CACHED
+
+#17 [backend 4/9] COPY alembic.ini .
+#17 CACHED
+
+#18 [backend 9/9] RUN pip install --no-cache-dir .
+#18 CACHED
+
+#19 [backend] exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:8500735962bfec2beed857bea6bd36f6bcfaaa2601c567f4f4b2e1508cc457b4 done
+#19 exporting config sha256:8d53767fa63393f67bb1a1f97eeeef19f6b98f1f76cf7c2dd60f9fd660831844 done
+#19 exporting attestation manifest sha256:cf845d0923ef0aa65579e6c35416daed327ab45e60ad63d5f8911c444ba54923 0.0s done
+#19 exporting manifest list sha256:6a5293afd06e8869ee78ab3ea63dac78968f20b2a6ed241a36772a1d787cdca6 0.0s done
+#19 naming to docker.io/library/gss-backend:latest done
+#19 unpacking to docker.io/library/gss-backend:latest 0.0s done
+#19 DONE 0.1s
+
+#4 [dashboard internal] load metadata for docker.io/library/node:22-alpine
+#4 ...
+
+#20 [backend] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#4 [dashboard internal] load metadata for docker.io/library/node:22-alpine
+#4 DONE 2.7s
+
+#21 [dashboard internal] load .dockerignore
+#21 transferring context: 105B done
+#21 DONE 0.0s
+
+#22 [dashboard internal] load build context
+#22 transferring context: 309.96kB 0.0s done
+#22 DONE 0.1s
+
+#23 [dashboard 1/5] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+#23 resolve docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 0.0s done
+#23 sha256:46f952fc30ff6bc3f1db843ac6a6cea82038a07c772e22a5681deda2d8813e16 0B / 442B 0.2s
+#23 sha256:7f77bbae202f8018b8c9ecdc8024c27f1723b1f58be51a116fbff2de6939a364 0B / 1.26MB 0.2s
+#23 sha256:46f952fc30ff6bc3f1db843ac6a6cea82038a07c772e22a5681deda2d8813e16 442B / 442B 0.3s done
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 0B / 56.41MB 0.2s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 3.15MB / 56.41MB 1.7s
+#23 sha256:7f77bbae202f8018b8c9ecdc8024c27f1723b1f58be51a116fbff2de6939a364 1.26MB / 1.26MB 2.2s done
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 6.29MB / 56.41MB 3.0s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 9.44MB / 56.41MB 3.8s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 12.58MB / 56.41MB 4.7s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 15.73MB / 56.41MB 5.4s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 18.87MB / 56.41MB 6.3s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 22.02MB / 56.41MB 7.2s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 25.17MB / 56.41MB 8.0s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 28.31MB / 56.41MB 8.7s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 31.46MB / 56.41MB 9.6s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 34.60MB / 56.41MB 10.4s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 37.75MB / 56.41MB 11.3s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 40.89MB / 56.41MB 12.0s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 44.04MB / 56.41MB 12.9s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 47.19MB / 56.41MB 13.8s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 50.33MB / 56.41MB 14.6s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 53.48MB / 56.41MB 15.5s
+#23 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 56.41MB / 56.41MB 16.2s done
+#23 extracting sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90
+#23 extracting sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 2.4s done
+#23 DONE 18.8s
+
+#23 [dashboard 1/5] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+#23 extracting sha256:7f77bbae202f8018b8c9ecdc8024c27f1723b1f58be51a116fbff2de6939a364 0.1s done
+#23 extracting sha256:46f952fc30ff6bc3f1db843ac6a6cea82038a07c772e22a5681deda2d8813e16 0.0s done
+#23 DONE 18.9s
+
+#24 [dashboard 2/5] WORKDIR /app
+#24 DONE 0.2s
+
+#25 [dashboard 3/5] COPY package*.json .
+#25 DONE 0.0s
+
+#26 [dashboard 4/5] RUN npm ci --no-audit --no-fund
+#26 7.793 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#26 14.31 
+#26 14.31 added 273 packages in 14s
+#26 14.31 npm notice
+#26 14.31 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#26 14.31 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#26 14.31 npm notice To update run: npm install -g npm@12.2.3
+#26 14.31 npm notice
+#26 DONE 14.5s
+
+#27 [dashboard 5/5] COPY . .
+#27 DONE 0.1s
+
+#28 [dashboard] exporting to image
+#28 exporting layers
+#28 exporting layers 8.8s done
+#28 exporting manifest sha256:0b608985c99dc1be4c3e69d08a425f4082b97b871b5b31b872f2285337f467fb 0.0s done
+#28 exporting config sha256:ed47cf7e2dc3836b977ef9bfba33d79158d9b2da1471903b7214cfa887e0f67c 0.0s done
+#28 exporting attestation manifest sha256:50f74d1989a14b4ce1967d1d87744925606a4b33e1e5c8fad7fccbe372bd39c0 0.0s done
+#28 exporting manifest list sha256:d8c1f593a3487e1d1b4df8cf3938307430327c957b9927a99912ab9168671908 0.0s done
+#28 naming to docker.io/library/gss-dashboard:latest done
+#28 unpacking to docker.io/library/gss-dashboard:latest
+#28 unpacking to docker.io/library/gss-dashboard:latest 6.1s done
+#28 DONE 15.0s
+
+#29 [dashboard] resolving provenance for metadata file
+#29 DONE 0.1s
+ Image gss-backend Built 
+ Image gss-dashboard Built 
+ Volume gss_n8ndata Creating 
+ Volume gss_pgdata Creating 
+ Network gss_default Creating 
+ Volume gss_pgdata Created 
+ Volume gss_n8ndata Created 
+ Network gss_default Created 
+ Container gss-n8n-1 Creating 
+ Container gss-postgres-1 Creating 
+ Container gss-greenmail-1 Creating 
+ Container gss-postgres-1 Created 
+ Container gss-backend-1 Creating 
+ Container gss-greenmail-1 Created 
+ Container gss-n8n-1 Created 
+ Container gss-backend-1 Created 
+ Container gss-dashboard-1 Creating 
+ Container gss-dashboard-1 Created 
+ Container gss-n8n-1 Starting 
+ Container gss-postgres-1 Starting 
+ Container gss-greenmail-1 Starting 
+ Container gss-n8n-1 Started 
+ Container gss-postgres-1 Started 
+ Container gss-postgres-1 Waiting 
+ Container gss-greenmail-1 Started 
+ Container gss-postgres-1 Healthy 
+ Container gss-backend-1 Starting 
+ Container gss-backend-1 Started 
+ Container gss-backend-1 Waiting 
+ Container gss-backend-1 Healthy 
+ Container gss-dashboard-1 Starting 
+ Container gss-dashboard-1 Started 
+ Container gss-postgres-1 Waiting 
+ Container gss-greenmail-1 Waiting 
+ Container gss-n8n-1 Waiting 
+ Container gss-backend-1 Waiting 
+ Container gss-dashboard-1 Waiting 
+ Container gss-backend-1 Healthy 
+ Container gss-postgres-1 Healthy 
+ Container gss-greenmail-1 Healthy 
+ Container gss-dashboard-1 Healthy 
+ Container gss-n8n-1 Healthy 
+MAKE_UP_EXIT=0 TIME_TO_HEALTHY_SECONDS=92.3491184
+docker compose --env-file "infra/.env" -f infra/docker-compose.yml exec -T backend alembic upgrade head
+docker compose --env-file "infra/.env" -f infra/docker-compose.yml exec -T backend python /demo/scripts/seed.py
+Seed complete: 7 departments, 3 mailboxes, 6 users, 12 SLA rules.

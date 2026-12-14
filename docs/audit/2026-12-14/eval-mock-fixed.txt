@@ -1,0 +1,164 @@
+docker compose --env-file infra/.env -f infra/docker-compose.yml run --rm --no-deps -T -v "D:/APL P1 - GSS:/workspace" -w /workspace -e PYTHONPATH=/workspace/docs/audit/2026-12-14 -e LLM_MODE=mock backend python scripts/eval.py 
+ Container gss-backend-run-3d681e783dd7 Creating 
+ Container gss-backend-run-3d681e783dd7 Created 
+AUDIT_PROGRESS {"id": "S001", "subject": "Thank you", "predicted": "information", "confidence": 0.8, "latency_ms": 68, "error": null}
+AUDIT_PROGRESS {"id": "S002", "subject": "Happy New Year from our team", "predicted": "information", "confidence": 0.8, "latency_ms": 56, "error": null}
+AUDIT_PROGRESS {"id": "S003", "subject": "Credit note request GSS-FIN-2026-00514", "predicted": "finance", "confidence": 0.8, "latency_ms": 74, "error": null}
+AUDIT_PROGRESS {"id": "S004", "subject": "Short shipment GSS-OPS-2026-00674", "predicted": "exception", "confidence": 0.8, "latency_ms": 52, "error": null}
+AUDIT_PROGRESS {"id": "S005", "subject": "Rate request Visakhapatnam to Rotterdam", "predicted": "quotation", "confidence": 0.8, "latency_ms": 68, "error": null}
+AUDIT_PROGRESS {"id": "S006", "subject": "Booking and new rate GSS-SALES-2026-00872", "predicted": "operations", "confidence": 0.8, "latency_ms": 45, "error": null}
+AUDIT_PROGRESS {"id": "S007", "subject": "BL amendment GSS-DOCS-2026-00387", "predicted": "documentation", "confidence": 0.8, "latency_ms": 110, "error": null}
+AUDIT_PROGRESS {"id": "S008", "subject": "VGM / certificate GSS-DOCS-2026-00630", "predicted": "documentation", "confidence": 0.8, "latency_ms": 54, "error": null}
+AUDIT_PROGRESS {"id": "S009", "subject": "Shipping instructions GSS-DOCS-2026-00384", "predicted": "documentation", "confidence": 0.8, "latency_ms": 64, "error": null}
+AUDIT_PROGRESS {"id": "S010", "subject": "Transport coordination GSS-OPS-2026-00502", "predicted": "operations", "confidence": 0.8, "latency_ms": 28, "error": null}
+AUDIT_PROGRESS {"id": "S011", "subject": "Delivery order GSS-OPS-2026-00527", "predicted": "operations", "confidence": 0.8, "latency_ms": 41, "error": null}
+AUDIT_PROGRESS {"id": "S012", "subject": "Shipping instructions GSS-DOCS-2026-00977", "predicted": "documentation", "confidence": 0.8, "latency_ms": 64, "error": null}
+AUDIT_PROGRESS {"id": "S013", "subject": "Documents for GSS-DOCS-2026-00408", "predicted": "documentation", "confidence": 0.8, "latency_ms": 122, "error": null}
+AUDIT_PROGRESS {"id": "S014", "subject": "BL amendment GSS-DOCS-2026-00702", "predicted": "documentation", "confidence": 0.8, "latency_ms": 56, "error": null}
+AUDIT_PROGRESS {"id": "S015", "subject": "Rates for two container options Tuticorin-Felixstowe", "predicted": "quotation", "confidence": 0.8, "latency_ms": 50, "error": null}
+AUDIT_PROGRESS {"id": "S016", "subject": "IEC and CHA documents GSS-CUS-2026-00655", "predicted": "customs", "confidence": 0.8, "latency_ms": 28, "error": null}
+AUDIT_PROGRESS {"id": "S017", "subject": "Outstanding statement", "predicted": "finance", "confidence": 0.8, "latency_ms": 74, "error": null}
+AUDIT_PROGRESS {"id": "S018", "subject": "BL draft approved GSS-DOCS-2026-00665", "predicted": "documentation", "confidence": 0.8, "latency_ms": 50, "error": null}
+AUDIT_PROGRESS {"id": "S019", "subject": "Documents for GSS-DOCS-2026-00609", "predicted": "documentation", "confidence": 0.8, "latency_ms": 42, "error": null}
+AUDIT_PROGRESS {"id": "S020", "subject": "Invoice query GSS-FIN-2026-00734", "predicted": "finance", "confidence": 0.8, "latency_ms": 29, "error": null}
+AUDIT_PROGRESS {"id": "S021", "subject": "Automatic reply: Out of office", "predicted": "information", "confidence": 0.8, "latency_ms": 44, "error": null}
+AUDIT_PROGRESS {"id": "S022", "subject": "Vessel status GSS-OPS-2026-00323", "predicted": "operations", "confidence": 0.8, "latency_ms": 44, "error": null}
+AUDIT_PROGRESS {"id": "S023", "subject": "Rates for two container options Cochin-Colombo", "predicted": "quotation", "confidence": 0.8, "latency_ms": 37, "error": null}
+AUDIT_PROGRESS {"id": "S024", "subject": "Advance payment receipt GSS-FIN-2026-00937", "predicted": "finance", "confidence": 0.8, "latency_ms": 25, "error": null}
+AUDIT_PROGRESS {"id": "S025", "subject": "Quotation", "predicted": null, "confidence": 0.35, "latency_ms": 30, "error": "Confidence below threshold"}
+AUDIT_PROGRESS {"id": "S026", "subject": "Short shipment GSS-OPS-2026-00580", "predicted": "exception", "confidence": 0.8, "latency_ms": 30, "error": null}
+AUDIT_PROGRESS {"id": "S027", "subject": "Payment made GSS-FIN-2026-00990", "predicted": "finance", "confidence": 0.8, "latency_ms": 31, "error": null}
+AUDIT_PROGRESS {"id": "S028", "subject": "Payment made GSS-FIN-2026-00574", "predicted": "finance", "confidence": 0.8, "latency_ms": 37, "error": null}
+AUDIT_PROGRESS {"id": "S029", "subject": "BL amendment GSS-DOCS-2026-00318", "predicted": "documentation", "confidence": 0.8, "latency_ms": 35, "error": null}
+AUDIT_PROGRESS {"id": "S030", "subject": "Empty release GSS-OPS-2026-00948", "predicted": "operations", "confidence": 0.8, "latency_ms": 37, "error": null}
+AUDIT_PROGRESS {"id": "S031", "subject": "Delivery order GSS-OPS-2026-00538", "predicted": "operations", "confidence": 0.8, "latency_ms": 33, "error": null}
+AUDIT_PROGRESS {"id": "S032", "subject": "Re: Quotation GSS-SALES-2026-00685", "predicted": "quotation", "confidence": 0.8, "latency_ms": 33, "error": null}
+AUDIT_PROGRESS {"id": "S033", "subject": "Re: Quotation GSS-SALES-2026-00961", "predicted": "quotation", "confidence": 0.8, "latency_ms": 28, "error": null}
+AUDIT_PROGRESS {"id": "S034", "subject": "Re: Vessel status GSS-OPS-2026-00323", "predicted": "exception", "confidence": 0.8, "latency_ms": 18, "error": null}
+AUDIT_PROGRESS {"id": "S035", "subject": "Delivery order GSS-OPS-2026-00973", "predicted": "operations", "confidence": 0.8, "latency_ms": 23, "error": null}
+AUDIT_PROGRESS {"id": "S036", "subject": "Invoice query GSS-FIN-2026-00477", "predicted": "finance", "confidence": 0.8, "latency_ms": 22, "error": null}
+AUDIT_PROGRESS {"id": "S037", "subject": "Transport coordination GSS-OPS-2026-00731", "predicted": "operations", "confidence": 0.8, "latency_ms": 25, "error": null}
+AUDIT_PROGRESS {"id": "S038", "subject": "Booking request GSS-SALES-2026-00327", "predicted": "operations", "confidence": 0.8, "latency_ms": 26, "error": null}
+AUDIT_PROGRESS {"id": "S039", "subject": "Rate request Mundra to Antwerp", "predicted": "quotation", "confidence": 0.8, "latency_ms": 44, "error": null}
+AUDIT_PROGRESS {"id": "S040", "subject": "Quotation", "predicted": null, "confidence": 0.35, "latency_ms": 45, "error": "Confidence below threshold"}
+AUDIT_PROGRESS {"id": "S041", "subject": "BL draft approved GSS-DOCS-2026-00483", "predicted": "documentation", "confidence": 0.8, "latency_ms": 47, "error": null}
+AUDIT_PROGRESS {"id": "S042", "subject": "Rate request Chennai to Colombo", "predicted": "quotation", "confidence": 0.8, "latency_ms": 51, "error": null}
+AUDIT_PROGRESS {"id": "S043", "subject": "Rate request Cochin to Hamburg", "predicted": "quotation", "confidence": 0.8, "latency_ms": 93, "error": null}
+AUDIT_PROGRESS {"id": "S044", "subject": "HS code query GSS-CUS-2026-00616", "predicted": "customs", "confidence": 0.8, "latency_ms": 39, "error": null}
+AUDIT_PROGRESS {"id": "S045", "subject": "Shipping bill issue GSS-CUS-2026-00489", "predicted": "customs", "confidence": 0.8, "latency_ms": 73, "error": null}
+AUDIT_PROGRESS {"id": "S046", "subject": "Status", "predicted": null, "confidence": 0.35, "latency_ms": 37, "error": "Confidence below threshold"}
+AUDIT_PROGRESS {"id": "S047", "subject": "Documents for GSS-DOCS-2026-00419", "predicted": "documentation", "confidence": 0.8, "latency_ms": 37, "error": null}
+AUDIT_PROGRESS {"id": "S048", "subject": "Empty release GSS-OPS-2026-00727", "predicted": "operations", "confidence": 0.8, "latency_ms": 48, "error": null}
+AUDIT_PROGRESS {"id": "S049", "subject": "Damaged cargo GSS-OPS-2026-00366", "predicted": "exception", "confidence": 0.8, "latency_ms": 36, "error": null}
+AUDIT_PROGRESS {"id": "S050", "subject": "Customs clearance status GSS-CUS-2026-00851", "predicted": "customs", "confidence": 0.8, "latency_ms": 32, "error": null}
+AUDIT_PROGRESS {"id": "S051", "subject": "Invoice query GSS-FIN-2026-00642", "predicted": "finance", "confidence": 0.8, "latency_ms": 26, "error": null}
+AUDIT_PROGRESS {"id": "S052", "subject": "Rate request Mundra to Shanghai", "predicted": "quotation", "confidence": 0.8, "latency_ms": 25, "error": null}
+AUDIT_PROGRESS {"id": "S053", "subject": "Booking request GSS-SALES-2026-00465", "predicted": "operations", "confidence": 0.8, "latency_ms": 21, "error": null}
+AUDIT_PROGRESS {"id": "S054", "subject": "Rate request Mundra to New York", "predicted": "quotation", "confidence": 0.8, "latency_ms": 33, "error": null}
+AUDIT_PROGRESS {"id": "S055", "subject": "Re: Rate request Mundra to Shanghai", "predicted": "quotation", "confidence": 0.8, "latency_ms": 52, "error": null}
+AUDIT_PROGRESS {"id": "S056", "subject": "Vessel status GSS-OPS-2026-00623", "predicted": "operations", "confidence": 0.8, "latency_ms": 33, "error": null}
+AUDIT_PROGRESS {"id": "S057", "subject": "Bill of entry GSS-CUS-2026-00782", "predicted": "customs", "confidence": 0.8, "latency_ms": 28, "error": null}
+AUDIT_PROGRESS {"id": "S058", "subject": "Duty query GSS-CUS-2026-00410", "predicted": "customs", "confidence": 0.8, "latency_ms": 54, "error": null}
+AUDIT_PROGRESS {"id": "S059", "subject": "LCL quote Kolkata - Jeddah", "predicted": "quotation", "confidence": 0.8, "latency_ms": 30, "error": null}
+AUDIT_PROGRESS {"id": "S060", "subject": "Documents for GSS-DOCS-2026-00568", "predicted": "documentation", "confidence": 0.8, "latency_ms": 44, "error": null}
+AUDIT_PROGRESS {"id": "S061", "subject": "Re: Rate request Mundra to New York", "predicted": "quotation", "confidence": 0.8, "latency_ms": 84, "error": null}
+AUDIT_PROGRESS {"id": "S062", "subject": "Rate request Visakhapatnam to Colombo", "predicted": "quotation", "confidence": 0.8, "latency_ms": 42, "error": null}
+AUDIT_PROGRESS {"id": "S063", "subject": "Booking request GSS-SALES-2026-00396", "predicted": "operations", "confidence": 0.8, "latency_ms": 26, "error": null}
+AUDIT_PROGRESS {"id": "S064", "subject": "Re: Rate request Cochin to Hamburg", "predicted": "quotation", "confidence": 0.8, "latency_ms": 32, "error": null}
+AUDIT_PROGRESS {"id": "S065", "subject": "BL amendment GSS-DOCS-2026-00606", "predicted": "documentation", "confidence": 0.8, "latency_ms": 15, "error": null}
+AUDIT_PROGRESS {"id": "S066", "subject": "Status", "predicted": null, "confidence": 0.35, "latency_ms": 29, "error": "Confidence below threshold"}
+AUDIT_PROGRESS {"id": "S067", "subject": "Booking request GSS-SALES-2026-00664", "predicted": "operations", "confidence": 0.8, "latency_ms": 49, "error": null}
+AUDIT_PROGRESS {"id": "S068", "subject": "Rate request Cochin to New York", "predicted": "quotation", "confidence": 0.8, "latency_ms": 25, "error": null}
+AUDIT_PROGRESS {"id": "S069", "subject": "BL amendment GSS-DOCS-2026-00835", "predicted": "documentation", "confidence": 0.8, "latency_ms": 24, "error": null}
+AUDIT_PROGRESS {"id": "S070", "subject": "Re: Vessel status GSS-OPS-2026-00623", "predicted": "exception", "confidence": 0.8, "latency_ms": 47, "error": null}
+AUDIT_PROGRESS {"id": "S071", "subject": "Booking request GSS-SALES-2026-00876", "predicted": "operations", "confidence": 0.8, "latency_ms": 32, "error": null}
+AUDIT_PROGRESS {"id": "S072", "subject": "Complaint GSS-OPS-2026-00800", "predicted": "exception", "confidence": 0.8, "latency_ms": 39, "error": null}
+AUDIT_PROGRESS {"id": "S073", "subject": "Rate request Kolkata to Durban", "predicted": "quotation", "confidence": 0.8, "latency_ms": 70, "error": null}
+AUDIT_PROGRESS {"id": "S074", "subject": "Payment made GSS-FIN-2026-00755", "predicted": "finance", "confidence": 0.8, "latency_ms": 55, "error": null}
+AUDIT_PROGRESS {"id": "S075", "subject": "BL draft approved GSS-DOCS-2026-00732", "predicted": "documentation", "confidence": 0.8, "latency_ms": 77, "error": null}
+AUDIT_PROGRESS {"id": "S076", "subject": "Documents and complaint GSS-OPS-2026-00455", "predicted": "exception", "confidence": 0.8, "latency_ms": 66, "error": null}
+AUDIT_PROGRESS {"id": "S077", "subject": "Webinar invitation: Digital freight trends 2027", "predicted": "information", "confidence": 0.8, "latency_ms": 53, "error": null}
+AUDIT_PROGRESS {"id": "S078", "subject": "Rate request Nhava Sheva to New York", "predicted": "quotation", "confidence": 0.8, "latency_ms": 48, "error": null}
+AUDIT_PROGRESS {"id": "S079", "subject": "Validity extension GSS-SALES-2026-00380", "predicted": "quotation", "confidence": 0.8, "latency_ms": 78, "error": null}
+AUDIT_PROGRESS {"id": "S080", "subject": "Validity extension GSS-SALES-2026-00961", "predicted": "quotation", "confidence": 0.8, "latency_ms": 121, "error": null}
+AUDIT_PROGRESS {"id": "S081", "subject": "Re: BL amendment GSS-DOCS-2026-00835", "predicted": "documentation", "confidence": 0.8, "latency_ms": 104, "error": null}
+AUDIT_PROGRESS {"id": "S082", "subject": "Shipping instructions GSS-DOCS-2026-00810", "predicted": "documentation", "confidence": 0.8, "latency_ms": 70, "error": null}
+AUDIT_PROGRESS {"id": "S083", "subject": "BL amendment and payment GSS-DOCS-2026-00577", "predicted": "documentation", "confidence": 0.8, "latency_ms": 62, "error": null}
+AUDIT_PROGRESS {"id": "S084", "subject": "BL amendment GSS-DOCS-2026-00462", "predicted": "documentation", "confidence": 0.8, "latency_ms": 148, "error": null}
+AUDIT_PROGRESS {"id": "S085", "subject": "Outstanding statement", "predicted": "finance", "confidence": 0.8, "latency_ms": 249, "error": null}
+AUDIT_PROGRESS {"id": "S086", "subject": "Transport coordination GSS-OPS-2026-00338", "predicted": "operations", "confidence": 0.8, "latency_ms": 109, "error": null}
+AUDIT_PROGRESS {"id": "S087", "subject": "Re: Quotation GSS-SALES-2026-00777", "predicted": "quotation", "confidence": 0.8, "latency_ms": 292, "error": null}
+AUDIT_PROGRESS {"id": "S088", "subject": "Validity extension GSS-SALES-2026-00977", "predicted": "quotation", "confidence": 0.8, "latency_ms": 103, "error": null}
+AUDIT_PROGRESS {"id": "S089", "subject": "Empty release GSS-OPS-2026-00866", "predicted": "operations", "confidence": 0.8, "latency_ms": 234, "error": null}
+AUDIT_PROGRESS {"id": "S090", "subject": "Transport coordination GSS-OPS-2026-00734", "predicted": "operations", "confidence": 0.8, "latency_ms": 187, "error": null}
+AUDIT_PROGRESS {"id": "S091", "subject": "Rate request Mundra to Los Angeles", "predicted": "quotation", "confidence": 0.8, "latency_ms": 100, "error": null}
+AUDIT_PROGRESS {"id": "S092", "subject": "Quote needed - Mundra/Colombo 40RH", "predicted": "quotation", "confidence": 0.8, "latency_ms": 40, "error": null}
+AUDIT_PROGRESS {"id": "S093", "subject": "Customs clearance query GSS-CUS-2026-00637", "predicted": "customs", "confidence": 0.8, "latency_ms": 27, "error": null}
+AUDIT_PROGRESS {"id": "S094", "subject": "Shipping line advisory: General rate increase", "predicted": "information", "confidence": 0.8, "latency_ms": 53, "error": null}
+AUDIT_PROGRESS {"id": "S095", "subject": "Re: Quotation GSS-SALES-2026-00635", "predicted": "quotation", "confidence": 0.8, "latency_ms": 47, "error": null}
+AUDIT_PROGRESS {"id": "S096", "subject": "LCL quote Nhava Sheva - Shanghai", "predicted": "quotation", "confidence": 0.8, "latency_ms": 38, "error": null}
+AUDIT_PROGRESS {"id": "S097", "subject": "Re: BL amendment GSS-DOCS-2026-00462", "predicted": "documentation", "confidence": 0.8, "latency_ms": 62, "error": null}
+AUDIT_PROGRESS {"id": "S098", "subject": "Re: Rate request Kolkata to Durban", "predicted": "quotation", "confidence": 0.8, "latency_ms": 39, "error": null}
+AUDIT_PROGRESS {"id": "S099", "subject": "LCL quote Chennai - Singapore", "predicted": "quotation", "confidence": 0.8, "latency_ms": 22, "error": null}
+AUDIT_PROGRESS {"id": "S100", "subject": "Customs and delivery GSS-CUS-2026-00845", "predicted": "customs", "confidence": 0.8, "latency_ms": 37, "error": null}
+# Evaluation report
+
+- Model `qwen2.5:3b-instruct`
+- LLM mode `mock`
+- Emails evaluated 100
+- Category accuracy 96.00% (96/100)
+- Needs Review 4.00% (4/100)
+- Average latency 115.22 ms
+- P95 latency 320.60 ms
+- Accuracy gate PASS (minimum 85%)
+
+Mock mode uses ground-truth fixture lookup to verify the harness.
+
+## Per-category precision and recall
+
+| Category | Support | Precision | Recall |
+| --- | ---: | ---: | ---: |
+| quotation | 30 | 100.00% | 93.33% |
+| operations | 20 | 100.00% | 90.00% |
+| documentation | 20 | 100.00% | 100.00% |
+| finance | 10 | 100.00% | 100.00% |
+| customs | 8 | 100.00% | 100.00% |
+| exception | 7 | 100.00% | 100.00% |
+| information | 5 | 100.00% | 100.00% |
+
+## Confusion matrix
+
+Rows are true categories. Columns are predicted categories. Classification abstentions use needs_review.
+
+| True / predicted | quotation | operations | documentation | finance | customs | exception | information | needs_review |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| quotation | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| operations | 0 | 18 | 0 | 0 | 0 | 0 | 0 | 2 |
+| documentation | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
+| finance | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 |
+| customs | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| exception | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 |
+| information | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 |
+
+## Quotation field accuracy
+
+| Field | Correct | Evaluated | Accuracy |
+| --- | ---: | ---: | ---: |
+| origin | 28 | 30 | 93.33% |
+| destination | 28 | 30 | 93.33% |
+| container_type | 25 | 30 | 83.33% |
+| quantity | 28 | 30 | 93.33% |
+| cargo | 28 | 30 | 93.33% |
+
+## Evaluation definitions
+
+- Category accuracy includes every evaluated email. Classification abstentions count as incorrect.
+- Extraction runs for predicted quotations. Field accuracy is measured on labelled true quotations. Missing or failed extraction counts as incorrect.
+- Only explicitly labelled fields are scored, including explicit nulls. Strings ignore case and repeated whitespace.
+- Needs Review includes classification abstentions and failed quotation extraction.
+- Latency covers classification and any extraction for each email, including retries. P95 uses the nearest-rank method.
+- N/A means the metric has no supporting examples or predictions.
+
+## Processing errors
+
+- Confidence below threshold 4

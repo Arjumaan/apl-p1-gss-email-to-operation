@@ -1,0 +1,5 @@
+gss-dashboard-1 221.8MiB / 256MiB
+gss-backend-1 90.17MiB / 384MiB
+gss-postgres-1 40.58MiB / 256MiB
+gss-n8n-1 458MiB / 512MiB
+gss-greenmail-1 78.55MiB / 256MiB

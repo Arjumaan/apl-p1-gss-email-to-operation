@@ -1,0 +1,11 @@
+AUTH_PROBE GET /health 200 {"status":"ok"}
+AUTH_PROBE GET /emails 401 {"detail":"Invalid or expired token"}
+AUTH_PROBE GET /tasks 401 {"detail":"Invalid or expired token"}
+AUTH_PROBE GET /drafts 401 {"detail":"Invalid or expired token"}
+AUTH_PROBE GET /stats/overview 401 {"detail":"Invalid or expired token"}
+AUTH_PROBE POST /pipeline/understand 401 {"detail":"Invalid API key"}
+AUTH_PROBE POST /scheduler/tick 401 {"detail":"Invalid API key"}
+EMAIL_QUERY 200 count 1
+EMAIL_DETAIL 200 nested keys ['classification', 'job', 'task', 'draft']
+TASK_QUERY 200 count 31
+DEFAULT_DRAFT_FILTER 200 ['pending']

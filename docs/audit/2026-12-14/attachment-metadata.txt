@@ -1,0 +1,5 @@
+ received_with_attachments | total 
+---------------------------+-------
+                         0 |   100
+(1 row)
+

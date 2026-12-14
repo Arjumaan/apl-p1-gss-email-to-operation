@@ -1,0 +1,6 @@
+"C:/Program Files/Git/bin/sh.exe" scripts/reset_demo.sh --yes
+WARNING: This permanently deletes demo operational rows and ALL GreenMail messages.
+ Container gss-n8n-1 Paused 
+Seed complete: 7 departments, 3 mailboxes, 6 users, 12 SLA rules.
+Demo reset complete in 3.63s.
+ Container gss-n8n-1 Unpaused 

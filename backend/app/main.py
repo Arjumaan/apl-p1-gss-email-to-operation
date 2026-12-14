@@ -1,4 +1,7 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel
 
 from app.routers.auth import router as auth_router
 from app.routers.automation import router as automation_router
@@ -11,7 +14,25 @@ from app.routers.settings import router as settings_router
 from app.routers.stats import router as stats_router
 from app.routers.tasks import router as tasks_router
 
-app = FastAPI(title="GSS Operations")
+
+class ErrorResponse(BaseModel):
+    detail: str
+
+
+app = FastAPI(title="GSS Operations", responses={422: {"model": ErrorResponse}})
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(
+    request: Request, error: RequestValidationError
+) -> JSONResponse:
+    detail = "; ".join(
+        f"{'.'.join(str(part) for part in item['loc'])}: {item['msg']}"
+        for item in error.errors()
+    )
+    return JSONResponse(status_code=422, content={"detail": detail})
+
+
 app.include_router(auth_router)
 app.include_router(drafts_router)
 app.include_router(pipeline_router)

@@ -13,9 +13,10 @@ from app.services.draft import draft
 from app.services.extract import extract
 from app.services.llm import MockClient, OllamaClient, OpenAICompatClient, get_client
 from app.services.llm.client import LLMClient
-from app.services.rules import DATA_PATH, apply_rules, find_reference
+from app.services.rules import apply_rules, find_reference
 
-SAMPLES = json.loads((DATA_PATH / "sample_emails.json").read_text())
+FIXTURES = Path(__file__).with_name("fixtures") / "legacy_samples.json"
+SAMPLES = json.loads(FIXTURES.read_text())
 EMAIL = SAMPLES[0]
 LABEL = EMAIL["labels"]["classification"]
 
@@ -40,7 +41,7 @@ class FakeClient(LLMClient):
 
 
 def test_mock_ground_truth_by_id_and_subject() -> None:
-    client = MockClient()
+    client = MockClient(samples_path=FIXTURES)
     for sample in SAMPLES:
         result = classify(sample, client)
         assert result.category == sample["labels"]["classification"]["category"]
@@ -63,18 +64,28 @@ def test_mock_ground_truth_by_id_and_subject() -> None:
     ],
 )
 def test_mock_keyword_fallback(subject: str, category: str) -> None:
-    assert classify({"subject": subject}, MockClient()).category == category
+    assert (
+        classify({"subject": subject}, MockClient(samples_path=FIXTURES)).category
+        == category
+    )
 
 
 def test_mock_extraction_and_department_signature() -> None:
-    result = extract(EMAIL, MockClient())
+    result = extract(EMAIL, MockClient(samples_path=FIXTURES))
     assert isinstance(result.result, QuotationFields)
     assert result.result.origin == "Chennai"
     assert result.result.container_type == "40HC"
-    result = draft(EMAIL, MockClient(), department="OPS", category=Category.operations)
+    result = draft(
+        EMAIL,
+        MockClient(samples_path=FIXTURES),
+        department="OPS",
+        category=Category.operations,
+    )
     assert isinstance(result.result, DraftResult)
     assert result.result.body.endswith("GSS Operations Team")
-    assert draft(EMAIL, MockClient()).result.body.endswith("GSS Sales Team")
+    assert draft(EMAIL, MockClient(samples_path=FIXTURES)).result.body.endswith(
+        "GSS Sales Team"
+    )
 
 
 @pytest.mark.parametrize(
@@ -123,7 +134,7 @@ def test_mock_ambiguous_request_needs_review() -> None:
             "subject": "Please help: unclear request",
             "body_text": "I am not sure which team should handle this.",
         },
-        MockClient(),
+        MockClient(samples_path=FIXTURES),
     )
     assert result.category is None
     assert result.result.confidence == 0.35
@@ -134,6 +145,14 @@ def test_extract_and_draft_validation_failure(service: Any) -> None:
     client = FakeClient(["broken"])
     assert service(EMAIL, client).category is None
     assert len(client.calls) == 2
+
+
+def test_generic_reefer_rule_preserves_specific_validated_code() -> None:
+    result = extract(
+        {"subject": "Reefer quote", "body_text": "3 x 40 reefer"},
+        FakeClient(['{"container_type":"40RH"}']),
+    )
+    assert result.result.container_type == "40RH"
 
 
 def test_rules_and_header_thread_linkage(monkeypatch: pytest.MonkeyPatch) -> None:

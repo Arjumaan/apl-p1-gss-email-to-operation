@@ -1,0 +1,11 @@
+ Container gss-backend-run-9a84bc18f591 Creating 
+ Container gss-backend-run-9a84bc18f591 Created 
+TABLES ["alembic_version", "audit_log", "classifications", "departments", "drafts", "emails", "followups", "jobs", "mailboxes", "reference_counters", "sla_rules", "tasks", "users"]
+EXTRA_TABLES ["alembic_version"]
+MISSING_TABLES []
+SCHEMA_MISMATCHES []
+REQUIRED_ENDPOINTS [["get", "/drafts"], ["get", "/emails"], ["get", "/emails/{id}"], ["get", "/health"], ["get", "/stats/overview"], ["get", "/tasks"], ["patch", "/drafts/{id}"], ["patch", "/emails/{id}/category"], ["patch", "/tasks/{id}"], ["post", "/auth/login"], ["post", "/drafts/{id}/approve"], ["post", "/drafts/{id}/reject"], ["post", "/pipeline/draft"], ["post", "/pipeline/ingest"], ["post", "/pipeline/mark-sent"], ["post", "/pipeline/process-all"], ["post", "/pipeline/reference"], ["post", "/pipeline/route"], ["post", "/pipeline/understand"], ["post", "/scheduler/tick"]]
+MISSING_ENDPOINTS []
+EXTRA_ENDPOINTS [["get", "/branch-screen"], ["get", "/settings"], ["post", "/branch-screen/token"], ["post", "/drafts/{id}/retry-send"], ["post", "/pipeline/error"], ["post", "/pipeline/map-email"], ["post", "/pipeline/send-approved"]]
+API_ENUMS {"Category": ["quotation", "operations", "documentation", "finance", "customs", "exception", "information"]}
+INVALID_LOGIN 422 {"detail":"body.email: Field required; body.password: Field required"}

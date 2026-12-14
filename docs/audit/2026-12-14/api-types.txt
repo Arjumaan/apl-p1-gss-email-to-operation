@@ -1,0 +1,8 @@
+docker compose --env-file "infra/.env" -f infra/docker-compose.yml run --rm --no-deps -T -e OPENAPI_URL=http://backend:8000/openapi.json -e OUTPUT_PATH=/output/schema.d.ts -v "D:/APL P1 - GSS/dashboard/src/api:/output" dashboard npm run api-types
+ Container gss-dashboard-run-670ea8033d61 Creating 
+ Container gss-dashboard-run-670ea8033d61 Created 
+
+> gss-dashboard@0.1.0 api-types
+> node scripts/generate-api-types.mjs
+
+Generated /output/schema.d.ts from http://backend:8000/openapi.json

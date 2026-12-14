@@ -14,5 +14,8 @@ def extract(email: Mapping[str, Any], client: LLMClient | None = None) -> AIResu
         isinstance(result.result, QuotationFields)
         and result.rule_hits["container_types"]
     ):
-        result.result.container_type = result.rule_hits["container_types"][0]
+        rule_type = result.rule_hits["container_types"][0]
+        # A generic reefer hit must not erase an already validated specific code.
+        if not (rule_type == "reefer" and result.result.container_type == "40RH"):
+            result.result.container_type = rule_type
     return result

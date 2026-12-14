@@ -1,0 +1,100 @@
+{"id": "S001", "subject": "Thank you", "predicted": "information", "confidence": 0.95, "latency_ms": 47502, "error": null}
+{"id": "S002", "subject": "Happy New Year from our team", "predicted": "information", "confidence": 0.95, "latency_ms": 16485, "error": null}
+{"id": "S003", "subject": "Credit note request GSS-FIN-2026-00514", "predicted": "customs", "confidence": 0.95, "latency_ms": 25134, "error": null}
+{"id": "S004", "subject": "Short shipment GSS-OPS-2026-00674", "predicted": "operations", "confidence": 0.95, "latency_ms": 25282, "error": null}
+{"id": "S005", "subject": "Rate request Visakhapatnam to Rotterdam", "predicted": "quotation", "confidence": 0.95, "latency_ms": 22250, "error": null}
+{"id": "S006", "subject": "Booking and new rate GSS-SALES-2026-00872", "predicted": "operations", "confidence": 0.95, "latency_ms": 19591, "error": null}
+{"id": "S007", "subject": "BL amendment GSS-DOCS-2026-00387", "predicted": "documentation", "confidence": 0.95, "latency_ms": 25730, "error": null}
+{"id": "S008", "subject": "VGM / certificate GSS-DOCS-2026-00630", "predicted": "customs", "confidence": 0.95, "latency_ms": 23562, "error": null}
+{"id": "S009", "subject": "Shipping instructions GSS-DOCS-2026-00384", "predicted": "documentation", "confidence": 0.95, "latency_ms": 23792, "error": null}
+{"id": "S010", "subject": "Transport coordination GSS-OPS-2026-00502", "predicted": "operations", "confidence": 0.95, "latency_ms": 25782, "error": null}
+{"id": "S011", "subject": "Delivery order GSS-OPS-2026-00527", "predicted": "operations", "confidence": 0.95, "latency_ms": 22954, "error": null}
+{"id": "S012", "subject": "Shipping instructions GSS-DOCS-2026-00977", "predicted": "documentation", "confidence": 0.95, "latency_ms": 19411, "error": null}
+{"id": "S013", "subject": "Documents for GSS-DOCS-2026-00408", "predicted": "documentation", "confidence": 0.95, "latency_ms": 16608, "error": null}
+{"id": "S014", "subject": "BL amendment GSS-DOCS-2026-00702", "predicted": "documentation", "confidence": 0.95, "latency_ms": 18164, "error": null}
+{"id": "S015", "subject": "Rates for two container options Tuticorin-Felixstowe", "predicted": "quotation", "confidence": 0.95, "latency_ms": 14806, "error": null}
+{"id": "S016", "subject": "IEC and CHA documents GSS-CUS-2026-00655", "predicted": "customs", "confidence": 0.95, "latency_ms": 23698, "error": null}
+{"id": "S017", "subject": "Outstanding statement", "predicted": "information", "confidence": 0.95, "latency_ms": 16623, "error": null}
+{"id": "S018", "subject": "BL draft approved GSS-DOCS-2026-00665", "predicted": "documentation", "confidence": 0.95, "latency_ms": 26377, "error": null}
+{"id": "S019", "subject": "Documents for GSS-DOCS-2026-00609", "predicted": "documentation", "confidence": 0.95, "latency_ms": 29927, "error": null}
+{"id": "S020", "subject": "Invoice query GSS-FIN-2026-00734", "predicted": "finance", "confidence": 0.95, "latency_ms": 25665, "error": null}
+{"id": "S021", "subject": "Automatic reply: Out of office", "predicted": "operations", "confidence": 0.95, "latency_ms": 17141, "error": null}
+{"id": "S022", "subject": "Vessel status GSS-OPS-2026-00323", "predicted": "operations", "confidence": 0.95, "latency_ms": 26111, "error": null}
+{"id": "S023", "subject": "Rates for two container options Cochin-Colombo", "predicted": "quotation", "confidence": 0.95, "latency_ms": 24456, "error": null}
+{"id": "S024", "subject": "Advance payment receipt GSS-FIN-2026-00937", "predicted": "finance", "confidence": 0.98, "latency_ms": 23845, "error": null}
+{"id": "S025", "subject": "Quotation", "predicted": "quotation", "confidence": 0.95, "latency_ms": 13424, "error": null}
+{"id": "S026", "subject": "Short shipment GSS-OPS-2026-00580", "predicted": "operations", "confidence": 0.95, "latency_ms": 19300, "error": null}
+{"id": "S027", "subject": "Payment made GSS-FIN-2026-00990", "predicted": "finance", "confidence": 0.98, "latency_ms": 24655, "error": null}
+{"id": "S028", "subject": "Payment made GSS-FIN-2026-00574", "predicted": "finance", "confidence": 0.98, "latency_ms": 27288, "error": null}
+{"id": "S029", "subject": "BL amendment GSS-DOCS-2026-00318", "predicted": "customs", "confidence": 0.95, "latency_ms": 19901, "error": null}
+{"id": "S030", "subject": "Empty release GSS-OPS-2026-00948", "predicted": "operations", "confidence": 0.95, "latency_ms": 19939, "error": null}
+{"id": "S031", "subject": "Delivery order GSS-OPS-2026-00538", "predicted": "operations", "confidence": 0.95, "latency_ms": 18633, "error": null}
+{"id": "S032", "subject": "Re: Quotation GSS-SALES-2026-00685", "predicted": "quotation", "confidence": 0.95, "latency_ms": 21413, "error": null}
+{"id": "S033", "subject": "Re: Quotation GSS-SALES-2026-00961", "predicted": "quotation", "confidence": 0.95, "latency_ms": 23579, "error": null}
+{"id": "S034", "subject": "Re: Vessel status GSS-OPS-2026-00323", "predicted": "operations", "confidence": 0.95, "latency_ms": 24432, "error": null}
+{"id": "S035", "subject": "Delivery order GSS-OPS-2026-00973", "predicted": "operations", "confidence": 0.95, "latency_ms": 22432, "error": null}
+{"id": "S036", "subject": "Invoice query GSS-FIN-2026-00477", "predicted": "finance", "confidence": 0.95, "latency_ms": 21101, "error": null}
+{"id": "S037", "subject": "Transport coordination GSS-OPS-2026-00731", "predicted": "operations", "confidence": 0.95, "latency_ms": 25477, "error": null}
+{"id": "S038", "subject": "Booking request GSS-SALES-2026-00327", "predicted": "operations", "confidence": 0.95, "latency_ms": 24251, "error": null}
+{"id": "S039", "subject": "Rate request Mundra to Antwerp", "predicted": "quotation", "confidence": 0.95, "latency_ms": 15707, "error": null}
+{"id": "S040", "subject": "Quotation", "predicted": "quotation", "confidence": 0.95, "latency_ms": 15651, "error": null}
+{"id": "S041", "subject": "BL draft approved GSS-DOCS-2026-00483", "predicted": "documentation", "confidence": 0.95, "latency_ms": 24165, "error": null}
+{"id": "S042", "subject": "Rate request Chennai to Colombo", "predicted": "quotation", "confidence": 0.95, "latency_ms": 22561, "error": null}
+{"id": "S043", "subject": "Rate request Cochin to Hamburg", "predicted": "quotation", "confidence": 0.95, "latency_ms": 15438, "error": null}
+{"id": "S044", "subject": "HS code query GSS-CUS-2026-00616", "predicted": "customs", "confidence": 0.95, "latency_ms": 14875, "error": null}
+{"id": "S045", "subject": "Shipping bill issue GSS-CUS-2026-00489", "predicted": "operations", "confidence": 0.95, "latency_ms": 19579, "error": null}
+{"id": "S046", "subject": "Status", "predicted": "operations", "confidence": 0.95, "latency_ms": 15895, "error": null}
+{"id": "S047", "subject": "Documents for GSS-DOCS-2026-00419", "predicted": "documentation", "confidence": 0.95, "latency_ms": 21100, "error": null}
+{"id": "S048", "subject": "Empty release GSS-OPS-2026-00727", "predicted": "operations", "confidence": 0.95, "latency_ms": 21992, "error": null}
+{"id": "S049", "subject": "Damaged cargo GSS-OPS-2026-00366", "predicted": "customs", "confidence": 0.95, "latency_ms": 21275, "error": null}
+{"id": "S050", "subject": "Customs clearance status GSS-CUS-2026-00851", "predicted": "customs", "confidence": 0.95, "latency_ms": 22841, "error": null}
+{"id": "S051", "subject": "Invoice query GSS-FIN-2026-00642", "predicted": "finance", "confidence": 0.95, "latency_ms": 24768, "error": null}
+{"id": "S052", "subject": "Rate request Mundra to Shanghai", "predicted": "quotation", "confidence": 0.95, "latency_ms": 18851, "error": null}
+{"id": "S053", "subject": "Booking request GSS-SALES-2026-00465", "predicted": "operations", "confidence": 0.95, "latency_ms": 16666, "error": null}
+{"id": "S054", "subject": "Rate request Mundra to New York", "predicted": "quotation", "confidence": 0.95, "latency_ms": 13658, "error": null}
+{"id": "S055", "subject": "Re: Rate request Mundra to Shanghai", "predicted": "quotation", "confidence": 0.95, "latency_ms": 11028, "error": null}
+{"id": "S056", "subject": "Vessel status GSS-OPS-2026-00623", "predicted": "operations", "confidence": 0.95, "latency_ms": 17054, "error": null}
+{"id": "S057", "subject": "Bill of entry GSS-CUS-2026-00782", "predicted": "customs", "confidence": 0.95, "latency_ms": 16794, "error": null}
+{"id": "S058", "subject": "Duty query GSS-CUS-2026-00410", "predicted": "customs", "confidence": 0.95, "latency_ms": 17275, "error": null}
+{"id": "S059", "subject": "LCL quote Kolkata - Jeddah", "predicted": "quotation", "confidence": 0.95, "latency_ms": 16287, "error": null}
+{"id": "S060", "subject": "Documents for GSS-DOCS-2026-00568", "predicted": "documentation", "confidence": 0.95, "latency_ms": 19488, "error": null}
+{"id": "S061", "subject": "Re: Rate request Mundra to New York", "predicted": "quotation", "confidence": 0.95, "latency_ms": 11278, "error": null}
+{"id": "S062", "subject": "Rate request Visakhapatnam to Colombo", "predicted": "quotation", "confidence": 0.95, "latency_ms": 15120, "error": null}
+{"id": "S063", "subject": "Booking request GSS-SALES-2026-00396", "predicted": "operations", "confidence": 0.97, "latency_ms": 16346, "error": null}
+{"id": "S064", "subject": "Re: Rate request Cochin to Hamburg", "predicted": "quotation", "confidence": 0.95, "latency_ms": 13552, "error": null}
+{"id": "S065", "subject": "BL amendment GSS-DOCS-2026-00606", "predicted": "documentation", "confidence": 0.95, "latency_ms": 21094, "error": null}
+{"id": "S066", "subject": "Status", "predicted": "operations", "confidence": 0.95, "latency_ms": 14764, "error": null}
+{"id": "S067", "subject": "Booking request GSS-SALES-2026-00664", "predicted": "operations", "confidence": 0.95, "latency_ms": 15906, "error": null}
+{"id": "S068", "subject": "Rate request Cochin to New York", "predicted": "quotation", "confidence": 0.95, "latency_ms": 20601, "error": null}
+{"id": "S069", "subject": "BL amendment GSS-DOCS-2026-00835", "predicted": "documentation", "confidence": 0.95, "latency_ms": 22193, "error": null}
+{"id": "S070", "subject": "Re: Vessel status GSS-OPS-2026-00623", "predicted": "operations", "confidence": 0.95, "latency_ms": 22881, "error": null}
+{"id": "S071", "subject": "Booking request GSS-SALES-2026-00876", "predicted": "operations", "confidence": 0.95, "latency_ms": 27288, "error": null}
+{"id": "S072", "subject": "Complaint GSS-OPS-2026-00800", "predicted": "operations", "confidence": 0.95, "latency_ms": 22510, "error": null}
+{"id": "S073", "subject": "Rate request Kolkata to Durban", "predicted": "quotation", "confidence": 0.95, "latency_ms": 13493, "error": null}
+{"id": "S074", "subject": "Payment made GSS-FIN-2026-00755", "predicted": "finance", "confidence": 0.95, "latency_ms": 21883, "error": null}
+{"id": "S075", "subject": "BL draft approved GSS-DOCS-2026-00732", "predicted": "documentation", "confidence": 0.95, "latency_ms": 19542, "error": null}
+{"id": "S076", "subject": "Documents and complaint GSS-OPS-2026-00455", "predicted": "operations", "confidence": 0.95, "latency_ms": 23820, "error": null}
+{"id": "S077", "subject": "Webinar invitation: Digital freight trends 2027", "predicted": "information", "confidence": 0.95, "latency_ms": 15755, "error": null}
+{"id": "S078", "subject": "Rate request Nhava Sheva to New York", "predicted": "quotation", "confidence": 0.95, "latency_ms": 17182, "error": null}
+{"id": "S079", "subject": "Validity extension GSS-SALES-2026-00380", "predicted": "operations", "confidence": 0.95, "latency_ms": 12387, "error": null}
+{"id": "S080", "subject": "Validity extension GSS-SALES-2026-00961", "predicted": "quotation", "confidence": 0.95, "latency_ms": 17348, "error": null}
+{"id": "S081", "subject": "Re: BL amendment GSS-DOCS-2026-00835", "predicted": "documentation", "confidence": 0.95, "latency_ms": 15168, "error": null}
+{"id": "S082", "subject": "Shipping instructions GSS-DOCS-2026-00810", "predicted": "operations", "confidence": 0.95, "latency_ms": 14920, "error": null}
+{"id": "S083", "subject": "BL amendment and payment GSS-DOCS-2026-00577", "predicted": "documentation", "confidence": 0.95, "latency_ms": 20849, "error": null}
+{"id": "S084", "subject": "BL amendment GSS-DOCS-2026-00462", "predicted": "documentation", "confidence": 0.97, "latency_ms": 15132, "error": null}
+{"id": "S085", "subject": "Outstanding statement", "predicted": "information", "confidence": 0.95, "latency_ms": 12494, "error": null}
+{"id": "S086", "subject": "Transport coordination GSS-OPS-2026-00338", "predicted": "operations", "confidence": 0.95, "latency_ms": 17665, "error": null}
+{"id": "S087", "subject": "Re: Quotation GSS-SALES-2026-00777", "predicted": "quotation", "confidence": 0.95, "latency_ms": 19371, "error": null}
+{"id": "S088", "subject": "Validity extension GSS-SALES-2026-00977", "predicted": "quotation", "confidence": 0.95, "latency_ms": 17463, "error": null}
+{"id": "S089", "subject": "Empty release GSS-OPS-2026-00866", "predicted": "operations", "confidence": 0.95, "latency_ms": 22849, "error": null}
+{"id": "S090", "subject": "Transport coordination GSS-OPS-2026-00734", "predicted": "operations", "confidence": 0.95, "latency_ms": 17724, "error": null}
+{"id": "S091", "subject": "Rate request Mundra to Los Angeles", "predicted": "quotation", "confidence": 0.95, "latency_ms": 12695, "error": null}
+{"id": "S092", "subject": "Quote needed - Mundra/Colombo 40RH", "predicted": "quotation", "confidence": 0.95, "latency_ms": 16479, "error": null}
+{"id": "S093", "subject": "Customs clearance query GSS-CUS-2026-00637", "predicted": "customs", "confidence": 0.95, "latency_ms": 15301, "error": null}
+{"id": "S094", "subject": "Shipping line advisory: General rate increase", "predicted": "operations", "confidence": 0.95, "latency_ms": 12876, "error": null}
+{"id": "S095", "subject": "Re: Quotation GSS-SALES-2026-00635", "predicted": "operations", "confidence": 0.95, "latency_ms": 15651, "error": null}
+{"id": "S096", "subject": "LCL quote Nhava Sheva - Shanghai", "predicted": "quotation", "confidence": 0.95, "latency_ms": 13850, "error": null}
+{"id": "S097", "subject": "Re: BL amendment GSS-DOCS-2026-00462", "predicted": "documentation", "confidence": 0.95, "latency_ms": 16701, "error": null}
+{"id": "S098", "subject": "Re: Rate request Kolkata to Durban", "predicted": "quotation", "confidence": 0.95, "latency_ms": 11006, "error": null}
+{"id": "S099", "subject": "LCL quote Chennai - Singapore", "predicted": "quotation", "confidence": 0.95, "latency_ms": 16081, "error": null}
+{"id": "S100", "subject": "Customs and delivery GSS-CUS-2026-00845", "predicted": "customs", "confidence": 0.95, "latency_ms": 19159, "error": null}

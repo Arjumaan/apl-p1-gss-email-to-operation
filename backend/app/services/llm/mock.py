@@ -28,8 +28,8 @@ class MockClient(LLMClient):
                 row
                 for row in samples
                 if email.get("message_id")
-                and str(row.get("message_id", row.get("id")))
-                == str(email["message_id"])
+                and str(email["message_id"])
+                in {str(row.get("message_id")), str(row.get("id"))}
             ),
             None,
         )
@@ -52,6 +52,8 @@ class MockClient(LLMClient):
                     {key: value for key, value in labels.items() if key in result},
                 )
             )
+            if labels.get("expected_needs_review"):
+                result["confidence"] = 0.35
         elif title == "QuotationFields":
             result = labels.get("fields", labels.get("quotation", {}))
         else:

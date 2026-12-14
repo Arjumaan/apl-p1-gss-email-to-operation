@@ -1,0 +1,29 @@
+ Container gss-backend-run-aa673c9909b3 Creating 
+ Container gss-backend-run-aa673c9909b3 Created 
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_reply_reuses_known_reference_after_unknown_reference ___________
+
+api = <starlette.testclient.TestClient object at 0x7983ee349340>
+
+    def test_reply_reuses_known_reference_after_unknown_reference(api: TestClient) -> None:
+        parent = post(api, "process-all", ingest(api, "Document correction")["email_id"])
+        child = ingest(api, f"Re: GSS-DOCS-2026-99999 [{parent['reference_no']}]", body_text="Please review the document.")
+        post(api, "understand", child["email_id"])
+        linked = post(api, "reference", child["email_id"])
+>       assert linked["job_id"] == parent["job_id"]
+E       assert 2 == 1
+
+app/tests/test_pipeline.py:100: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+Seed complete: 7 departments, 3 mailboxes, 6 users, 12 SLA rules.
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED app/tests/test_pipeline.py::test_reply_reuses_known_reference_after_unknown_reference
+1 failed, 1 warning in 10.61s
+

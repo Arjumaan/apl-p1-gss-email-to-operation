@@ -1,0 +1,15 @@
+ Container gss-dashboard-run-49542df632bc Creating 
+ Container gss-dashboard-run-49542df632bc Created 
+
+> gss-dashboard@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 2290 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip:  0.28 kB
+dist/assets/index-CoTy9ZEo.css   22.79 kB │ gzip:  5.95 kB
+dist/assets/index-Dl0t7qGi.js   263.56 kB │ gzip: 84.41 kB
+✓ built in 27.06s

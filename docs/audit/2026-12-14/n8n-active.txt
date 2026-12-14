@@ -1,0 +1,12 @@
+[
+  [Object: null prototype] { status: 'error', n: 3 },
+  [Object: null prototype] { status: 'running', n: 1 },
+  [Object: null prototype] { status: 'success', n: 71 }
+]
+[
+  [Object: null prototype] { id: 'gssWf1Ingest', active: 1 },
+  [Object: null prototype] { id: 'gssWf2Understand', active: 1 },
+  [Object: null prototype] { id: 'gssWf6SendReply', active: 1 },
+  [Object: null prototype] { id: 'gssWf7Scheduler', active: 1 },
+  [Object: null prototype] { id: 'gssWf8Error', active: 1 }
+]

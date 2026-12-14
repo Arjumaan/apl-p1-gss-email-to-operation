@@ -92,6 +92,19 @@ def test_ten_email_end_to_end_and_replay(api: TestClient) -> None:
             assert session.scalar(select(func.count()).select_from(AuditLog)) == before
 
 
+def test_reply_reuses_known_reference_after_unknown_reference(api: TestClient) -> None:
+    parent = post(api, "process-all", ingest(api, "Document correction")["email_id"])
+    child = ingest(
+        api,
+        f"Re: GSS-DOCS-2026-99999 [{parent['reference_no']}]",
+        body_text="Please review the document.",
+    )
+    post(api, "understand", child["email_id"])
+    linked = post(api, "reference", child["email_id"])
+    assert linked["job_id"] == parent["job_id"]
+    assert linked["reference_no"] == parent["reference_no"]
+
+
 def test_duplicate_ingest_does_nothing(api: TestClient) -> None:
     row = ingest(api)
     with db.SessionLocal() as session:

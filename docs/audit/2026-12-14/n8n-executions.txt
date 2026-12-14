@@ -1,0 +1,76 @@
+{
+  "workflows": [
+    {
+      "id": "gssWf1Ingest",
+      "active": 1
+    },
+    {
+      "id": "gssWf2Understand",
+      "active": 1
+    },
+    {
+      "id": "gssWf6SendReply",
+      "active": 1
+    },
+    {
+      "id": "gssWf7Scheduler",
+      "active": 1
+    },
+    {
+      "id": "gssWf8Error",
+      "active": 1
+    }
+  ],
+  "recent_count": 75,
+  "statuses": {
+    "success": 72,
+    "error": 3
+  },
+  "failed": [
+    {
+      "id": 69,
+      "status": "error",
+      "workflowId": "gssWf6SendReply",
+      "startedAt": "2026-12-14 01:40:00.182",
+      "stoppedAt": "2026-12-14 01:40:00.376",
+      "lastNode": "Load approved reply",
+      "message": "Your request is invalid or could not be processed by the service",
+      "nodes": [
+        {
+          "node": "Load approved reply",
+          "message": "Your request is invalid or could not be processed by the service"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "status": "error",
+      "workflowId": "gssWf6SendReply",
+      "startedAt": "2026-12-14 01:39:59.115",
+      "stoppedAt": "2026-12-14 01:39:59.502",
+      "lastNode": "Load approved reply",
+      "message": "Your request is invalid or could not be processed by the service",
+      "nodes": [
+        {
+          "node": "Load approved reply",
+          "message": "Your request is invalid or could not be processed by the service"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "status": "error",
+      "workflowId": "gssWf7Scheduler",
+      "startedAt": "2026-12-14 01:35:02.574",
+      "stoppedAt": "2026-12-14 01:35:08.889",
+      "lastNode": "Run scheduler",
+      "message": "The service refused the connection - perhaps it is offline",
+      "nodes": [
+        {
+          "node": "Run scheduler",
+          "message": "The service refused the connection - perhaps it is offline"
+        }
+      ]
+    }
+  ]
+}

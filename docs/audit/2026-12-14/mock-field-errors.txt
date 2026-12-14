@@ -1,0 +1,5 @@
+ Container gss-backend-run-d087a1c851e8 Creating 
+ Container gss-backend-run-d087a1c851e8 Created 
+S042 expected= 40RH actual= reefer rule_hits= ['reefer'] subject= Rate request Chennai to Colombo
+S043 expected= 40RH actual= reefer rule_hits= ['reefer'] subject= Rate request Cochin to Hamburg
+S092 expected= 40RH actual= reefer rule_hits= ['reefer'] subject= Quote needed - Mundra/Colombo 40RH
