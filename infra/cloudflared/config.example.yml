@@ -1,7 +1,10 @@
-# Locally managed tunnel alternative to the token-based Compose profile.
+# Native connector on the Ollama host; keep Ollama bound to 127.0.0.1.
+# Create the Access Service Auth application before publishing this hostname.
 tunnel: REPLACE_WITH_TUNNEL_UUID
-credentials-file: /etc/cloudflared/credentials.json
+credentials-file: C:/Users/YOUR_USER/.cloudflared/REPLACE_WITH_TUNNEL_UUID.json
 ingress:
-  - hostname: gss.example.invalid
-    service: http://dashboard:5173
+  - hostname: llm.arfentra.com
+    service: http://localhost:11434
+    originRequest:
+      httpHostHeader: localhost:11434
   - service: http_status:404
