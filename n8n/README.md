@@ -43,7 +43,7 @@ The imported credential names are GreenMail Sales, GreenMail Ops, GreenMail Docs
 
 The authenticated dashboard API `POST /drafts/{id}/approve` dispatches the approved reply automatically. For direct administrative testing, POST to `http://localhost:5678/webhook/send-approved-reply` with the `X-API-Key` header and JSON containing `draft_id`. WF6 asks the backend for the stored approved reply. The backend supplies the actual mailbox address, original sender, subject, and edited body. Pending and rejected drafts are refused. Already-sent drafts stop before SMTP. The sent callback runs after SMTP success.
 
-SMTP delivery and the database callback are separate operations. If SMTP succeeds and Mark reply sent fails, confirm delivery and inspect the draft status before retrying the callback directly. Already-sent drafts return 409 from the callback. Rerunning the entire send execution can send a duplicate while the draft remains approved.
+SMTP delivery and the database callback are separate operations. If SMTP succeeds and Mark reply sent fails, confirm delivery and inspect the draft status before retrying the callback directly. Already-sent drafts return 409 from the callback. The backend records a durable draft.delivery_claimed audit entry before returning SMTP content. Repeated executions receive send=false, even while the draft remains approved. Retry-send refuses uncertain claimed deliveries. Never retry the SMTP node or delete the claim; after proving delivery, retry only the sent callback. Safe pipeline HTTP nodes retry three times with one-second waits; claim and SMTP nodes have no automatic retries.
 
 Backend requests carry the n8n execution ID. Ingest, understand, and approved-send lookup record the email association in audit_log. WF8 logs each failed execution once and marks its linked email as error, preserving completed emails. Activation failures without an execution ID are logged using the workflow ID.
 
@@ -56,3 +56,15 @@ Verified with the backend in mock mode on 8 December 2026. Sales IMAP ingestion 
 A pending-draft webhook was refused before SMTP (WF6 execution 6). WF8 execution 7 logged that failure in audit_log. After an audited demo approval, WF6 execution 8 delivered the reply to the synthetic customer's GreenMail mailbox and marked the draft sent. The sender was `sales@gss.test`, and the signature was GSS Sales Team. Three quotation follow-ups were scheduled. WF7 executions completed successfully on the one-minute schedule.
 
 Backend verification passed 50 tests with one optional real-model test skipped. The evaluation harness passed 10 tests.
+
+## Restart-safe inbox tracking
+
+WF1 searches UNSEEN, marks processed trigger messages read, and sets
+trackLastMessageId=false on all three IMAP nodes. GreenMail mail is ephemeral;
+its UIDs can restart below n8n’s saved checkpoints after a container restart.
+Unread filtering avoids that skip while backend Message-ID uniqueness prevents
+duplicate rows. Import the updated WF1 before rehearsing a restarted stack.
+
+WF6 connects both IF outputs: the no-send branch confirms the stored guard
+result and returns a normal webhook response. This avoids an n8n 500 when
+a duplicate delivery is correctly skipped. SMTP itself is never retried.

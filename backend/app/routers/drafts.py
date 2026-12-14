@@ -1,6 +1,7 @@
 from collections.abc import Generator
 from contextlib import contextmanager
 from datetime import UTC, datetime
+from time import sleep
 from typing import Annotated, Any
 
 import httpx
@@ -13,7 +14,7 @@ from app.audit import audit
 from app.auth import get_current_user
 from app.config import settings
 from app.db import get_db
-from app.models import Draft, Email, User
+from app.models import AuditLog, Draft, Email, User
 from app.services.reply import reply_payload
 
 router = APIRouter(prefix="/drafts", tags=["drafts"])
@@ -108,13 +109,25 @@ def dispatch(
 ) -> DraftView:
     # Approval has already committed before this network call.
     try:
-        response = httpx.post(
-            settings.n8n_send_webhook_url,
-            json={key: payload[key] for key in ("draft_id", "to", "subject", "body")},
-            headers={"X-API-Key": settings.api_key},
-            timeout=10,
-        )
-        response.raise_for_status()
+        for attempt in range(3):
+            try:
+                response = httpx.post(
+                    settings.n8n_send_webhook_url,
+                    json={
+                        key: payload[key]
+                        for key in ("draft_id", "to", "subject", "body")
+                    },
+                    headers={"X-API-Key": settings.api_key},
+                    timeout=10,
+                )
+                response.raise_for_status()
+                break
+            except (httpx.ConnectError, httpx.ConnectTimeout):
+                # Only connection failures are safe to repeat automatically.
+                # A read timeout may already have delivered the email.
+                if attempt == 2:
+                    raise
+                sleep(0.25 * 2**attempt)
     except httpx.HTTPError as error:
         audit(
             str(user_id),
@@ -151,6 +164,21 @@ def approve_or_retry(
             raise HTTPException(
                 409,
                 f"Only {expected} drafts can be {'retried' if retry else 'approved'}",
+            )
+        if (
+            retry
+            and session.scalar(
+                select(AuditLog.id).where(
+                    AuditLog.action == "draft.delivery_claimed",
+                    AuditLog.target_type == "drafts",
+                    AuditLog.target_id == str(draft.id),
+                )
+            )
+            is not None
+        ):
+            raise HTTPException(
+                409,
+                "Delivery was already claimed. Inspect the recipient inbox and n8n execution; automatic resend is blocked to prevent duplicates.",
             )
         payload = reply_payload(session, draft)
         draft.subject = payload["subject"]

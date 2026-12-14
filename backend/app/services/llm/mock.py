@@ -90,5 +90,8 @@ class MockClient(LLMClient):
             "customer_name": None,
             "existing_reference": None,
             "summary": str(email.get("subject") or "Email enquiry")[:160],
-            "confidence": 0.8,
+            "confidence": 0.35
+            if category == "information"
+            and any(phrase in text for phrase in ("please help", "not sure", "unclear"))
+            else 0.8,
         }

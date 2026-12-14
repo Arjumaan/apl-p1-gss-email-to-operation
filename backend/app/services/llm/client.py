@@ -1,11 +1,15 @@
 import json
 from abc import ABC, abstractmethod
+from contextvars import ContextVar
+from time import monotonic, sleep
 from typing import Any
 
 import httpx
 from pydantic import BaseModel, ValidationError
 
 from app.config import Settings, settings
+
+_deadline: ContextVar[float | None] = ContextVar("llm_deadline", default=None)
 
 
 class LLMValidationError(ValueError):
@@ -24,6 +28,15 @@ class LLMClient(ABC):
         schema: type[BaseModel],
         temperature: float = 0,
     ) -> dict[str, Any]:
+        token = _deadline.set(monotonic() + 60)
+        try:
+            return self._validated(system, user, schema, temperature)
+        finally:
+            _deadline.reset(token)
+
+    def _validated(
+        self, system: str, user: str, schema: type[BaseModel], temperature: float
+    ) -> dict[str, Any]:
         for attempt in range(2):
             try:
                 content = self._generate(
@@ -41,6 +54,7 @@ class LLMClient(ABC):
                     raise LLMValidationError(
                         "Model output failed validation twice"
                     ) from error
+                sleep(0.25)
         raise AssertionError("Unreachable")
 
     @abstractmethod
@@ -71,10 +85,32 @@ class HTTPClient(LLMClient):
         return headers
 
     def _post(self, url: str, payload: dict[str, Any]) -> Any:
-        with httpx.Client(timeout=60, transport=self.transport) as client:
-            response = client.post(url, json=payload, headers=self._headers())
-            response.raise_for_status()
-            return response.json()
+        deadline = _deadline.get() or monotonic() + 60
+        for attempt in range(3):
+            remaining = deadline - monotonic()
+            if remaining <= 0:
+                raise httpx.ReadTimeout("Model request exceeded its 60 second budget")
+            try:
+                with httpx.Client(
+                    timeout=remaining, transport=self.transport
+                ) as client:
+                    response = client.post(url, json=payload, headers=self._headers())
+                    response.raise_for_status()
+                    return response.json()
+            except httpx.HTTPStatusError as error:
+                if error.response.status_code not in {429, 502, 503, 504}:
+                    raise
+                if attempt == 2:
+                    raise
+            except (httpx.ConnectError, httpx.ConnectTimeout):
+                if attempt == 2:
+                    raise
+            # Read/model timeouts deliberately escape immediately to Needs Review.
+            delay = 0.25 * 2**attempt
+            if monotonic() + delay >= deadline:
+                raise httpx.ReadTimeout("Model retry budget exhausted")
+            sleep(delay)
+        raise AssertionError("Unreachable")
 
 
 class OllamaClient(HTTPClient):

@@ -7,7 +7,7 @@ else
 DEMO_SHELL ?= sh
 endif
 
-.PHONY: up down logs seed test eval demo-reset psql api-types
+.PHONY: up down logs seed test eval demo-reset demo-test psql api-types
 up:
 	$(COMPOSE) up --build --wait
 
@@ -23,7 +23,7 @@ seed:
 
 test:
 	$(COMPOSE) exec -T backend python -m pytest -q
-	$(BACKEND_RUN) -e DATABASE_URL=evaluation-does-not-use-database backend python -m pytest -q scripts/test_eval.py scripts/test_demo.py
+	$(BACKEND_RUN) -e DATABASE_URL=evaluation-does-not-use-database backend python -m pytest -q scripts/test_eval.py scripts/test_demo.py scripts/test_llm_health.py
 	$(COMPOSE) run --rm --no-deps -T dashboard npm run build
 
 eval:
@@ -31,6 +31,9 @@ eval:
 
 demo-reset:
 	$(DEMO_SHELL) scripts/reset_demo.sh $(ARGS)
+
+demo-test:
+	$(DEMO_SHELL) scripts/demo_test.sh $(ARGS)
 
 psql:
 	$(COMPOSE) exec postgres psql -U gss -d gss

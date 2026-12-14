@@ -70,9 +70,12 @@ def test_filters_before_count() -> None:
 
 
 @pytest.mark.parametrize("arguments", [[], ["--no"], ["--yes", "--unexpected"]])
-def test_reset_refuses_without_exact_confirmation(arguments: list[str]) -> None:
+@pytest.mark.parametrize("script", ["reset_demo.sh", "demo_test.sh"])
+def test_reset_refuses_without_exact_confirmation(
+    arguments: list[str], script: str
+) -> None:
     result = subprocess.run(
-        ["sh", str(ROOT / "scripts/reset_demo.sh"), *arguments],
+        ["sh", str(ROOT / "scripts" / script), *arguments],
         capture_output=True,
         text=True,
         check=False,

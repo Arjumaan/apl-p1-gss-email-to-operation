@@ -10,7 +10,7 @@
         "format": "simple",
         "options": {
           "customEmailConfig": "[\"UNSEEN\"]",
-          "trackLastMessageId": true
+          "trackLastMessageId": false
         }
       },
       "id": "gss-node-1",
@@ -36,7 +36,7 @@
         "format": "simple",
         "options": {
           "customEmailConfig": "[\"UNSEEN\"]",
-          "trackLastMessageId": true
+          "trackLastMessageId": false
         }
       },
       "id": "gss-node-2",
@@ -62,7 +62,7 @@
         "format": "simple",
         "options": {
           "customEmailConfig": "[\"UNSEEN\"]",
-          "trackLastMessageId": true
+          "trackLastMessageId": false
         }
       },
       "id": "gss-node-3",
@@ -115,7 +115,10 @@
           "id": "gssBackendApi",
           "name": "GSS Backend API"
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
     },
     {
       "parameters": {
@@ -152,7 +155,10 @@
           "id": "gssBackendApi",
           "name": "GSS Backend API"
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
     },
     {
       "parameters": {

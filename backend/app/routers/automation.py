@@ -58,7 +58,30 @@ def approved_reply(body: SendRequest, session: Database) -> dict[str, Any]:
         return {"send": False, "draft_id": draft.id}
     if draft.status != "approved":
         raise HTTPException(409, "Only approved drafts may be sent")
+    # Persist before returning SMTP content. Even if delivery or its callback
+    # times out, another workflow must never get a second permission to send.
+    claim = session.scalar(
+        select(AuditLog.id).where(
+            AuditLog.action == "draft.delivery_claimed",
+            AuditLog.target_type == "drafts",
+            AuditLog.target_id == str(draft.id),
+        )
+    )
+    if claim is not None:
+        return {
+            "send": False,
+            "draft_id": draft.id,
+            "reason": "delivery_already_claimed",
+        }
     payload = reply_payload(session, draft)
+    audit(
+        "system",
+        "draft.delivery_claimed",
+        "drafts",
+        str(draft.id),
+        {"execution_id": body.execution_id},
+        session=session,
+    )
     if draft.subject != payload["subject"]:
         draft.subject = payload["subject"]
         audit(

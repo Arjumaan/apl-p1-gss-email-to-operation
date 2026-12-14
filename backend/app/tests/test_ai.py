@@ -117,6 +117,18 @@ def test_low_confidence_routes_to_review() -> None:
     assert len(client.calls) == 1
 
 
+def test_mock_ambiguous_request_needs_review() -> None:
+    result = classify(
+        {
+            "subject": "Please help: unclear request",
+            "body_text": "I am not sure which team should handle this.",
+        },
+        MockClient(),
+    )
+    assert result.category is None
+    assert result.result.confidence == 0.35
+
+
 @pytest.mark.parametrize("service", [extract, draft])
 def test_extract_and_draft_validation_failure(service: Any) -> None:
     client = FakeClient(["broken"])
@@ -147,7 +159,7 @@ def test_http_clients_payload_headers_and_timeout(kind: str) -> None:
         assert request.headers["CF-Access-Client-Id"] == "synthetic-client"
         assert request.headers["CF-Access-Client-Secret"] == "synthetic-secret"
         assert request.headers["Authorization"] == "Bearer synthetic-key"
-        assert request.extensions["timeout"]["read"] == 60
+        assert 59 <= request.extensions["timeout"]["read"] <= 60
         assert body["model"] == settings.llm_model
         if kind == "ollama":
             assert request.url.path == "/api/chat"

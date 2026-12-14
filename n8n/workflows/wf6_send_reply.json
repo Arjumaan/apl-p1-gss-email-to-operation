@@ -159,6 +159,43 @@
           "name": "GSS Backend API"
         }
       }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/pipeline/send-approved",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-Execution-Id",
+              "value": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { draft_id: $json.draft_id } }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "gss-node-no-resend",
+      "name": "Confirm no resend",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        750,
+        400
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "gssBackendApi",
+          "name": "GSS Backend API"
+        }
+      }
     }
   ],
   "connections": {
@@ -189,6 +226,13 @@
         [
           {
             "node": "Send approved email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Confirm no resend",
             "type": "main",
             "index": 0
           }

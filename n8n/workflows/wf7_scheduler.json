@@ -57,7 +57,10 @@
           "id": "gssBackendApi",
           "name": "GSS Backend API"
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
     }
   ],
   "connections": {
