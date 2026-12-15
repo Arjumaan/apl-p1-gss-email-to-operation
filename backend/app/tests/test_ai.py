@@ -13,12 +13,26 @@ from app.services.draft import draft
 from app.services.extract import extract
 from app.services.llm import MockClient, OllamaClient, OpenAICompatClient, get_client
 from app.services.llm.client import LLMClient
-from app.services.rules import apply_rules, find_reference
+from app.services.rules import DATA_PATH, apply_rules, find_reference
 
 FIXTURES = Path(__file__).with_name("fixtures") / "legacy_samples.json"
 SAMPLES = json.loads(FIXTURES.read_text())
 EMAIL = SAMPLES[0]
 LABEL = EMAIL["labels"]["classification"]
+
+
+@pytest.mark.parametrize(
+    "sample",
+    json.loads((DATA_PATH / "sample_emails.json").read_text()),
+    ids=lambda sample: sample.get("key", sample["id"]),
+)
+def test_repository_corpus_mock_classification(sample: dict[str, Any]) -> None:
+    labels = sample["labels"].get("classification", sample["labels"])
+    result = classify(sample, MockClient())
+    expected = (
+        None if sample["labels"].get("expected_needs_review") else labels["category"]
+    )
+    assert result.category == expected
 
 
 class FakeClient(LLMClient):

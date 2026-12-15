@@ -42,10 +42,15 @@ docker compose --env-file infra/.env -f infra/docker-compose.yml exec -T backend
   python /demo/scripts/send_samples.py --count 10 --delay 2
 ```
 
-Expected: 10 emails, 9 department tasks and 9 pending drafts. The information
-email creates no task or draft. Nothing replies until you approve a draft.
-The dataset currently has ten labelled synthetic emails, including a threaded
-reply; the planned 100-email evaluation corpus is not yet present.
+Expected for the first ten fixtures: 10 emails, 8 department tasks and 8 pending
+drafts. The two information emails create no task or draft. Nothing replies
+until you approve a draft.
+
+The corpus contains 100 labelled synthetic emails in the repository format
+(labels.classification and labels.fields), with stable Message-ID and key
+values, eight threaded replies and four expected Needs Review cases. Sending
+all 100 in mock mode produces 91 tasks/drafts, five information messages and
+four review cases.
 
 ## Architecture
 

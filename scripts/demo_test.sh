@@ -13,4 +13,4 @@ compose() { docker compose --env-file "$env_file" -f infra/docker-compose.yml "$
 # Fail before deleting anything if a required service is unavailable.
 compose exec -T backend python /demo/scripts/demo_e2e.py --preflight
 sh scripts/reset_demo.sh --yes
-compose exec -T backend python /demo/scripts/demo_e2e.py --verify
+compose exec -T backend python /demo/scripts/demo_e2e.py --verify --count "${DEMO_SAMPLE_COUNT:-10}"

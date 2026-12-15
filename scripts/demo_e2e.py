@@ -95,10 +95,21 @@ def preflight() -> None:
     )
 
 
-def verify() -> None:
+def verify(count: int = 10) -> None:
     started = time.monotonic()
-    rows = json.loads(DATA.read_text())[:10]
-    assert len(rows) == 10, "Ten fixtures are required"
+    rows = json.loads(DATA.read_text())[:count]
+    assert len(rows) == count and count > 0, "Requested sample count is unavailable"
+    expected_tasks = sum(
+        row["labels"].get("classification", row["labels"])["category"] != "information"
+        and not row["labels"].get("expected_needs_review", False)
+        for row in rows
+    )
+    approval_sample = next(
+        row
+        for row in rows
+        if row["labels"].get("classification", row["labels"])["category"] == "quotation"
+        and not row["labels"].get("expected_needs_review", False)
+    )
     with SessionLocal() as session:
         for model in (Email, Task, Draft, Job):
             assert session.scalar(select(func.count()).select_from(model)) == 0, (
@@ -118,7 +129,7 @@ def verify() -> None:
             sys.executable,
             str(Path(__file__).with_name("send_samples.py")),
             "--count",
-            "10",
+            str(count),
             "--delay",
             "0.2",
             "--batch-size",
@@ -132,13 +143,14 @@ def verify() -> None:
         response = request("GET", "/emails?limit=100", token)
         response.raise_for_status()
         emails = response.json()
-        if len(emails) == 10 and all(
-            item["status"] in {"drafted", "routed", "needs_review", "error"}
+        if len(emails) == count and all(
+            item["status"] in {"drafted", "needs_review", "error"}
+            or (item["status"] == "routed" and item.get("category") == "information")
             for item in emails
         ):
             break
         time.sleep(1)
-    assert len(emails) == 10, (
+    assert len(emails) == count, (
         f"IMAP ingestion incomplete: {[(e['message_id'], e['status']) for e in emails]}"
     )
     details = {
@@ -150,6 +162,10 @@ def verify() -> None:
         detail = details[sample["message_id"]]
         labels = sample["labels"].get("classification", sample["labels"])
         category = labels["category"]
+        if sample["labels"].get("expected_needs_review", False):
+            assert detail["status"] == "needs_review", detail
+            assert detail["task"] is None and detail["draft"] is None
+            continue
         assert detail["classification"]["category"] == category, detail
         if category == "information":
             assert detail["task"] is None and detail["draft"] is None
@@ -159,11 +175,14 @@ def verify() -> None:
             assert detail["task"]["department"] == DEPARTMENTS[category], detail
             assert detail["draft"]["status"] == "pending", detail
             departments[DEPARTMENTS[category]] += 1
-    assert (
-        details[rows[0]["message_id"]]["job"]["id"]
-        == details[rows[9]["message_id"]]["job"]["id"]
-    ), "Thread did not reuse its reference"
-    assert sum(departments.values()) == 9
+    for sample in rows:
+        parent = sample.get("in_reply_to")
+        if parent and parent in details:
+            assert (
+                details[sample["message_id"]]["job"]["id"]
+                == details[parent]["job"]["id"]
+            ), "Thread did not reuse its reference"
+    assert sum(departments.values()) == expected_tasks
     # Inspect actual recipient inboxes and the database, not just HTTP responses.
     assert sum(len(inbox(sender)) for sender in senders) == 0, (
         "Unapproved reply was delivered"
@@ -183,7 +202,7 @@ def verify() -> None:
             )
             == 0
         )
-    first = details[rows[0]["message_id"]]
+    first = details[approval_sample["message_id"]]
     draft_id = first["draft"]["id"]
     assert (
         request("POST", "/pipeline/mark-sent", body={"draft_id": draft_id}).status_code
@@ -196,7 +215,7 @@ def verify() -> None:
         == 409
     )
     print(
-        f"PASS: 10 ingested, departments={dict(sorted(departments.items()))}, 9 pending drafts, 0 outgoing replies; pending send blocked",
+        f"PASS: {count} ingested, departments={dict(sorted(departments.items()))}, {expected_tasks} pending drafts, 0 outgoing replies; pending send blocked",
         flush=True,
     )
     # Exercise SMTP deduplication through WF1, not a direct ingest shortcut.
@@ -210,8 +229,10 @@ def verify() -> None:
         check=True,
     )
     time.sleep(3)
-    assert len(request("GET", "/emails?limit=100", token).json()) == 10
-    reply_body = "Thank you, Maya. We are reviewing your enquiry.\n\nGSS Sales Team"
+    assert len(request("GET", "/emails?limit=100", token).json()) == count
+    reply_body = (
+        "Thank you for your enquiry. We are reviewing your enquiry.\n\nGSS Sales Team"
+    )
     request(
         "PATCH", f"/drafts/{draft_id}", token, {"edited_body": reply_body}
     ).raise_for_status()
@@ -220,14 +241,14 @@ def verify() -> None:
     deadline = time.monotonic() + 30
     while time.monotonic() < deadline:
         draft = request("GET", f"/emails/{first['id']}", token).json()["draft"]
-        if draft["status"] == "sent" and len(inbox(rows[0]["from"])) == 1:
+        if draft["status"] == "sent" and len(inbox(approval_sample["from"])) == 1:
             break
         time.sleep(0.5)
     assert draft["status"] == "sent", draft
-    message = inbox(rows[0]["from"])[0]
+    message = inbox(approval_sample["from"])[0]
     assert first["job"]["reference_no"] in message["Subject"]
     assert message["Subject"].startswith("Re: ")
-    assert message["To"] == rows[0]["from"]
+    assert message["To"] == approval_sample["from"]
     assert reply_body in message.get_body(
         preferencelist=("plain",)
     ).get_content().replace("\r\n", "\n")
@@ -260,9 +281,9 @@ def verify() -> None:
             session.scalar(
                 select(func.count()).select_from(Task).where(Task.email_id.is_not(None))
             )
-            == 9
+            == expected_tasks
         )
-        assert session.scalar(select(func.count()).select_from(Draft)) == 9
+        assert session.scalar(select(func.count()).select_from(Draft)) == expected_tasks
         claims = session.scalar(
             select(func.count())
             .select_from(AuditLog)
@@ -284,9 +305,10 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--preflight", action="store_true")
     group.add_argument("--verify", action="store_true")
+    parser.add_argument("--count", type=int, default=10)
     args = parser.parse_args()
     try:
-        preflight() if args.preflight else verify()
+        preflight() if args.preflight else verify(args.count)
     except (AssertionError, httpx.HTTPError, OSError) as error:
         print(f"DEMO E2E FAIL: {error}", file=sys.stderr)
         traceback.print_exc()

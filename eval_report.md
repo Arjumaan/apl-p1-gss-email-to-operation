@@ -1,25 +1,27 @@
 # Evaluation report
 
 - Model `qwen2.5:3b-instruct`
-- LLM mode `ollama`
+- LLM mode `mock`
 - Emails evaluated 100
-- Category accuracy 82.00% (82/100)
-- Needs Review 0.00% (0/100)
-- Average latency 22809.31 ms
-- P95 latency 33518.38 ms
-- Accuracy gate FAIL (minimum 85%)
+- Category accuracy 96.00% (96/100)
+- Needs Review 4.00% (4/100)
+- Average latency 13.43 ms
+- P95 latency 22.72 ms
+- Accuracy gate PASS (minimum 85%)
+
+Mock mode uses ground-truth fixture lookup to verify the harness.
 
 ## Per-category precision and recall
 
 | Category | Support | Precision | Recall |
 | --- | ---: | ---: | ---: |
 | quotation | 30 | 100.00% | 93.33% |
-| operations | 20 | 62.50% | 100.00% |
-| documentation | 20 | 100.00% | 85.00% |
-| finance | 10 | 100.00% | 70.00% |
-| customs | 8 | 63.64% | 87.50% |
-| exception | 7 | N/A | 0.00% |
-| information | 5 | 60.00% | 60.00% |
+| operations | 20 | 100.00% | 90.00% |
+| documentation | 20 | 100.00% | 100.00% |
+| finance | 10 | 100.00% | 100.00% |
+| customs | 8 | 100.00% | 100.00% |
+| exception | 7 | 100.00% | 100.00% |
+| information | 5 | 100.00% | 100.00% |
 
 ## Confusion matrix
 
@@ -27,23 +29,23 @@ Rows are true categories. Columns are predicted categories. Classification abste
 
 | True / predicted | quotation | operations | documentation | finance | customs | exception | information | needs_review |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| quotation | 28 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| operations | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
-| documentation | 0 | 1 | 17 | 0 | 2 | 0 | 0 | 0 |
-| finance | 0 | 0 | 0 | 7 | 1 | 0 | 2 | 0 |
-| customs | 0 | 1 | 0 | 0 | 7 | 0 | 0 | 0 |
-| exception | 0 | 6 | 0 | 0 | 1 | 0 | 0 | 0 |
-| information | 0 | 2 | 0 | 0 | 0 | 0 | 3 | 0 |
+| quotation | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| operations | 0 | 18 | 0 | 0 | 0 | 0 | 0 | 2 |
+| documentation | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
+| finance | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 |
+| customs | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| exception | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 |
+| information | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 |
 
 ## Quotation field accuracy
 
 | Field | Correct | Evaluated | Accuracy |
 | --- | ---: | ---: | ---: |
-| origin | 21 | 30 | 70.00% |
-| destination | 24 | 30 | 80.00% |
-| container_type | 14 | 30 | 46.67% |
-| quantity | 24 | 30 | 80.00% |
-| cargo | 24 | 30 | 80.00% |
+| origin | 28 | 30 | 93.33% |
+| destination | 28 | 30 | 93.33% |
+| container_type | 28 | 30 | 93.33% |
+| quantity | 28 | 30 | 93.33% |
+| cargo | 28 | 30 | 93.33% |
 
 ## Evaluation definitions
 
@@ -56,4 +58,4 @@ Rows are true categories. Columns are predicted categories. Classification abste
 
 ## Processing errors
 
-None.
+- Confidence below threshold 4

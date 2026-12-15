@@ -1,0 +1,207 @@
+ Image gss-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 499B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 424B 0.1s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 1.7s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 12.62kB 0.0s done
+#7 DONE 0.0s
+
+#8 [4/9] COPY alembic.ini .
+#8 CACHED
+
+#9 [5/9] COPY alembic alembic
+#9 CACHED
+
+#10 [2/9] WORKDIR /app
+#10 CACHED
+
+#11 [3/9] COPY pyproject.toml .
+#11 CACHED
+
+#12 [6/9] RUN find alembic -type f -exec chmod 0644 {} +
+#12 CACHED
+
+#13 [7/9] COPY --chmod=u=rwX,go=rX app app
+#13 DONE 0.1s
+
+#14 [8/9] RUN find app -type f -exec chmod 0644 {} +
+#14 DONE 0.8s
+
+#15 [9/9] RUN pip install --no-cache-dir .
+#15 1.969 Processing /app
+#15 1.976   Installing build dependencies: started
+#15 5.239   Installing build dependencies: finished with status 'done'
+#15 5.242   Getting requirements to build wheel: started
+#15 5.734   Getting requirements to build wheel: finished with status 'done'
+#15 5.737   Preparing metadata (pyproject.toml): started
+#15 6.233   Preparing metadata (pyproject.toml): finished with status 'done'
+#15 6.331 Collecting bcrypt<6,>=4 (from gss-backend==0.1.0)
+#15 6.391   Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (6.2 kB)
+#15 6.430 Collecting PyJWT<3,>=2.10 (from gss-backend==0.1.0)
+#15 6.443   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+#15 6.513 Collecting fastapi<1,>=0.115 (from gss-backend==0.1.0)
+#15 6.526   Downloading fastapi-0.168.1-py3-none-any.whl.metadata (27 kB)
+#15 6.568 Collecting uvicorn<1,>=0.30 (from gss-backend==0.1.0)
+#15 6.581   Downloading uvicorn-0.57.0-py3-none-any.whl.metadata (6.8 kB)
+#15 7.036 Collecting sqlalchemy<2.1,>=2.0 (from gss-backend==0.1.0)
+#15 7.049   Downloading sqlalchemy-2.0.59-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.6 kB)
+#15 7.087 Collecting alembic<2,>=1.13 (from gss-backend==0.1.0)
+#15 7.101   Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+#15 7.131 Collecting psycopg<4,>=3.2 (from psycopg[binary]<4,>=3.2->gss-backend==0.1.0)
+#15 7.143   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+#15 7.246 Collecting pydantic<3,>=2 (from gss-backend==0.1.0)
+#15 7.259   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#15 7.298 Collecting pydantic-settings<3,>=2 (from gss-backend==0.1.0)
+#15 7.311   Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+#15 7.337 Collecting httpx<1,>=0.27 (from gss-backend==0.1.0)
+#15 7.351   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#15 7.396 Collecting pytest<10,>=8 (from gss-backend==0.1.0)
+#15 7.407   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#15 7.751 Collecting ruff<1,>=0.8 (from gss-backend==0.1.0)
+#15 7.766   Downloading ruff-0.17.7-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (20 kB)
+#15 7.790 Collecting Mako (from alembic<2,>=1.13->gss-backend==0.1.0)
+#15 7.799   Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+#15 7.818 Collecting typing-extensions>=4.12 (from alembic<2,>=1.13->gss-backend==0.1.0)
+#15 7.829   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#15 7.861 Collecting starlette>=1.6.0 (from fastapi<1,>=0.115->gss-backend==0.1.0)
+#15 7.875   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#15 7.895 Collecting anyio>=4.1.0 (from fastapi<1,>=0.115->gss-backend==0.1.0)
+#15 7.906   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#15 7.934 Collecting typing-inspection>=0.4.2 (from fastapi<1,>=0.115->gss-backend==0.1.0)
+#15 7.944   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#15 7.958 Collecting annotated-doc>=0.0.2 (from fastapi<1,>=0.115->gss-backend==0.1.0)
+#15 7.968   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#15 7.997 Collecting opentelemetry-api>=1.44.0 (from fastapi<1,>=0.115->gss-backend==0.1.0)
+#15 8.007   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+#15 8.029 Collecting certifi (from httpx<1,>=0.27->gss-backend==0.1.0)
+#15 8.040   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#15 8.060 Collecting httpcore==1.* (from httpx<1,>=0.27->gss-backend==0.1.0)
+#15 8.072   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#15 8.094 Collecting idna (from httpx<1,>=0.27->gss-backend==0.1.0)
+#15 8.106   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#15 8.122 Collecting h11>=0.16 (from httpcore==1.*->httpx<1,>=0.27->gss-backend==0.1.0)
+#15 8.133   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#15 8.260 Collecting psycopg-binary==3.3.10 (from psycopg[binary]<4,>=3.2->gss-backend==0.1.0)
+#15 8.271   Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+#15 8.287 Collecting annotated-types>=0.6.0 (from pydantic<3,>=2->gss-backend==0.1.0)
+#15 8.299   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#15 9.541 Collecting pydantic-core==2.50.5 (from pydantic<3,>=2->gss-backend==0.1.0)
+#15 9.556   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#15 9.606 Collecting python-dotenv>=1.2.2 (from pydantic-settings<3,>=2->gss-backend==0.1.0)
+#15 9.619   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#15 9.645 Collecting iniconfig>=2 (from pytest<10,>=8->gss-backend==0.1.0)
+#15 9.655   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#15 9.681 Collecting packaging>=24 (from pytest<10,>=8->gss-backend==0.1.0)
+#15 9.695   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#15 9.717 Collecting pluggy<2,>=1.6 (from pytest<10,>=8->gss-backend==0.1.0)
+#15 9.729   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#15 9.758 Collecting pygments>=2.15 (from pytest<10,>=8->gss-backend==0.1.0)
+#15 9.772   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#15 10.03 Collecting greenlet>=1 (from sqlalchemy<2.1,>=2.0->gss-backend==0.1.0)
+#15 10.05   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#15 10.17 Collecting click>=7.0 (from uvicorn<1,>=0.30->gss-backend==0.1.0)
+#15 10.18   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#15 10.35 Collecting MarkupSafe>=2.0 (from Mako->alembic<2,>=1.13->gss-backend==0.1.0)
+#15 10.36   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#15 10.38 Downloading alembic-1.20.1-py3-none-any.whl (270 kB)
+#15 10.41 Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl (265 kB)
+#15 10.44 Downloading fastapi-0.168.1-py3-none-any.whl (164 kB)
+#15 10.47 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#15 10.49 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#15 10.51 Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+#15 10.57 Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+#15 11.55    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 4.0 MB/s eta 0:00:00
+#15 11.57 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#15 11.70 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#15 12.25    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 4.0 MB/s eta 0:00:00
+#15 12.27 Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+#15 12.30 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+#15 12.32 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#15 12.40 Downloading ruff-0.17.7-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.7 MB)
+#15 15.12    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.7/10.7 MB 3.9 MB/s eta 0:00:00
+#15 15.13 Downloading sqlalchemy-2.0.59-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.5 MB)
+#15 16.01    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 4.0 MB/s eta 0:00:00
+#15 16.01 Downloading uvicorn-0.57.0-py3-none-any.whl (89 kB)
+#15 16.04 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#15 16.05 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#15 16.06 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#15 16.10 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#15 16.14 Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+#15 16.33    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 4.0 MB/s eta 0:00:00
+#15 16.35 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#15 16.36 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#15 16.38 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#15 16.40 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+#15 16.42 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#15 16.46 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#15 16.48 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#15 16.75    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 4.0 MB/s eta 0:00:00
+#15 16.76 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#15 16.77 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#15 16.80 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#15 16.81 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#15 16.82 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#15 16.86 Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+#15 16.88 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#15 16.92 Building wheels for collected packages: gss-backend
+#15 16.92   Building wheel for gss-backend (pyproject.toml): started
+#15 17.43   Building wheel for gss-backend (pyproject.toml): finished with status 'done'
+#15 17.44   Created wheel for gss-backend: filename=gss_backend-0.1.0-py3-none-any.whl size=64645 sha256=a0fc182c9852bddda6a5ad6e125310750423b189f785f4c7bcaae25bebce83d9
+#15 17.44   Stored in directory: /tmp/pip-ephem-wheel-cache-tv5h8l9y/wheels/54/1b/b7/aa63e25c8f14f4f2ae7b04e6097bdecb770e455c5c1ee0a600
+#15 17.44 Successfully built gss-backend
+#15 17.48 Installing collected packages: typing-extensions, ruff, python-dotenv, PyJWT, pygments, psycopg-binary, pluggy, packaging, MarkupSafe, iniconfig, idna, h11, greenlet, click, certifi, bcrypt, annotated-types, annotated-doc, uvicorn, typing-inspection, sqlalchemy, pytest, pydantic-core, psycopg, opentelemetry-api, Mako, httpcore, anyio, starlette, pydantic, httpx, alembic, pydantic-settings, fastapi, gss-backend
+#15 22.60 Successfully installed Mako-1.4.3 MarkupSafe-3.0.4 PyJWT-2.15.1 alembic-1.20.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 bcrypt-5.1.0 certifi-2026.11.20 click-8.5.1 fastapi-0.168.1 greenlet-3.5.6 gss-backend-0.1.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 iniconfig-2.3.1 opentelemetry-api-1.46.1 packaging-26.4 pluggy-1.7.0 psycopg-3.3.10 psycopg-binary-3.3.10 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.4 pygments-2.21.0 pytest-9.2.0 python-dotenv-1.2.4 ruff-0.17.7 sqlalchemy-2.0.59 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.57.0
+#15 22.60 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#15 22.71 
+#15 22.71 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#15 22.71 [notice] To update, run: pip install --upgrade pip
+#15 DONE 23.1s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 3.8s done
+#16 exporting manifest sha256:ab5b39f1270f5e5cf8def4dcb5843120176e4b61f3fc50ee1a7dd8fc91414d54 0.0s done
+#16 exporting config sha256:9abb96dd0f3d129c164a2c6aae7d80ababa44778321080689753919d7db96ff5 0.0s done
+#16 exporting attestation manifest sha256:02f22a985bdffaed1d85c5039d62dd9efc9de7b12fb26910bc702a2ba593e25a 0.0s done
+#16 exporting manifest list sha256:31dfa0f33fb190c56febbed603e096fd3ee71ec043d7919f4d06701d048f8f8c 0.0s done
+#16 naming to docker.io/library/gss-backend:latest done
+#16 unpacking to docker.io/library/gss-backend:latest
+#16 unpacking to docker.io/library/gss-backend:latest 1.2s done
+#16 DONE 5.1s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image gss-backend Built 
+ Container gss-postgres-1 Running 
+ Container gss-backend-1 Recreate 
+ Container gss-backend-1 Recreated 
+ Container gss-postgres-1 Waiting 
+ Container gss-postgres-1 Healthy 
+ Container gss-backend-1 Starting 
+ Container gss-backend-1 Started 
+ Container gss-backend-1 Waiting 
+ Container gss-postgres-1 Waiting 
+ Container gss-postgres-1 Healthy 
+ Container gss-backend-1 Healthy 
