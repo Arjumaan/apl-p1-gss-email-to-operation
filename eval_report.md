@@ -1,15 +1,13 @@
 # Evaluation report
 
 - Model `qwen2.5:3b-instruct`
-- LLM mode `mock`
+- LLM mode `ollama`
 - Emails evaluated 100
-- Category accuracy 96.00% (96/100)
+- Category accuracy 93.00% (93/100)
 - Needs Review 4.00% (4/100)
-- Average latency 9.03 ms
-- P95 latency 17.20 ms
+- Average latency 17403.90 ms
+- P95 latency 28167.35 ms
 - Accuracy gate PASS (minimum 85%)
-
-**Harness check only:** mock mode uses ground-truth fixture lookup; these are not model-quality results.
 
 ## Needs Review decision
 
@@ -22,7 +20,7 @@
 
 - Replies 8; parent Message-ID found in evaluated subset 8/8
 - Parent key matches labelled thread_group 8/8
-- Reply category accuracy 100.00%
+- Reply category accuracy 87.50%
 - Reply Needs Review 0/8
 - This checks headers and classification only. Actual job/reference reuse requires the database integration tests; it is not inferred from category accuracy.
 
@@ -31,12 +29,12 @@
 | Category | Support | Precision | Recall |
 | --- | ---: | ---: | ---: |
 | quotation | 30 | 100.00% | 93.33% |
-| operations | 20 | 100.00% | 90.00% |
+| operations | 20 | 90.00% | 90.00% |
 | documentation | 20 | 100.00% | 100.00% |
-| finance | 10 | 100.00% | 100.00% |
-| customs | 8 | 100.00% | 100.00% |
-| exception | 7 | 100.00% | 100.00% |
-| information | 5 | 100.00% | 100.00% |
+| finance | 10 | 100.00% | 90.00% |
+| customs | 8 | 100.00% | 87.50% |
+| exception | 7 | 100.00% | 85.71% |
+| information | 5 | 83.33% | 100.00% |
 
 ## Confusion matrix
 
@@ -47,29 +45,32 @@ Rows are true categories. Columns are predicted categories. Classification abste
 | quotation | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | operations | 0 | 18 | 0 | 0 | 0 | 0 | 0 | 2 |
 | documentation | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
-| finance | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 |
-| customs | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| exception | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 |
+| finance | 0 | 0 | 0 | 9 | 0 | 0 | 1 | 0 |
+| customs | 0 | 1 | 0 | 0 | 7 | 0 | 0 | 0 |
+| exception | 0 | 1 | 0 | 0 | 0 | 6 | 0 | 0 |
 | information | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 |
 
 ## Quotation field accuracy
 
 | Field | Correct | Evaluated | Accuracy |
 | --- | ---: | ---: | ---: |
-| origin | 28 | 30 | 93.33% |
-| destination | 28 | 30 | 93.33% |
-| container_type | 28 | 30 | 93.33% |
-| quantity | 28 | 30 | 93.33% |
-| cargo | 28 | 30 | 93.33% |
+| origin | 18 | 30 | 60.00% |
+| destination | 21 | 30 | 70.00% |
+| container_type | 24 | 30 | 80.00% |
+| quantity | 23 | 30 | 76.67% |
+| cargo | 23 | 30 | 76.67% |
 
 ## Highest-confidence category errors (up to ten)
 
 | Key | Expected | Predicted | Model confidence |
 | --- | --- | --- | ---: |
-| S025 | quotation | needs_review | 0.35 |
-| S040 | quotation | needs_review | 0.35 |
-| S046 | operations | needs_review | 0.35 |
-| S066 | operations | needs_review | 0.35 |
+| S070 | exception | operations | 0.99 |
+| S100 | customs | operations | 0.99 |
+| S085 | finance | information | 0.95 |
+| S025 | quotation | needs_review | N/A |
+| S040 | quotation | needs_review | N/A |
+| S046 | operations | needs_review | N/A |
+| S066 | operations | needs_review | N/A |
 
 ## Evaluation definitions
 
@@ -82,4 +83,4 @@ Rows are true categories. Columns are predicted categories. Classification abste
 
 ## Processing errors
 
-- Confidence below threshold 4
+- Insufficient shipment or lane context for rate/status request 4

@@ -1,59 +1,77 @@
 [
   {
     "input": {
-      "subject": "Quote for 2 x 40HC Chennai to Singapore",
-      "body_text": "Hello, please quote for 2 x 40HC carrying textiles from Chennai to Singapore. Cargo weight 18 tonnes. FOB. Thank you, Maya."
+      "subject": "BL delayed; please escalate",
+      "body_text": "We have asked repeatedly for the BL draft. Our buyer is upset and wants your manager to intervene."
+    },
+    "output": {
+      "category": "exception",
+      "urgency": "high",
+      "intent": "escalate_complaint",
+      "customer_name": null,
+      "existing_reference": null,
+      "summary": "BL delayed; please escalate",
+      "confidence": 0.95
+    }
+  },
+  {
+    "input": {
+      "subject": "Payment confirmation",
+      "body_text": "We have transferred payment for the invoice. Remittance advice attached; please acknowledge."
+    },
+    "output": {
+      "category": "finance",
+      "urgency": "normal",
+      "intent": "confirm_payment",
+      "customer_name": null,
+      "existing_reference": null,
+      "summary": "Payment confirmation",
+      "confidence": 0.95
+    }
+  },
+  {
+    "input": {
+      "subject": "Amend BL destination",
+      "body_text": "Please change the discharge port on the bill of lading draft."
+    },
+    "output": {
+      "category": "documentation",
+      "urgency": "normal",
+      "intent": "amend_bl",
+      "customer_name": null,
+      "existing_reference": null,
+      "summary": "Amend BL destination",
+      "confidence": 0.95
+    }
+  },
+  {
+    "input": {
+      "subject": "Freight quote for two container options",
+      "body_text": "Please quote 2 x 40HC or 1 x 20GP of textiles from Chennai to Singapore. Include destination free days so we can compare the prices."
     },
     "output": {
       "category": "quotation",
       "urgency": "normal",
       "intent": "request_quote",
-      "customer_name": "Maya",
+      "customer_name": null,
       "existing_reference": null,
-      "summary": "Quote for two textile containers.",
+      "summary": "Compare freight prices for two equipment options.",
       "confidence": 0.96
     }
   },
   {
     "input": {
-      "subject": "Invoice payment receipt request",
-      "body_text": "Please share the receipt for our invoice payment. Regards, Arun."
+      "subject": "Correct export filing",
+      "body_text": "The shipping bill has the wrong declared value. Please amend the customs filing to agree with the commercial invoice."
     },
     "output": {
-      "category": "finance",
+      "category": "customs",
       "urgency": "normal",
-      "intent": "request_receipt",
-      "customer_name": "Arun",
-      "existing_reference": null,
-      "summary": "Customer requests a payment receipt.",
-      "confidence": 0.98
-    }
-  },
-  {
-    "input": {
-      "subject": "Urgent bill of lading correction",
-      "body_text": "Please correct the consignee name on the bill of lading for GSS-DOCS-2026-00003. Urgent. Thanks, Leena."
-    },
-    "output": {
-      "category": "documentation",
-      "urgency": "high",
-      "intent": "correct_document",
-      "customer_name": "Leena",
-      "existing_reference": "GSS-DOCS-2026-00003",
-      "summary": "Urgent consignee correction on bill of lading.",
-      "confidence": 0.97
-    }
-  },
-  {
-    "input": "Where is my container shipment?",
-    "output": {
-      "category": "operations",
-      "urgency": "normal",
-      "intent": "track_shipment",
+      "intent": "correct_customs_filing",
       "customer_name": null,
       "existing_reference": null,
-      "summary": "Shipment tracking request.",
-      "confidence": 0.94
+      "summary": "Correct declared value in customs filing.",
+      "confidence": 0.95
     }
   }
 ]

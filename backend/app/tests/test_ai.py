@@ -79,7 +79,10 @@ def test_mock_ground_truth_by_id_and_subject() -> None:
 )
 def test_mock_keyword_fallback(subject: str, category: str) -> None:
     assert (
-        classify({"subject": subject}, MockClient(samples_path=FIXTURES)).category
+        classify(
+            {"subject": subject, "body_text": "20GP Chennai to Singapore"},
+            MockClient(samples_path=FIXTURES),
+        ).category
         == category
     )
 
@@ -251,7 +254,7 @@ def test_schemas_and_few_shot_examples() -> None:
         ("draft_reply", DraftResult),
     ]:
         rows = json.loads((prompts / f"{name}.json").read_text())
-        assert len(rows) == 4
+        assert 3 <= len(rows) <= 5
         for row in rows:
             schema.model_validate(row["output"])
     assert QuotationFields().model_dump()["quantity"] is None

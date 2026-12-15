@@ -1,0 +1,5 @@
+{"key": "S023", "fields": {"origin": "Kochi", "destination": "Colombo", "container_type": "40HC", "quantity": 2, "cargo": "engineering goods", "weight": null, "ready_date": null, "incoterm": null}, "latency_ms": 24945, "error": null}
+{"key": "S032", "fields": {"origin": null, "destination": null, "container_type": null, "quantity": null, "cargo": null, "weight": null, "ready_date": null, "incoterm": null}, "latency_ms": 6921, "error": null}
+{"key": "S033", "fields": {"origin": null, "destination": null, "container_type": null, "quantity": null, "cargo": null, "weight": null, "ready_date": null, "incoterm": null}, "latency_ms": 6105, "error": null}
+{"key": "S059", "fields": {"origin": "Kolkata", "destination": "Jeddah", "container_type": "LCL", "quantity": null, "cargo": "basmati rice", "weight": null, "ready_date": "two weeks", "incoterm": null}, "latency_ms": 13091, "error": null}
+{"key": "S064", "fields": {"origin": null, "destination": null, "container_type": null, "quantity": null, "cargo": null, "weight": null, "ready_date": null, "incoterm": null}, "latency_ms": 6002, "error": null}

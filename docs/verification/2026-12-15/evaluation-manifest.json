@@ -1,0 +1,17 @@
+{
+  "baseline_source_commit": "61ba1b7",
+  "source_sha256": {
+    "data/sample_emails.json": "de0b35e28e87e0103f8949e8bba17a22717074e583967331f5eb58b5a98c3032",
+    "backend/app/prompts/classify.md": "9a8682cccbd876ec687ef8a9a48e96dc8937c35b3a3afb10e7c429899a36294a",
+    "backend/app/prompts/classify.json": "f46b9e8f082cdc0c06004c9e0be50f71dbd6cf1960bdc176bd8c55fba27eee4f",
+    "backend/app/services/rules.py": "a77cb2230a563ebe185210cd2f9e25924c743fc56829b27eac0ac4e870723fb5",
+    "backend/app/services/llm/service.py": "1dcab874aaddd757d384a9cb981ef7ddffceb1b8080d65f53bb6a7f00f76c5e4",
+    "backend/app/services/extract.py": "fd6831f9513f9769b0a598266ad0f00476987e0d977f864fab1c203d9777085f",
+    "scripts/eval.py": "f8fccd833b9dc039d9c108ef962285367390910a4cd4a35c8408830fa1230b94"
+  },
+  "temperature": 0,
+  "num_ctx": 4096,
+  "confidence_threshold": 0.65,
+  "timeout_seconds": 60,
+  "method": "Full 100-email evaluation; normal make eval with read-only source mount and tracing. Baseline was warmed by health probe. Final model remained warm from targeted quotation probe; attempted standalone warm-up invocation failed because sh was not on PATH. First final call succeeded in 19216 ms. Stopped candidate 1 is retained separately."
+}

@@ -1,0 +1,15 @@
+
+> gss-dashboard@0.1.0 test:smoke
+> playwright test
+
+
+Running 4 tests using 1 worker
+
+(node:8288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\smoke.spec.ts:71:1 › live login, task action, email drawer, edit, approve and SMTP delivery (11.7s)
+  ok 2 tests\smoke.spec.ts:166:1 › 502 keeps approved card visible and offers Retry send (injected transport failure) (6.1s)
+  ok 3 tests\smoke.spec.ts:233:1 › branch display works without a login and shows all three groups (841ms)
+  ok 4 tests\smoke.spec.ts:267:1 › absolute timestamps use Kolkata even across UTC date boundaries (51ms)
+
+  4 passed (20.8s)

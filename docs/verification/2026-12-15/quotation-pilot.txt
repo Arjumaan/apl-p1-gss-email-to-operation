@@ -1,0 +1,21 @@
+ Container gss-backend-run-bb15a6bf4752 Creating 
+ Container gss-backend-run-bb15a6bf4752 Created 
+{"key": "S005", "expected": "quotation", "predicted": "quotation", "confidence": 0.99, "expected_review": false, "error": null, "latency_ms": 43901}
+{"key": "S006", "expected": "operations", "predicted": "operations", "confidence": 0.98, "expected_review": false, "error": null, "latency_ms": 20027}
+{"key": "S015", "expected": "quotation", "predicted": "quotation", "confidence": 0.99, "expected_review": false, "error": null, "latency_ms": 14541}
+{"key": "S025", "expected": "quotation", "predicted": null, "confidence": null, "expected_review": true, "error": "Insufficient shipment or lane context for rate/status request", "latency_ms": 33}
+{"key": "S039", "expected": "quotation", "predicted": "quotation", "confidence": 0.99, "expected_review": false, "error": null, "latency_ms": 13893}
+{"key": "S040", "expected": "quotation", "predicted": null, "confidence": null, "expected_review": true, "error": "Insufficient shipment or lane context for rate/status request", "latency_ms": 16}
+{"key": "S042", "expected": "quotation", "predicted": "quotation", "confidence": 0.99, "expected_review": false, "error": null, "latency_ms": 14497}
+{"key": "S043", "expected": "quotation", "predicted": "quotation", "confidence": 0.99, "expected_review": false, "error": null, "latency_ms": 12262}
+{"key": "S046", "expected": "operations", "predicted": null, "confidence": null, "expected_review": true, "error": "Insufficient shipment or lane context for rate/status request", "latency_ms": 10}
+{"key": "S052", "expected": "quotation", "predicted": "quotation", "confidence": 0.99, "expected_review": false, "error": null, "latency_ms": 13067}
+{"key": "S054", "expected": "quotation", "predicted": "quotation", "confidence": 0.99, "expected_review": false, "error": null, "latency_ms": 13909}
+{"key": "S055", "expected": "quotation", "predicted": "quotation", "confidence": 0.99, "expected_review": false, "error": null, "latency_ms": 12184}
+{"key": "S061", "expected": "quotation", "predicted": "quotation", "confidence": 0.95, "expected_review": false, "error": null, "latency_ms": 12174}
+{"key": "S062", "expected": "quotation", "predicted": "quotation", "confidence": 0.99, "expected_review": false, "error": null, "latency_ms": 22094}
+{"key": "S066", "expected": "operations", "predicted": null, "confidence": null, "expected_review": true, "error": "Insufficient shipment or lane context for rate/status request", "latency_ms": 42}
+{"key": "S068", "expected": "quotation", "predicted": "quotation", "confidence": 0.99, "expected_review": false, "error": null, "latency_ms": 21733}
+{"key": "S070", "expected": "exception", "predicted": "operations", "confidence": 0.99, "expected_review": false, "error": null, "latency_ms": 22954}
+{"key": "S079", "expected": "quotation", "predicted": "quotation", "confidence": 0.95, "expected_review": false, "error": null, "latency_ms": 23165}
+{"key": "S094", "expected": "information", "predicted": "information", "confidence": 0.99, "expected_review": false, "error": null, "latency_ms": 17780}

@@ -60,7 +60,7 @@ def ingest(
         "from": "customer@example.test",
         "to": ["sales@gss.test"],
         "subject": subject,
-        "body_text": "Synthetic freight enquiry.",
+        "body_text": "2 x 20GP machinery from Chennai to Singapore.",
         "received_at": "2026-12-07T08:00:00Z",
         "attachment_names": [],
         **kwargs,
@@ -144,7 +144,7 @@ def test_duplicate_ingest_does_nothing(api: TestClient) -> None:
     with db.SessionLocal() as session:
         assert (
             session.get(Email, row["email_id"]).body_text
-            == "Synthetic freight enquiry."
+            == "2 x 20GP machinery from Chennai to Singapore."
         )
         assert session.scalar(select(func.count()).select_from(AuditLog)) == before
 

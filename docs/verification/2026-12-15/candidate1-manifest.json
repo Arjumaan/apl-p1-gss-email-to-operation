@@ -1,0 +1,17 @@
+{
+  "baseline_source_commit": "61ba1b7",
+  "final_source_sha256": {
+    "data/sample_emails.json": "de0b35e28e87e0103f8949e8bba17a22717074e583967331f5eb58b5a98c3032",
+    "backend/app/prompts/classify.md": "272071ce29b413624da7f0743647037ada00d24e08d7a076db8300ef82ae6660",
+    "backend/app/prompts/classify.json": "0e17c5a9688e68a7d66ae69be414f0cc20e9ca5dddfd9cb1bed5144f93c84e11",
+    "backend/app/services/rules.py": "a77cb2230a563ebe185210cd2f9e25924c743fc56829b27eac0ac4e870723fb5",
+    "backend/app/services/llm/service.py": "1dcab874aaddd757d384a9cb981ef7ddffceb1b8080d65f53bb6a7f00f76c5e4",
+    "backend/app/services/extract.py": "fd6831f9513f9769b0a598266ad0f00476987e0d977f864fab1c203d9777085f",
+    "scripts/eval.py": "f8fccd833b9dc039d9c108ef962285367390910a4cd4a35c8408830fa1230b94"
+  },
+  "temperature": 0,
+  "num_ctx": 4096,
+  "confidence_threshold": 0.65,
+  "classification_timeout_seconds": 60,
+  "final_run_note": "Initial request timed out; retained in accuracy and latency. No requests or failures excluded."
+}

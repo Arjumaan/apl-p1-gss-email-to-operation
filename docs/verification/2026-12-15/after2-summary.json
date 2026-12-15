@@ -1,0 +1,115 @@
+{
+  "evaluated": 100,
+  "category_correct": 93,
+  "expected_review_caught": 4,
+  "expected_review_count": 4,
+  "review_cases": [
+    {
+      "key": "S025",
+      "expected": "quotation",
+      "predicted": null,
+      "needs_review": true,
+      "confidence": null
+    },
+    {
+      "key": "S040",
+      "expected": "quotation",
+      "predicted": null,
+      "needs_review": true,
+      "confidence": null
+    },
+    {
+      "key": "S046",
+      "expected": "operations",
+      "predicted": null,
+      "needs_review": true,
+      "confidence": null
+    },
+    {
+      "key": "S066",
+      "expected": "operations",
+      "predicted": null,
+      "needs_review": true,
+      "confidence": null
+    }
+  ],
+  "worst_misclassifications": [
+    {
+      "key": "S070",
+      "message_id": "<sample-070@srivel-textiles.example>",
+      "predicted": "operations",
+      "confidence": 0.99,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 16785,
+      "error": null,
+      "expected": "exception"
+    },
+    {
+      "key": "S100",
+      "message_id": "<sample-100@greenleafcoir.example>",
+      "predicted": "operations",
+      "confidence": 0.99,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 18122,
+      "error": null,
+      "expected": "customs"
+    },
+    {
+      "key": "S085",
+      "message_id": "<sample-085@srivel-textiles.example>",
+      "predicted": "information",
+      "confidence": 0.95,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 13872,
+      "error": null,
+      "expected": "finance"
+    },
+    {
+      "key": "S025",
+      "message_id": "<sample-025@atlas-eng.example>",
+      "predicted": null,
+      "confidence": null,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 22,
+      "error": "Insufficient shipment or lane context for rate/status request",
+      "expected": "quotation"
+    },
+    {
+      "key": "S040",
+      "message_id": "<sample-040@northwind-imports.example>",
+      "predicted": null,
+      "confidence": null,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 5,
+      "error": "Insufficient shipment or lane context for rate/status request",
+      "expected": "quotation"
+    },
+    {
+      "key": "S046",
+      "message_id": "<sample-046@alnoortrading.example>",
+      "predicted": null,
+      "confidence": null,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 31,
+      "error": "Insufficient shipment or lane context for rate/status request",
+      "expected": "operations"
+    },
+    {
+      "key": "S066",
+      "message_id": "<sample-066@seacoastseafoods.example>",
+      "predicted": null,
+      "confidence": null,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 8,
+      "error": "Insufficient shipment or lane context for rate/status request",
+      "expected": "operations"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "key": "S042",
+    "expected": "40RH",
+    "actual": "40RH",
+    "matches": true
+  },
+  {
+    "key": "S043",
+    "expected": "40RH",
+    "actual": "40RH",
+    "matches": true
+  },
+  {
+    "key": "S092",
+    "expected": "40RH",
+    "actual": "40RH",
+    "matches": true
+  },
+  {
+    "key": "S059",
+    "expected": "LCL",
+    "actual": "LCL",
+    "matches": true
+  },
+  {
+    "key": "S096",
+    "expected": "LCL",
+    "actual": "LCL",
+    "matches": true
+  },
+  {
+    "key": "S099",
+    "expected": "LCL",
+    "actual": "LCL",
+    "matches": true
+  }
+]

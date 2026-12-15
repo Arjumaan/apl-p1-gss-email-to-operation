@@ -1,0 +1,18 @@
+ Container gss-backend-run-7e7fa87c2bb7 Creating 
+ Container gss-backend-run-7e7fa87c2bb7 Created 
+{"key": "S003", "expected": "finance", "predicted": "finance", "confidence": 0.95, "expected_review": false, "error": null, "latency_ms": 47993}
+{"key": "S004", "expected": "exception", "predicted": "exception", "confidence": 0.95, "expected_review": false, "error": null, "latency_ms": 16273}
+{"key": "S008", "expected": "documentation", "predicted": "documentation", "confidence": 0.95, "expected_review": false, "error": null, "latency_ms": 17015}
+{"key": "S014", "expected": "documentation", "predicted": "documentation", "confidence": 0.95, "expected_review": false, "error": null, "latency_ms": 16410}
+{"key": "S017", "expected": "finance", "predicted": "finance", "confidence": 0.95, "expected_review": false, "error": null, "latency_ms": 13595}
+{"key": "S025", "expected": "quotation", "predicted": null, "confidence": null, "expected_review": true, "error": "Insufficient shipment or lane context for rate/status request", "latency_ms": 36}
+{"key": "S027", "expected": "finance", "predicted": "finance", "confidence": 0.95, "expected_review": false, "error": null, "latency_ms": 20751}
+{"key": "S034", "expected": "exception", "predicted": "operations", "confidence": 0.95, "expected_review": false, "error": null, "latency_ms": 23583}
+{"key": "S040", "expected": "quotation", "predicted": null, "confidence": null, "expected_review": true, "error": "Insufficient shipment or lane context for rate/status request", "latency_ms": 43}
+{"key": "S045", "expected": "customs", "predicted": "finance", "confidence": 0.95, "expected_review": false, "error": null, "latency_ms": 24409}
+{"key": "S046", "expected": "operations", "predicted": null, "confidence": null, "expected_review": true, "error": "Insufficient shipment or lane context for rate/status request", "latency_ms": 123}
+{"key": "S066", "expected": "operations", "predicted": null, "confidence": null, "expected_review": true, "error": "Insufficient shipment or lane context for rate/status request", "latency_ms": 14}
+{"key": "S070", "expected": "exception", "predicted": "operations", "confidence": 0.95, "expected_review": false, "error": null, "latency_ms": 24073}
+{"key": "S076", "expected": "exception", "predicted": "exception", "confidence": 0.95, "expected_review": false, "error": null, "latency_ms": 25238}
+{"key": "S079", "expected": "quotation", "predicted": "quotation", "confidence": 0.95, "expected_review": false, "error": null, "latency_ms": 24195}
+{"key": "S094", "expected": "information", "predicted": "quotation", "confidence": 0.95, "expected_review": false, "error": null, "latency_ms": 18146}

@@ -131,6 +131,15 @@ Choose `LLM_MODE`, `LLM_BASE_URL` and `LLM_MODEL` through local environment
 settings, then recreate the backend with `make up`. Run `make eval` before using
 a changed model; mock accuracy measures fixture lookup, not real model quality.
 Warm a real local model with `sh scripts/check_llm.sh --local --mode ollama`.
+In PowerShell, invoke Git Bash explicitly when `sh` is not on PATH:
+
+```powershell
+& 'C:\Program Files\Git\bin\sh.exe' scripts/check_llm.sh --local --mode ollama
+```
+
+The [dataset, classification and board verification report](docs/DATASET_AND_CLASSIFICATION_REPORT.md)
+contains per-task command output, the full real-model before/after comparison,
+and the remaining verification limits.
 
 See the [ten-minute runbook and offline fallback](docs/DEMO_RUNBOOK.md),
 [dashboard guide](dashboard/README.md), [API contracts](AGENTS.md), and

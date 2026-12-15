@@ -10,7 +10,7 @@ from pydantic import BaseModel, ValidationError
 from app.schemas import AIResult, Category, ClassificationResult
 from app.services.llm import LLMClient, get_client
 from app.services.llm.client import LLMValidationError
-from app.services.rules import apply_rules
+from app.services.rules import apply_rules, classification_review_reason
 
 PROMPTS = Path(__file__).resolve().parents[2] / "prompts"
 DEPARTMENT_NAMES = {
@@ -36,6 +36,15 @@ def run(
     started = perf_counter()
     client = client or get_client()
     hits = apply_rules(email, known_threads)
+    reason = classification_review_reason(email, hits) if task == "classify" else None
+    if reason:
+        return AIResult(
+            category=None,
+            rule_hits={**hits, "needs_review_reason": reason},
+            model=client.model,
+            latency_ms=round((perf_counter() - started) * 1000),
+            error=reason,
+        )
     context = {key: email.get(key) for key in ("message_id", "subject", "from_name")}
     context["body_text"] = str(email.get("body_text") or "")[:3000]
     signature = f"GSS {DEPARTMENT_NAMES[department]} Team"

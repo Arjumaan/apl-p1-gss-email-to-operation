@@ -81,6 +81,51 @@ def normalize_container_type(value: str | None, context: str = "") -> str | None
     return hits[0] if len(hits) == 1 else None
 
 
+def classification_review_reason(
+    email: Mapping[str, Any], hits: Mapping[str, Any]
+) -> str | None:
+    """Abstain on rate/tracking requests identifying neither a lane nor a shipment."""
+    if any(
+        hits.get(key)
+        for key in (
+            "existing_reference",
+            "thread_message_ids",
+            "ports",
+            "container_types",
+        )
+    ):
+        return None
+    text = (
+        str(email.get("subject") or "")
+        + "\n"
+        + str(email.get("body_text") or "")[:3000]
+    )
+    if re.search(
+        r"\b(?:booking|shipment|container|BL|AWB|PO)\s*(?:no\.?|number|#|:)\s*[A-Z0-9-]+|\b[A-Z]{4}\d{7}\b|\bfrom\s+\w+(?:\s+\w+){0,2}\s+to\s+\w+",
+        text,
+        re.IGNORECASE,
+    ):
+        return None
+    subject = str(email.get("subject") or "")
+    vague_rate = re.search(r"\b(?:quote|quotation|rates?)\b", subject, re.IGNORECASE)
+    vague_tracking = re.search(
+        r"\b(?:status|tracking)\b", subject, re.IGNORECASE
+    ) or re.search(
+        r"\bwhere\s+(?:is|are)\s+(?:my|our|the)\s+(?:cargo|shipment|container)\b",
+        text,
+        re.IGNORECASE,
+    )
+    # Specific billing/document issues and notices are not vague tracking requests.
+    specific = re.search(
+        r"\b(?:invoice|payment|credit\s+note|customs|clearance|BL|certificate|complaint|damaged|webinar|holiday|advisory|general\s+rate\s+increase|out\s+of\s+office|surcharge|GRI)\b",
+        text,
+        re.IGNORECASE,
+    )
+    if (vague_rate or vague_tracking) and not specific:
+        return "Insufficient shipment or lane context for rate/status request"
+    return None
+
+
 def thread_message_ids(in_reply_to: str = "", references: str = "") -> list[str]:
     return list(
         dict.fromkeys(re.findall(r"<[^<>\s]+>", in_reply_to + " " + references))

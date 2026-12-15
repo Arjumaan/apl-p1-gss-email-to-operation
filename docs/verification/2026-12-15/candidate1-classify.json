@@ -1,0 +1,77 @@
+[
+  {
+    "input": {
+      "subject": "BL delayed; please escalate",
+      "body_text": "We have asked repeatedly for the BL draft. Our buyer is upset and wants your manager to intervene."
+    },
+    "output": {
+      "category": "exception",
+      "urgency": "high",
+      "intent": "escalate_complaint",
+      "customer_name": null,
+      "existing_reference": null,
+      "summary": "BL delayed; please escalate",
+      "confidence": 0.95
+    }
+  },
+  {
+    "input": {
+      "subject": "Payment confirmation",
+      "body_text": "We have transferred payment for the invoice. Remittance advice attached; please acknowledge."
+    },
+    "output": {
+      "category": "finance",
+      "urgency": "normal",
+      "intent": "confirm_payment",
+      "customer_name": null,
+      "existing_reference": null,
+      "summary": "Payment confirmation",
+      "confidence": 0.95
+    }
+  },
+  {
+    "input": {
+      "subject": "Amend BL destination",
+      "body_text": "Please change the discharge port on the bill of lading draft."
+    },
+    "output": {
+      "category": "documentation",
+      "urgency": "normal",
+      "intent": "amend_bl",
+      "customer_name": null,
+      "existing_reference": null,
+      "summary": "Amend BL destination",
+      "confidence": 0.95
+    }
+  },
+  {
+    "input": {
+      "subject": "Extend quotation validity",
+      "body_text": "Please revalidate your quoted freight rates so we can accept the offer next week."
+    },
+    "output": {
+      "category": "quotation",
+      "urgency": "normal",
+      "intent": "extend_quote",
+      "customer_name": null,
+      "existing_reference": null,
+      "summary": "Extend quotation validity",
+      "confidence": 0.95
+    }
+  },
+  {
+    "input": {
+      "subject": "Correct export filing",
+      "body_text": "The shipping bill has the wrong declared value. Please amend the customs filing to agree with the commercial invoice."
+    },
+    "output": {
+      "category": "customs",
+      "urgency": "normal",
+      "intent": "correct_customs_filing",
+      "customer_name": null,
+      "existing_reference": null,
+      "summary": "Correct declared value in customs filing.",
+      "confidence": 0.95
+    }
+  }
+]
