@@ -19,17 +19,66 @@ def find_reference(text: str) -> str | None:
     return match.group().upper() if match else None
 
 
+# Ordered alternatives share one mapping for email rules and model output.
+_CONTAINER_PATTERNS = {
+    "lcl": (r"\bLCL\b", "LCL"),
+    "reefer40": (
+        r"\b(?:40\s*(?:['’]\s*|(?:ft|feet|foot)\s*)?(?:RH|reefer(?:\s+HC)?)|reefer(?:\s+container)?\s*[,:(-]?\s*40(?:\s*(?:ft|feet|foot))?)\b",
+        "40RH",
+    ),
+    "twenty": (r"\b20\s*['’]?\s*(?:GP|(?:ft|feet|foot)(?:\s+container)?)\b", "20GP"),
+    "high40": (
+        r"\b40\s*(?:['’]\s*|(?:ft|feet|foot)\s*)?(?:HC|HQ|high\s+cube)\b",
+        "40HC",
+    ),
+    "standard40": (
+        r"\b40\s*['’]?\s*(?:GP|standard|(?:ft|feet|foot)(?:\s+container)?)\b",
+        "40GP",
+    ),
+    "high45": (r"\b45\s*['’]?\s*(?:HC|HQ|high\s+cube)\b", "45HC"),
+    "reefer": (r"\breefer\b", "reefer"),
+}
+_CONTAINER_REGEX = re.compile(
+    "|".join(
+        f"(?P<{name}>{pattern})" for name, (pattern, _) in _CONTAINER_PATTERNS.items()
+    ),
+    re.IGNORECASE,
+)
+
+
 def container_types(text: str) -> list[str]:
-    return list(
-        dict.fromkeys(
-            re.sub(r"\s+", "", match.group()).upper()
-            if match.group().lower() != "reefer"
-            else "reefer"
-            for match in re.finditer(
-                r"\b(?:20\s*GP|40\s*GP|40\s*HC|45\s*HC|reefer)\b", text, re.IGNORECASE
-            )
+    hits = []
+    for match in _CONTAINER_REGEX.finditer(text):
+        if match.lastgroup is None:
+            continue
+        code = _CONTAINER_PATTERNS[match.lastgroup][1]
+        nearby = text[max(0, match.start() - 20) : match.end() + 20]
+        # Bare reefer + a nearby size is still one equipment type. Do not
+        # collapse alternatives such as "40 ft or reefer" into a single hit.
+        bare_reefer = code == "reefer" and re.search(
+            r"\b40(?!\s*(?:GP|HC|HQ|RH|standard|high|kg|tonnes?|MT|CBM)\b)(?:\s*(?:ft|feet|foot))?\b",
+            nearby,
+            re.IGNORECASE,
         )
-    )
+        sized_reefer = (
+            match.lastgroup == "standard40"
+            and re.search(r"ft|feet|foot", match.group(), re.IGNORECASE)
+            and re.search(r"\breefer\b", nearby, re.IGNORECASE)
+        )
+        if not re.search(r"\b(?:or|and)\b", nearby, re.IGNORECASE) and (
+            bare_reefer or sized_reefer
+        ):
+            code = "40RH"
+        hits.append(code)
+    return list(dict.fromkeys(hits))
+
+
+def normalize_container_type(value: str | None, context: str = "") -> str | None:
+    """Return a single canonical code; do not choose among alternatives."""
+    hits = container_types(value or "")
+    if hits == ["reefer"] and "40RH" in container_types(context):
+        return "40RH"
+    return hits[0] if len(hits) == 1 else None
 
 
 def thread_message_ids(in_reply_to: str = "", references: str = "") -> list[str]:
