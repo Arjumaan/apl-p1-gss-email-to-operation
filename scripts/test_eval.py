@@ -5,11 +5,11 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from scripts import eval as evaluator
+
 from app.config import Settings, settings
 from app.schemas import Category, QuotationFields
 from app.services.llm import MockClient
-
-from scripts import eval as evaluator
 
 
 def sample(identifier: int = 1) -> dict[str, Any]:
@@ -172,3 +172,41 @@ def test_invalid_limit(limit: str) -> None:
     with pytest.raises(SystemExit) as error:
         evaluator.main(["--limit", limit])
     assert error.value.code == 2
+
+
+def test_review_metrics_and_thread_reporting(tmp_path: Path) -> None:
+    parent = {**sample(1), "key": "parent", "message_id": "<parent@test>"}
+    reply = {**sample(2), "key": "reply", "in_reply_to": "<parent@test>"}
+    reply["labels"]["expected_needs_review"] = True
+    reply["labels"]["thread_group"] = "parent"
+    path = tmp_path / "corpus.json"
+    path.write_text(json.dumps([parent, reply]))
+    first, second = evaluator.load_samples(path)
+    assert second.labels.expected_needs_review
+    predictions = [
+        evaluator.Prediction(first, None, None, True, 1, None),
+        evaluator.Prediction(second, None, None, True, 1, None),
+    ]
+    text, accuracy = evaluator.report(predictions, "mock", "test-model")
+    assert accuracy == 0
+    assert "Precision 50.00%" in text
+    assert "Recall 100.00%" in text
+    assert "false positives 1; false negatives 0; true negatives 0" in text
+    assert "parent Message-ID found in evaluated subset 1/1" in text
+    assert "thread_group 1/1" in text
+    assert "Harness check only" in text
+    assert "requires the database integration tests" in text
+    limited, _ = evaluator.report(predictions[1:], "ollama", "test-model")
+    assert "parent Message-ID found in evaluated subset 0/1" in limited
+
+
+def test_nested_review_labels_survive_loading(tmp_path: Path) -> None:
+    row = sample()
+    row["labels"] = {
+        "classification": row["labels"],
+        "fields": row["labels"]["fields"],
+        "expected_needs_review": True,
+    }
+    path = tmp_path / "corpus.json"
+    path.write_text(json.dumps([row]))
+    assert evaluator.load_samples(path)[0].labels.expected_needs_review

@@ -15,7 +15,7 @@ from typing import Any
 from pydantic import AliasChoices, BaseModel, Field, ValidationError
 
 from app.config import settings
-from app.schemas import Category, QuotationFields, Urgency
+from app.schemas import Category, ClassificationResult, QuotationFields, Urgency
 from app.services.classify import classify
 from app.services.extract import extract
 from app.services.llm import LLMClient, MockClient, get_client
@@ -30,9 +30,13 @@ class Labels(BaseModel):
     urgency: Urgency
     existing_reference: str | None = None
     fields: QuotationFields = Field(default_factory=QuotationFields)
+    expected_needs_review: bool = False
+    thread_group: str | None = None
 
 
 class Sample(BaseModel):
+    key: str | None = None
+    message_id: str | None = None
     id: str | int = Field(validation_alias=AliasChoices("id", "message_id"))
     mailbox: str = ""
     from_addr: str = Field(
@@ -45,7 +49,7 @@ class Sample(BaseModel):
 
     def email(self) -> dict[str, Any]:
         return {
-            "message_id": str(self.id),
+            "message_id": self.message_id or str(self.id),
             "subject": self.subject,
             "body_text": self.body,
             "in_reply_to": self.in_reply_to,
@@ -62,6 +66,7 @@ class Prediction:
     needs_review: bool
     latency_ms: float
     error: str | None
+    confidence: float | None = None
 
 
 def load_samples(path: Path) -> list[Sample]:
@@ -76,6 +81,9 @@ def load_samples(path: Path) -> list[Sample]:
         labels = row["labels"]
         normalized = dict(labels.get("classification", labels))
         normalized["fields"] = labels.get("fields", labels.get("quotation", {}))
+        for name in ("expected_needs_review", "thread_group"):
+            normalized[name] = labels.get(name, row.get(name))
+        normalized["expected_needs_review"] = bool(normalized["expected_needs_review"])
         samples.append(Sample.model_validate({**row, "labels": normalized}))
     if len({str(sample.id) for sample in samples}) != len(samples):
         raise ValueError("Dataset IDs must be unique")
@@ -106,6 +114,11 @@ def evaluate(samples: list[Sample], client: LLMClient) -> list[Prediction]:
                 needs_review=needs_review,
                 latency_ms=(perf_counter() - started) * 1000,
                 error=error,
+                confidence=(
+                    classified.result.confidence
+                    if isinstance(classified.result, ClassificationResult)
+                    else None
+                ),
             )
         )
     return predictions
@@ -145,9 +158,46 @@ def report(predictions: list[Prediction], mode: str, model: str) -> tuple[str, f
     ]
     if mode == "mock":
         lines += [
-            "Mock mode uses ground-truth fixture lookup to verify the harness.",
+            "**Harness check only:** mock mode uses ground-truth fixture lookup; these are not model-quality results.",
             "",
         ]
+    expected_review = sum(
+        item.sample.labels.expected_needs_review for item in predictions
+    )
+    review_tp = sum(
+        item.needs_review and item.sample.labels.expected_needs_review
+        for item in predictions
+    )
+    lines += [
+        "## Needs Review decision",
+        "",
+        f"- Expected review cases caught {review_tp}/{expected_review}",
+        f"- Precision {percent(review_tp, review)}",
+        f"- Recall {percent(review_tp, expected_review)}",
+        f"- True positives {review_tp}; false positives {review - review_tp}; false negatives {expected_review - review_tp}; true negatives {total - review - expected_review + review_tp}",
+        "",
+    ]
+    replies = [item for item in predictions if item.sample.in_reply_to]
+    identities = {
+        str(item.sample.email()["message_id"]): item.sample for item in predictions
+    }
+    resolved = sum(item.sample.in_reply_to in identities for item in replies)
+    matching_groups = sum(
+        item.sample.in_reply_to in identities
+        and item.sample.labels.thread_group is not None
+        and identities[item.sample.in_reply_to].key == item.sample.labels.thread_group
+        for item in replies
+    )
+    lines += [
+        "## Thread replies (database-free)",
+        "",
+        f"- Replies {len(replies)}; parent Message-ID found in evaluated subset {resolved}/{len(replies)}",
+        f"- Parent key matches labelled thread_group {matching_groups}/{len(replies)}",
+        f"- Reply category accuracy {percent(sum(item.category == item.sample.labels.category for item in replies), len(replies))}",
+        f"- Reply Needs Review {sum(item.needs_review for item in replies)}/{len(replies)}",
+        "- This checks headers and classification only. Actual job/reference reuse requires the database integration tests; it is not inferred from category accuracy.",
+        "",
+    ]
     lines += [
         "## Per-category precision and recall",
         "",
@@ -212,6 +262,26 @@ def report(predictions: list[Prediction], mode: str, model: str) -> tuple[str, f
         lines.append(
             f"| {field} | {matched} | {len(relevant)} | {percent(matched, len(relevant))} |"
         )
+    wrong = sorted(
+        [item for item in predictions if item.category != item.sample.labels.category],
+        key=lambda item: (
+            -(item.confidence or 0),
+            item.sample.key or str(item.sample.id),
+        ),
+    )
+    lines += [
+        "",
+        "## Highest-confidence category errors (up to ten)",
+        "",
+        "| Key | Expected | Predicted | Model confidence |",
+        "| --- | --- | --- | ---: |",
+    ]
+    for item in wrong[:10]:
+        lines.append(
+            f"| {item.sample.key or item.sample.id} | {item.sample.labels.category.value} | {item.category.value if item.category else 'needs_review'} | {item.confidence if item.confidence is not None else 'N/A'} |"
+        )
+    if not wrong:
+        lines += ["", "None."]
     errors = Counter(item.error for item in predictions if item.error)
     lines += [
         "",

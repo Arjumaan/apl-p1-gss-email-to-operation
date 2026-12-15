@@ -1,3 +1,4 @@
+import json
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
@@ -15,8 +16,30 @@ from app.models import AuditLog, Classification, Draft, Email, Followup, Task
 from app.routers.pipeline import llm_client
 from app.services import pipeline
 from app.services.llm import MockClient
+from app.services.rules import DATA_PATH
 from app.tests.test_ai import FakeClient
 from app.tests.test_database import run_seed
+
+CORPUS = json.loads((DATA_PATH / "sample_emails.json").read_text())
+BY_MESSAGE_ID = {row["message_id"]: row for row in CORPUS}
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [row for row in CORPUS if row.get("in_reply_to")],
+    ids=lambda row: row["key"],
+)
+def test_corpus_reply_reuses_parent_job_and_reference(
+    api: TestClient, reply: dict[str, Any]
+) -> None:
+    parent = BY_MESSAGE_ID[reply["in_reply_to"]]
+    results = []
+    for sample in (parent, reply):
+        response = api.post("/pipeline/ingest", json=sample)
+        assert response.status_code == 200, response.text
+        results.append(post(api, "process-all", response.json()["email_id"]))
+    assert results[0]["job_id"] == results[1]["job_id"]
+    assert results[0]["reference_no"] == results[1]["reference_no"]
 
 
 @pytest.fixture

@@ -5,11 +5,26 @@
 - Emails evaluated 100
 - Category accuracy 96.00% (96/100)
 - Needs Review 4.00% (4/100)
-- Average latency 11.81 ms
-- P95 latency 22.72 ms
+- Average latency 10.30 ms
+- P95 latency 17.04 ms
 - Accuracy gate PASS (minimum 85%)
 
-Mock mode uses ground-truth fixture lookup to verify the harness.
+**Harness check only:** mock mode uses ground-truth fixture lookup; these are not model-quality results.
+
+## Needs Review decision
+
+- Expected review cases caught 4/4
+- Precision 100.00%
+- Recall 100.00%
+- True positives 4; false positives 0; false negatives 0; true negatives 96
+
+## Thread replies (database-free)
+
+- Replies 8; parent Message-ID found in evaluated subset 8/8
+- Parent key matches labelled thread_group 8/8
+- Reply category accuracy 100.00%
+- Reply Needs Review 0/8
+- This checks headers and classification only. Actual job/reference reuse requires the database integration tests; it is not inferred from category accuracy.
 
 ## Per-category precision and recall
 
@@ -46,6 +61,15 @@ Rows are true categories. Columns are predicted categories. Classification abste
 | container_type | 28 | 30 | 93.33% |
 | quantity | 28 | 30 | 93.33% |
 | cargo | 28 | 30 | 93.33% |
+
+## Highest-confidence category errors (up to ten)
+
+| Key | Expected | Predicted | Model confidence |
+| --- | --- | --- | ---: |
+| S025 | quotation | needs_review | 0.35 |
+| S040 | quotation | needs_review | 0.35 |
+| S046 | operations | needs_review | 0.35 |
+| S066 | operations | needs_review | 0.35 |
 
 ## Evaluation definitions
 
