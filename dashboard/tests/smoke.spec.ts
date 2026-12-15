@@ -6,6 +6,7 @@ import {
 } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 import type { components } from "../src/api/schema";
+import { formatDate } from "../src/dates";
 type Detail = components["schemas"]["EmailDetail"];
 type Draft = components["schemas"]["DraftView"];
 const backend = process.env.SMOKE_API_URL || "http://localhost:8000";
@@ -77,6 +78,12 @@ test("live login, task action, email drawer, edit, approve and SMTP delivery", a
     .getByTestId("task-card")
     .filter({ hasText: fixture.email.reference_no! });
   await expect(card).toBeVisible();
+  await expect(card.getByText("quotation", { exact: true })).toBeVisible();
+  await expect(card.getByText(/AI confidence \d+%/)).toBeVisible();
+  await expect(page.getByText("Overdue", { exact: true })).toBeVisible();
+  await expect(page.getByText("Refresh interval", { exact: true })).toHaveCount(
+    0,
+  );
   await card.getByRole("button", { name: "Start", exact: true }).click();
   await expect(
     card.getByRole("button", { name: "Start", exact: true }),
@@ -247,4 +254,19 @@ test("branch display works without a login and shows all three groups", async ({
     page.getByRole("button", { name: "Sign out", exact: true }),
   ).toHaveCount(0);
   await page.screenshot({ path: "artifacts/branch-screen.png" });
+  const reference = page.locator(".branch-reference").first();
+  if (await reference.count()) {
+    expect(
+      await reference.evaluate((element) =>
+        parseFloat(getComputedStyle(element).fontSize),
+      ),
+    ).toBeGreaterThanOrEqual(28);
+  }
+});
+
+test("absolute timestamps use Kolkata even across UTC date boundaries", () => {
+  expect(formatDate("2026-12-14T02:40:00Z")).toBe("14 Dec 2026, 8:10 AM");
+  expect(formatDate("2026-12-14T20:40:00Z")).toBe("15 Dec 2026, 2:10 AM");
+  expect(formatDate(null)).toBe("—");
+  expect(formatDate("invalid")).toBe("—");
 });

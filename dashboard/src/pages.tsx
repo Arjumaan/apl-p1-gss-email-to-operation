@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Clock3 } from "lucide-react";
-import { departments, type Task } from "./api/contracts";
+import { departments, type Task, type EmailSummary } from "./api/contracts";
+import { formatDate } from "./dates";
 import {
   useTasks,
   useReview,
@@ -8,6 +9,7 @@ import {
   useTaskUpdate,
   useSettings,
   useClock,
+  useBoardEmails,
 } from "./api/hooks";
 import { Heading, Priority, Stat, State } from "./components";
 import { EmailDrawer, CategoryPicker } from "./EmailDrawer";
@@ -44,7 +46,15 @@ export function dueLabel(date: string | null | undefined, now: number) {
       ? "Due in " + minutes + "m"
       : "Due in " + Math.ceil(minutes / 60) + "h";
 }
-function TaskCard({ task, open }: { task: Task; open: (id: number) => void }) {
+function TaskCard({
+  task,
+  email,
+  open,
+}: {
+  task: Task;
+  email?: EmailSummary;
+  open: (id: number) => void;
+}) {
   const update = useTaskUpdate(task.id);
   const now = useClock();
   const overdue =
@@ -65,6 +75,17 @@ function TaskCard({ task, open }: { task: Task; open: (id: number) => void }) {
         <h3>{task.title || "Untitled task"}</h3>
       </button>
       <p>{task.customer_name || "Customer not recorded"}</p>
+      <p className="task-understanding">
+        <span className="capitalize">
+          {email?.category ||
+            (task.email_id ? "Category unavailable" : "Quotation follow-up")}
+        </span>
+        <span>
+          {email?.confidence == null
+            ? "AI confidence unavailable"
+            : `AI confidence ${Math.round(email.confidence * 100)}%`}
+        </span>
+      </p>
       <footer>
         <span className="tag">{task.department}</span>
         <span className={overdue ? "badge overdue-badge" : "muted"}>
@@ -72,9 +93,7 @@ function TaskCard({ task, open }: { task: Task; open: (id: number) => void }) {
           {task.status === "done" ? "Completed" : dueLabel(task.due_at, now)}
         </span>
       </footer>
-      {task.due_at && (
-        <p className="due-exact">{new Date(task.due_at).toLocaleString()}</p>
-      )}
+      {task.due_at && <p className="due-exact">{formatDate(task.due_at)}</p>}
       {task.escalated && (
         <p className="escalation">Escalated · needs attention</p>
       )}
@@ -110,6 +129,9 @@ export function Boards() {
   const [department, setDepartment] = useState("");
   const [selected, select] = useState<number | null>(null);
   const query = useTasks(department);
+  const emails = useBoardEmails();
+  const now = useClock();
+  const byId = new Map(emails.data?.map((email) => [email.id, email]));
   const tasks = query.data || [];
   return (
     <>
@@ -135,8 +157,33 @@ export function Boards() {
           label="Completed"
           value={tasks.filter((t) => t.status === "done").length}
         />
-        <Stat label="Refresh interval" value="3 sec" />
+        <Stat
+          label="Overdue"
+          value={
+            tasks.filter(
+              (task) =>
+                task.status !== "done" &&
+                task.due_at &&
+                new Date(task.due_at).getTime() < now,
+            ).length
+          }
+        />
+        <Stat
+          label="Needs Review"
+          value={
+            emails.data
+              ? emails.data.filter((email) => email.status === "needs_review")
+                  .length
+              : "—"
+          }
+          hint="All inboxes"
+        />
       </div>
+      {emails.error && (
+        <p role="alert" className="form-error">
+          Email metadata unavailable: {emails.error.message}
+        </p>
+      )}
       <State
         loading={query.isPending}
         error={query.error}
@@ -163,7 +210,12 @@ export function Boards() {
               {tasks
                 .filter((t) => t.status === status)
                 .map((task) => (
-                  <TaskCard key={task.id} task={task} open={select} />
+                  <TaskCard
+                    key={task.id}
+                    task={task}
+                    email={task.email_id ? byId.get(task.email_id) : undefined}
+                    open={select}
+                  />
                 ))}
               {!tasks.some((t) => t.status === status) && (
                 <p className="column-empty">No work in this column</p>

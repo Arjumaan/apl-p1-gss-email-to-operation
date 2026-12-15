@@ -6,6 +6,7 @@ import { api, unwrap } from "./api/client";
 import { useBranch, useOnline } from "./api/hooks";
 import { DepartmentSelect, dueLabel } from "./pages";
 import { Priority, State } from "./components";
+import { formatDate } from "./dates";
 export function BranchScreen() {
   const [params] = useSearchParams();
   const token = params.get("token") || "";
@@ -61,9 +62,7 @@ export function BranchScreen() {
                     onFocus={(e) => e.currentTarget.select()}
                   />
                 </label>
-                <p>
-                  Expires {new Date(issue.data!.expires_at).toLocaleString()}
-                </p>
+                <p>Expires {formatDate(issue.data!.expires_at)}</p>
                 <a className="button" href={url}>
                   Open display
                 </a>
@@ -87,7 +86,10 @@ export function BranchScreen() {
         <div>
           <p className="eyebrow">GSS OPERATIONS · LIVE</p>
           <h1>{data?.department || "All departments"}</h1>
-          <p>Updates every 3 seconds · Completed today uses UTC</p>
+          <p>
+            Updates every 3 seconds · Times in Kolkata · Completed today uses
+            UTC
+          </p>
         </div>
         <button
           className="button secondary"
@@ -154,7 +156,7 @@ export function BranchScreen() {
                         {group.key === "completed_today"
                           ? "Completed " +
                             (task.completed_at
-                              ? new Date(task.completed_at).toLocaleTimeString()
+                              ? formatDate(task.completed_at)
                               : "")
                           : dueLabel(
                               task.due_at,
@@ -173,8 +175,7 @@ export function BranchScreen() {
         )}
       </State>
       <footer>
-        Last updated {data ? new Date(data.as_of).toLocaleTimeString() : "—"} ·
-        Read-only display
+        Last updated {data ? formatDate(data.as_of) : "—"} · Read-only display
       </footer>
     </div>
   );

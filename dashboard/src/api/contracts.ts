@@ -21,3 +21,4 @@ export type Category = components["schemas"]["Category"];
 export type Task = components["schemas"]["TaskView"];
 export type Draft = components["schemas"]["DraftView"];
 export type EmailDetail = components["schemas"]["EmailDetail"];
+export type EmailSummary = components["schemas"]["EmailView"];

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { categories, type Category } from "./api/contracts";
 import { useEmail, useCorrection } from "./api/hooks";
 import { Modal, Priority, State } from "./components";
+import { formatDate } from "./dates";
 export function CategoryPicker({
   id,
   current,
@@ -93,7 +94,7 @@ export function EmailDrawer({ id, close }: { id: number; close: () => void }) {
               <p>
                 <strong>Received:</strong>{" "}
                 {email.received_at
-                  ? new Date(email.received_at).toLocaleString()
+                  ? formatDate(email.received_at)
                   : "Not recorded"}
               </p>
               <p className="email-body">

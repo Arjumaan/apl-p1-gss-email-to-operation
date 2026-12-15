@@ -1,4 +1,21 @@
 /* Live workflow screens */
+.task-card .reference {
+  font-size: 18px;
+  color: #354d39;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.task-card .task-understanding {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #405840;
+  font-size: 13px;
+}
+.branch-reference {
+  overflow-wrap: anywhere;
+}
 .card-open {
   display: block;
   border: 0;
@@ -34,9 +51,9 @@
   font-weight: 650;
 }
 .task-card .due-exact {
-  font-size: 10px;
+  font-size: 13px;
   margin-top: 12px;
-  color: #768373;
+  color: #53634f;
   line-height: 1.7;
 }
 .button.danger {
@@ -318,13 +335,13 @@ th {
   border-top: 5px solid #b8e391;
 }
 .branch-reference {
-  font-size: 14px;
+  font-size: 28px;
   line-height: 1.8;
   letter-spacing: 0.3px;
   color: #d2e6c7;
 }
 .branch-group h3 {
-  font-size: 23px;
+  font-size: 30px;
   line-height: 1.55;
   margin: 15px 0 25px;
 }
@@ -334,10 +351,10 @@ th {
   gap: 15px;
   flex-wrap: wrap;
   align-items: center;
-  font-size: 16px;
+  font-size: 23px;
 }
 .branch-group .badge {
-  font-size: 14px;
+  font-size: 20px;
   font-weight: 600;
 }
 .branch-group .priority-high {

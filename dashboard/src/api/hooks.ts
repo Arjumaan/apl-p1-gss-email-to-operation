@@ -62,6 +62,13 @@ export const useReview = () =>
       ),
     refetchInterval: POLL_INTERVAL,
   });
+export const useBoardEmails = () =>
+  useQuery({
+    queryKey: ["emails", "board"],
+    queryFn: async () =>
+      unwrap(await api.GET("/emails", { params: { query: { limit: 1000 } } })),
+    refetchInterval: POLL_INTERVAL,
+  });
 export const useEmail = (id: number | null) =>
   useQuery({
     queryKey: ["email", id],
