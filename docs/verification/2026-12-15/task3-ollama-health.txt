@@ -1,0 +1,1 @@
+{"attempts": 1, "endpoint": "http://127.0.0.1:11434/api/chat", "http_status": 200, "json_valid": true, "latency_ms": 8350, "mode": "ollama", "model": "qwen2.5:3b-instruct", "schema_valid": true}

@@ -1,0 +1,148 @@
+{
+  "evaluated": 100,
+  "category_correct": 80,
+  "expected_review_caught": 0,
+  "expected_review_count": 4,
+  "review_cases": [
+    {
+      "key": "S025",
+      "expected": "quotation",
+      "predicted": "quotation",
+      "needs_review": false,
+      "confidence": 0.95
+    },
+    {
+      "key": "S040",
+      "expected": "quotation",
+      "predicted": "quotation",
+      "needs_review": false,
+      "confidence": 0.95
+    },
+    {
+      "key": "S046",
+      "expected": "operations",
+      "predicted": "operations",
+      "needs_review": false,
+      "confidence": 0.95
+    },
+    {
+      "key": "S066",
+      "expected": "operations",
+      "predicted": "operations",
+      "needs_review": false,
+      "confidence": 0.95
+    }
+  ],
+  "worst_misclassifications": [
+    {
+      "key": "S027",
+      "message_id": "<sample-027@abcexports.example>",
+      "predicted": "information",
+      "confidence": 0.98,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 17024,
+      "error": null,
+      "expected": "finance"
+    },
+    {
+      "key": "S003",
+      "message_id": "<sample-003@seacoastseafoods.example>",
+      "predicted": "customs",
+      "confidence": 0.95,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 18101,
+      "error": null,
+      "expected": "finance"
+    },
+    {
+      "key": "S004",
+      "message_id": "<sample-004@abcexports.example>",
+      "predicted": "operations",
+      "confidence": 0.95,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 16680,
+      "error": null,
+      "expected": "exception"
+    },
+    {
+      "key": "S008",
+      "message_id": "<sample-008@bharatagro.example>",
+      "predicted": "customs",
+      "confidence": 0.95,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 26185,
+      "error": null,
+      "expected": "documentation"
+    },
+    {
+      "key": "S014",
+      "message_id": "<sample-014@atlas-eng.example>",
+      "predicted": "customs",
+      "confidence": 0.95,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 16784,
+      "error": null,
+      "expected": "documentation"
+    },
+    {
+      "key": "S017",
+      "message_id": "<sample-017@northwind-imports.example>",
+      "predicted": "information",
+      "confidence": 0.95,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 12896,
+      "error": null,
+      "expected": "finance"
+    },
+    {
+      "key": "S026",
+      "message_id": "<sample-026@orionpharma.example>",
+      "predicted": "operations",
+      "confidence": 0.95,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 17771,
+      "error": null,
+      "expected": "exception"
+    },
+    {
+      "key": "S029",
+      "message_id": "<sample-029@blueorchidtea.example>",
+      "predicted": "customs",
+      "confidence": 0.95,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 14200,
+      "error": null,
+      "expected": "documentation"
+    },
+    {
+      "key": "S034",
+      "message_id": "<sample-034@kaveriauto.example>",
+      "predicted": "customs",
+      "confidence": 0.95,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 14925,
+      "error": null,
+      "expected": "exception"
+    },
+    {
+      "key": "S036",
+      "message_id": "<sample-036@srivel-textiles.example>",
+      "predicted": "information",
+      "confidence": 0.95,
+      "model_category": null,
+      "model_confidence": null,
+      "latency_ms": 17323,
+      "error": null,
+      "expected": "finance"
+    }
+  ]
+}

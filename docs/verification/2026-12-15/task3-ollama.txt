@@ -1,0 +1,165 @@
+docker compose --env-file infra/.env -f infra/docker-compose.yml run --rm --no-deps -T -v "D:/APL P1 - GSS:/workspace" -v "D:/APL P1 - GSS/backend/app:/app/app:ro" -w /workspace -e PYTHONPATH=/workspace/docs/verification/2026-12-15:/app -e EVAL_TRACE_NAME=baseline -e LLM_MODE=ollama backend python scripts/eval.py 
+ Container gss-backend-run-9a303173434d Creating 
+ Container gss-backend-run-9a303173434d Created 
+EVAL_PROGRESS {"key": "S001", "message_id": "<sample-001@lakeshoreretail.example>", "predicted": "information", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 27130, "error": null}
+EVAL_PROGRESS {"key": "S002", "message_id": "<sample-002@orionpharma.example>", "predicted": "information", "confidence": 0.98, "model_category": null, "model_confidence": null, "latency_ms": 11789, "error": null}
+EVAL_PROGRESS {"key": "S003", "message_id": "<sample-003@seacoastseafoods.example>", "predicted": "customs", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 18101, "error": null}
+EVAL_PROGRESS {"key": "S004", "message_id": "<sample-004@abcexports.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 16680, "error": null}
+EVAL_PROGRESS {"key": "S005", "message_id": "<sample-005@pacificrim-sourcing.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 16505, "error": null}
+EVAL_PROGRESS {"key": "S006", "message_id": "<sample-006@pacificrim-sourcing.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 22964, "error": null}
+EVAL_PROGRESS {"key": "S007", "message_id": "<sample-007@maduraispice.example>", "predicted": "documentation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 21637, "error": null}
+EVAL_PROGRESS {"key": "S008", "message_id": "<sample-008@bharatagro.example>", "predicted": "customs", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 26185, "error": null}
+EVAL_PROGRESS {"key": "S009", "message_id": "<sample-009@alnoortrading.example>", "predicted": "documentation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 24936, "error": null}
+EVAL_PROGRESS {"key": "S010", "message_id": "<sample-010@bharatagro.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 32280, "error": null}
+EVAL_PROGRESS {"key": "S011", "message_id": "<sample-011@pacificrim-sourcing.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 20514, "error": null}
+EVAL_PROGRESS {"key": "S012", "message_id": "<sample-012@atlas-eng.example>", "predicted": "documentation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 19724, "error": null}
+EVAL_PROGRESS {"key": "S013", "message_id": "<sample-013@tirupurknits.example>", "predicted": "documentation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 18644, "error": null}
+EVAL_PROGRESS {"key": "S014", "message_id": "<sample-014@atlas-eng.example>", "predicted": "customs", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 16784, "error": null}
+EVAL_PROGRESS {"key": "S015", "message_id": "<sample-015@atlas-eng.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 18013, "error": null}
+EVAL_PROGRESS {"key": "S016", "message_id": "<sample-016@seacoastseafoods.example>", "predicted": "customs", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 21805, "error": null}
+EVAL_PROGRESS {"key": "S017", "message_id": "<sample-017@northwind-imports.example>", "predicted": "information", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 12896, "error": null}
+EVAL_PROGRESS {"key": "S018", "message_id": "<sample-018@atlas-eng.example>", "predicted": "documentation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 20199, "error": null}
+EVAL_PROGRESS {"key": "S019", "message_id": "<sample-019@nilagranites.example>", "predicted": "documentation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 18713, "error": null}
+EVAL_PROGRESS {"key": "S020", "message_id": "<sample-020@bharatagro.example>", "predicted": "finance", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 15668, "error": null}
+EVAL_PROGRESS {"key": "S021", "message_id": "<sample-021@seacoastseafoods.example>", "predicted": "information", "confidence": 0.99, "model_category": null, "model_confidence": null, "latency_ms": 13957, "error": null}
+EVAL_PROGRESS {"key": "S022", "message_id": "<sample-022@kaveriauto.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 17842, "error": null}
+EVAL_PROGRESS {"key": "S023", "message_id": "<sample-023@greenleafcoir.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 15760, "error": null}
+EVAL_PROGRESS {"key": "S024", "message_id": "<sample-024@lakeshoreretail.example>", "predicted": "finance", "confidence": 0.98, "model_category": null, "model_confidence": null, "latency_ms": 14961, "error": null}
+EVAL_PROGRESS {"key": "S025", "message_id": "<sample-025@atlas-eng.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 12033, "error": null}
+EVAL_PROGRESS {"key": "S026", "message_id": "<sample-026@orionpharma.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 17771, "error": null}
+EVAL_PROGRESS {"key": "S027", "message_id": "<sample-027@abcexports.example>", "predicted": "information", "confidence": 0.98, "model_category": null, "model_confidence": null, "latency_ms": 17024, "error": null}
+EVAL_PROGRESS {"key": "S028", "message_id": "<sample-028@bharatagro.example>", "predicted": "finance", "confidence": 0.98, "model_category": null, "model_confidence": null, "latency_ms": 17145, "error": null}
+EVAL_PROGRESS {"key": "S029", "message_id": "<sample-029@blueorchidtea.example>", "predicted": "customs", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 14200, "error": null}
+EVAL_PROGRESS {"key": "S030", "message_id": "<sample-030@coromandelleather.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 15887, "error": null}
+EVAL_PROGRESS {"key": "S031", "message_id": "<sample-031@sunrisecrafts.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 16623, "error": null}
+EVAL_PROGRESS {"key": "S032", "message_id": "<sample-032@lakeshoreretail.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 18465, "error": null}
+EVAL_PROGRESS {"key": "S033", "message_id": "<sample-033@srivel-textiles.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 17922, "error": null}
+EVAL_PROGRESS {"key": "S034", "message_id": "<sample-034@kaveriauto.example>", "predicted": "customs", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 14925, "error": null}
+EVAL_PROGRESS {"key": "S035", "message_id": "<sample-035@seacoastseafoods.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 15368, "error": null}
+EVAL_PROGRESS {"key": "S036", "message_id": "<sample-036@srivel-textiles.example>", "predicted": "information", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 17323, "error": null}
+EVAL_PROGRESS {"key": "S037", "message_id": "<sample-037@sunrisecrafts.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 18490, "error": null}
+EVAL_PROGRESS {"key": "S038", "message_id": "<sample-038@bharatagro.example>", "predicted": "operations", "confidence": 0.98, "model_category": null, "model_confidence": null, "latency_ms": 19292, "error": null}
+EVAL_PROGRESS {"key": "S039", "message_id": "<sample-039@blueorchidtea.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 13187, "error": null}
+EVAL_PROGRESS {"key": "S040", "message_id": "<sample-040@northwind-imports.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 13767, "error": null}
+EVAL_PROGRESS {"key": "S041", "message_id": "<sample-041@maduraispice.example>", "predicted": "documentation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 16607, "error": null}
+EVAL_PROGRESS {"key": "S042", "message_id": "<sample-042@orionpharma.example>", "predicted": "quotation", "confidence": 0.97, "model_category": null, "model_confidence": null, "latency_ms": 20368, "error": null}
+EVAL_PROGRESS {"key": "S043", "message_id": "<sample-043@alnoortrading.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 15839, "error": null}
+EVAL_PROGRESS {"key": "S044", "message_id": "<sample-044@orionpharma.example>", "predicted": "customs", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 17827, "error": null}
+EVAL_PROGRESS {"key": "S045", "message_id": "<sample-045@northwind-imports.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 17792, "error": null}
+EVAL_PROGRESS {"key": "S046", "message_id": "<sample-046@alnoortrading.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 11434, "error": null}
+EVAL_PROGRESS {"key": "S047", "message_id": "<sample-047@maduraispice.example>", "predicted": "documentation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 17852, "error": null}
+EVAL_PROGRESS {"key": "S048", "message_id": "<sample-048@coromandelleather.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 17735, "error": null}
+EVAL_PROGRESS {"key": "S049", "message_id": "<sample-049@srivel-textiles.example>", "predicted": "customs", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 18180, "error": null}
+EVAL_PROGRESS {"key": "S050", "message_id": "<sample-050@nilagranites.example>", "predicted": "customs", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 17986, "error": null}
+EVAL_PROGRESS {"key": "S051", "message_id": "<sample-051@coromandelleather.example>", "predicted": "finance", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 13135, "error": null}
+EVAL_PROGRESS {"key": "S052", "message_id": "<sample-052@kaveriauto.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 16739, "error": null}
+EVAL_PROGRESS {"key": "S053", "message_id": "<sample-053@atlas-eng.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 16809, "error": null}
+EVAL_PROGRESS {"key": "S054", "message_id": "<sample-054@orionpharma.example>", "predicted": "quotation", "confidence": 0.98, "model_category": null, "model_confidence": null, "latency_ms": 15937, "error": null}
+EVAL_PROGRESS {"key": "S055", "message_id": "<sample-055@kaveriauto.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 11674, "error": null}
+EVAL_PROGRESS {"key": "S056", "message_id": "<sample-056@srivel-textiles.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 19165, "error": null}
+EVAL_PROGRESS {"key": "S057", "message_id": "<sample-057@lakeshoreretail.example>", "predicted": "customs", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 16094, "error": null}
+EVAL_PROGRESS {"key": "S058", "message_id": "<sample-058@northwind-imports.example>", "predicted": "customs", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 18322, "error": null}
+EVAL_PROGRESS {"key": "S059", "message_id": "<sample-059@srivel-textiles.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 15707, "error": null}
+EVAL_PROGRESS {"key": "S060", "message_id": "<sample-060@nilagranites.example>", "predicted": "documentation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 17540, "error": null}
+EVAL_PROGRESS {"key": "S061", "message_id": "<sample-061@orionpharma.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 15145, "error": null}
+EVAL_PROGRESS {"key": "S062", "message_id": "<sample-062@alnoortrading.example>", "predicted": "quotation", "confidence": 0.97, "model_category": null, "model_confidence": null, "latency_ms": 16182, "error": null}
+EVAL_PROGRESS {"key": "S063", "message_id": "<sample-063@kaveriauto.example>", "predicted": "operations", "confidence": 0.98, "model_category": null, "model_confidence": null, "latency_ms": 17326, "error": null}
+EVAL_PROGRESS {"key": "S064", "message_id": "<sample-064@alnoortrading.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 16114, "error": null}
+EVAL_PROGRESS {"key": "S065", "message_id": "<sample-065@maduraispice.example>", "predicted": "documentation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 17586, "error": null}
+EVAL_PROGRESS {"key": "S066", "message_id": "<sample-066@seacoastseafoods.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 11143, "error": null}
+EVAL_PROGRESS {"key": "S067", "message_id": "<sample-067@kaveriauto.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 16793, "error": null}
+EVAL_PROGRESS {"key": "S068", "message_id": "<sample-068@srivel-textiles.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 15925, "error": null}
+EVAL_PROGRESS {"key": "S069", "message_id": "<sample-069@abcexports.example>", "predicted": "documentation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 15389, "error": null}
+EVAL_PROGRESS {"key": "S070", "message_id": "<sample-070@srivel-textiles.example>", "predicted": "customs", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 12036, "error": null}
+EVAL_PROGRESS {"key": "S071", "message_id": "<sample-071@orionpharma.example>", "predicted": "operations", "confidence": 0.97, "model_category": null, "model_confidence": null, "latency_ms": 17152, "error": null}
+EVAL_PROGRESS {"key": "S072", "message_id": "<sample-072@lakeshoreretail.example>", "predicted": "customs", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 18143, "error": null}
+EVAL_PROGRESS {"key": "S073", "message_id": "<sample-073@atlas-eng.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 11808, "error": null}
+EVAL_PROGRESS {"key": "S074", "message_id": "<sample-074@seacoastseafoods.example>", "predicted": "finance", "confidence": 0.98, "model_category": null, "model_confidence": null, "latency_ms": 18940, "error": null}
+EVAL_PROGRESS {"key": "S075", "message_id": "<sample-075@abcexports.example>", "predicted": "documentation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 20356, "error": null}
+EVAL_PROGRESS {"key": "S076", "message_id": "<sample-076@bharatagro.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 18412, "error": null}
+EVAL_PROGRESS {"key": "S077", "message_id": "<sample-077@orionpharma.example>", "predicted": "information", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 11641, "error": null}
+EVAL_PROGRESS {"key": "S078", "message_id": "<sample-078@alnoortrading.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 16144, "error": null}
+EVAL_PROGRESS {"key": "S079", "message_id": "<sample-079@northwind-imports.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 17567, "error": null}
+EVAL_PROGRESS {"key": "S080", "message_id": "<sample-080@abcexports.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 18616, "error": null}
+EVAL_PROGRESS {"key": "S081", "message_id": "<sample-081@abcexports.example>", "predicted": "documentation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 18036, "error": null}
+EVAL_PROGRESS {"key": "S082", "message_id": "<sample-082@greenleafcoir.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 17563, "error": null}
+EVAL_PROGRESS {"key": "S083", "message_id": "<sample-083@blueorchidtea.example>", "predicted": "documentation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 20155, "error": null}
+EVAL_PROGRESS {"key": "S084", "message_id": "<sample-084@atlas-eng.example>", "predicted": "documentation", "confidence": 0.97, "model_category": null, "model_confidence": null, "latency_ms": 15454, "error": null}
+EVAL_PROGRESS {"key": "S085", "message_id": "<sample-085@srivel-textiles.example>", "predicted": "information", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 12996, "error": null}
+EVAL_PROGRESS {"key": "S086", "message_id": "<sample-086@kaveriauto.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 18611, "error": null}
+EVAL_PROGRESS {"key": "S087", "message_id": "<sample-087@kaveriauto.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 20913, "error": null}
+EVAL_PROGRESS {"key": "S088", "message_id": "<sample-088@blueorchidtea.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 16095, "error": null}
+EVAL_PROGRESS {"key": "S089", "message_id": "<sample-089@nilagranites.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 21401, "error": null}
+EVAL_PROGRESS {"key": "S090", "message_id": "<sample-090@atlas-eng.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 17906, "error": null}
+EVAL_PROGRESS {"key": "S091", "message_id": "<sample-091@sunrisecrafts.example>", "predicted": "quotation", "confidence": 0.97, "model_category": null, "model_confidence": null, "latency_ms": 18106, "error": null}
+EVAL_PROGRESS {"key": "S092", "message_id": "<sample-092@atlas-eng.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 25134, "error": null}
+EVAL_PROGRESS {"key": "S093", "message_id": "<sample-093@kaveriauto.example>", "predicted": "customs", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 24068, "error": null}
+EVAL_PROGRESS {"key": "S094", "message_id": "<sample-094@bharatagro.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 14982, "error": null}
+EVAL_PROGRESS {"key": "S095", "message_id": "<sample-095@lakeshoreretail.example>", "predicted": "operations", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 20625, "error": null}
+EVAL_PROGRESS {"key": "S096", "message_id": "<sample-096@blueorchidtea.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 21691, "error": null}
+EVAL_PROGRESS {"key": "S097", "message_id": "<sample-097@atlas-eng.example>", "predicted": "documentation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 25356, "error": null}
+EVAL_PROGRESS {"key": "S098", "message_id": "<sample-098@atlas-eng.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 17863, "error": null}
+EVAL_PROGRESS {"key": "S099", "message_id": "<sample-099@nilagranites.example>", "predicted": "quotation", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 22661, "error": null}
+EVAL_PROGRESS {"key": "S100", "message_id": "<sample-100@greenleafcoir.example>", "predicted": "customs", "confidence": 0.95, "model_category": null, "model_confidence": null, "latency_ms": 21070, "error": null}
+# Evaluation report
+
+- Model `qwen2.5:3b-instruct`
+- LLM mode `ollama`
+- Emails evaluated 100
+- Category accuracy 80.00% (80/100)
+- Needs Review 0.00% (0/100)
+- Average latency 21030.75 ms
+- P95 latency 35766.09 ms
+- Accuracy gate FAIL (minimum 85%)
+
+## Per-category precision and recall
+
+| Category | Support | Precision | Recall |
+| --- | ---: | ---: | ---: |
+| quotation | 30 | 100.00% | 93.33% |
+| operations | 20 | 71.43% | 100.00% |
+| documentation | 20 | 100.00% | 80.00% |
+| finance | 10 | 100.00% | 50.00% |
+| customs | 8 | 46.67% | 87.50% |
+| exception | 7 | N/A | 0.00% |
+| information | 5 | 50.00% | 80.00% |
+
+## Confusion matrix
+
+Rows are true categories. Columns are predicted categories. Classification abstentions use needs_review.
+
+| True / predicted | quotation | operations | documentation | finance | customs | exception | information | needs_review |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| quotation | 28 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| operations | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| documentation | 0 | 1 | 16 | 0 | 3 | 0 | 0 | 0 |
+| finance | 0 | 0 | 0 | 5 | 1 | 0 | 4 | 0 |
+| customs | 0 | 1 | 0 | 0 | 7 | 0 | 0 | 0 |
+| exception | 0 | 3 | 0 | 0 | 4 | 0 | 0 | 0 |
+| information | 0 | 1 | 0 | 0 | 0 | 0 | 4 | 0 |
+
+## Quotation field accuracy
+
+| Field | Correct | Evaluated | Accuracy |
+| --- | ---: | ---: | ---: |
+| origin | 21 | 30 | 70.00% |
+| destination | 24 | 30 | 80.00% |
+| container_type | 24 | 30 | 80.00% |
+| quantity | 24 | 30 | 80.00% |
+| cargo | 23 | 30 | 76.67% |
+
+## Evaluation definitions
+
+- Category accuracy includes every evaluated email. Classification abstentions count as incorrect.
+- Extraction runs for predicted quotations. Field accuracy is measured on labelled true quotations. Missing or failed extraction counts as incorrect.
+- Only explicitly labelled fields are scored, including explicit nulls. Strings ignore case and repeated whitespace.
+- Needs Review includes classification abstentions and failed quotation extraction.
+- Latency covers classification and any extraction for each email, including retries. P95 uses the nearest-rank method.
+- N/A means the metric has no supporting examples or predictions.
+
+## Processing errors
+
+None.
+
+make: *** [eval] Error 1
+MAKE_EVAL_EXIT=2

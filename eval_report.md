@@ -5,8 +5,8 @@
 - Emails evaluated 100
 - Category accuracy 96.00% (96/100)
 - Needs Review 4.00% (4/100)
-- Average latency 20.07 ms
-- P95 latency 42.13 ms
+- Average latency 11.81 ms
+- P95 latency 22.72 ms
 - Accuracy gate PASS (minimum 85%)
 
 Mock mode uses ground-truth fixture lookup to verify the harness.
