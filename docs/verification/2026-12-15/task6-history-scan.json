@@ -1,0 +1,18 @@
+{
+  "scope": "Every local Git blob, including unreachable objects; bytes scanned, no OCR or remote-only deleted refs",
+  "blobs_scanned": 373,
+  "bytes_scanned": 10455689,
+  "known_private_values_checked": 2,
+  "token_patterns": [
+    "GitHub token",
+    "OpenAI-style token",
+    "AWS access key",
+    "private key",
+    "JWT literal"
+  ],
+  "findings": [],
+  "tracked_private_env_files": [],
+  "infra_env_ignore_rule": ".gitignore:1:.env\tinfra/.env",
+  "history_env_paths": "",
+  "limitation": "Pattern/known-value scan cannot prove absence of every possible unknown secret format."
+}

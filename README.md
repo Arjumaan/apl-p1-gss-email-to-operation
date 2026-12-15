@@ -4,6 +4,13 @@ Synthetic freight-forwarding emails become department tasks, tracked references
 and replies that require human approval. The dashboard includes department
 boards, approvals, Needs Review, a branch display and manager metrics.
 
+## Synthetic data only
+
+No real client data may be used in this repository or its demo workflows.
+Use only fictional emails, customers and shipment details. Never commit real
+emails, attachments, credentials or tokens. Keep local secrets in the ignored
+`infra/.env`; only the placeholder `.env.example` belongs in Git.
+
 ## Five-minute quick start
 
 Prerequisites: Docker with Linux containers, Compose v2.24+, GNU Make and a POSIX

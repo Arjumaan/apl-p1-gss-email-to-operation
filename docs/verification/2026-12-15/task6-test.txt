@@ -1,0 +1,47 @@
+docker compose --env-file "infra/.env" -f infra/docker-compose.yml exec -T backend python -m pytest -q
+........................................................................ [ 31%]
+.......................................................s................ [ 62%]
+........................................................................ [ 93%]
+...............                                                          [100%]
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+app/tests/test_dashboard.py: 10 warnings
+app/tests/test_database.py: 1 warning
+app/tests/test_demo_safety.py: 2 warnings
+app/tests/test_drafts.py: 9 warnings
+  /usr/local/lib/python3.12/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 9 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+app/tests/test_dashboard.py: 9 warnings
+app/tests/test_database.py: 2 warnings
+app/tests/test_demo_safety.py: 3 warnings
+app/tests/test_drafts.py: 11 warnings
+  /usr/local/lib/python3.12/site-packages/jwt/api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 9 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+230 passed, 1 skipped, 48 warnings in 26.85s
+docker compose --env-file "infra/.env" -f infra/docker-compose.yml run --rm --no-deps -T -v "D:/APL P1 - GSS:/workspace" -w /workspace -e DATABASE_URL=evaluation-does-not-use-database backend python -m pytest -q scripts/test_eval.py scripts/test_demo.py scripts/test_llm_health.py
+ Container gss-backend-run-d9912f8bfaa3 Creating 
+ Container gss-backend-run-d9912f8bfaa3 Created 
+.................................                                        [100%]
+33 passed in 4.77s
+docker compose --env-file "infra/.env" -f infra/docker-compose.yml run --rm --no-deps -T dashboard npm run build
+ Container gss-dashboard-run-bf3a4e675b7f Creating 
+ Container gss-dashboard-run-bf3a4e675b7f Created 
+
+> gss-dashboard@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 2291 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip:  0.28 kB
+dist/assets/index-gx2pO3Os.css   23.10 kB │ gzip:  6.01 kB
+dist/assets/index-DGMF40tL.js   264.69 kB │ gzip: 84.78 kB
+✓ built in 5.50s
